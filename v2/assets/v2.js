@@ -152,22 +152,50 @@
       const count = D.machines.filter((m) => m.colors === n).length;
       $("#stage-cap").innerHTML = `${count} máy ${n} màu →`;
       if (press) press.setColors(n);
+      else { const p = $("#stage-poster"); if (p) { p.src = `assets/press-poster-${n}.webp`; p.alt = `Mô hình máy in flexo ${n} màu`; } }
       if (filter) { state.colors = n; state.cat = "all"; render(); }
     }
     $("#inks").addEventListener("click", (e) => { const b = e.target.closest("[data-ink]"); if (b) setInk(+b.dataset.ink); });
     $("#stage-cap").addEventListener("click", () => { state.colors = ink; state.cat = "all"; render(); });
     setInk(ink, false);
 
-    const fallback = () => {
-      $("#stage-3d").innerHTML = `<div class="stage-fallback">${thumb(D.machines[0].video, D.machines[0].name)}</div>`;
-      $("#stage-hint").remove();
-    };
-    const webgl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
-    if (webgl) {
+    // 3D press. The still poster (press-poster-N.webp, in the HTML) shows at once. The live 3D loads only
+    // on capable devices, after the page has loaded and the browser is idle, and only once the stage is on screen.
+    // "off"  = keep the poster: data saver, slow network (2G/3G), very weak device, or no WebGL
+    // "lite" = phones / mid-range PCs: no shadows or anti-aliasing, lower resolution
+    // "full" = everything else. Force one with ?3d=off|lite|full (for testing).
+    const stage = $("#stage-3d");
+    const mode3d = (() => {
+      const force = new URLSearchParams(location.search).get("3d");
+      if (["off", "lite", "full"].includes(force)) return force;
+      const n = navigator, net = n.connection || {};
+      if (net.saveData || /2g|3g/.test(net.effectiveType || "")) return "off";
+      if ((n.deviceMemory && n.deviceMemory < 2) || (n.hardwareConcurrency && n.hardwareConcurrency < 4)) return "off";
+      try { const c = document.createElement("canvas"); if (!(c.getContext("webgl2") || c.getContext("webgl"))) return "off"; } catch { return "off"; }
+      const small = matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+      const mid = (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4);
+      return small || mid ? "lite" : "full";
+    })();
+    stage.dataset.mode = mode3d;
+    const posterOnly = () => { stage.removeAttribute("aria-label"); $("#stage-hint")?.remove(); };
+    const load3d = () =>
       Promise.all([import("./press3d.js"), document.fonts ? document.fonts.ready : null])
-        .then(([mod]) => { press = mod.createPress($("#stage-3d"), { colors: ink }); window.__press = press; })
-        .catch((err) => { console.warn("3D không tải được, dùng ảnh thay thế:", err); fallback(); });
-    } else fallback();
+        .then(([mod]) => {
+          press = mod.createPress(stage, { colors: ink, lite: mode3d === "lite" });
+          window.__press = press;
+          requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("live"))); // fade the poster out
+        })
+        .catch((err) => { console.warn("3D không tải được, giữ ảnh tĩnh:", err); posterOnly(); });
+    if (mode3d === "off") posterOnly();
+    else {
+      const whenVisible = () => {
+        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load3d(); } });
+        io.observe(stage);
+      };
+      const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+      const go = () => idle(whenVisible, { timeout: 2000 });
+      if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+    }
 
     // strengths
     const S = [

@@ -54,13 +54,15 @@ export function createPress(container, opts = {}) {
   const size = () => ({ w: container.clientWidth, h: container.clientHeight });
   let { w, h } = size();
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // lite = phones / weaker PCs: no anti-aliasing, no shadows, lower resolution (much less GPU work)
+  const lite = !!opts.lite;
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: lite ? "low-power" : "default" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2));
   renderer.setSize(w, h);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lite;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.className = "press-canvas";
   container.appendChild(renderer.domElement);
