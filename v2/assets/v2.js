@@ -19,20 +19,20 @@
   const dots = (n) => `<span class="inkdots" aria-hidden="true">${INKS.slice(0, n).map((c) => `<i style="background:${c}"></i>`).join("")}</span>`;
 
   // ---------- layout ----------
-  const logo = `<a class="logo" href="index.html" aria-label="Trang chủ Quang Minh Đạt"><span class="mark">${C.logo}</span><span class="nm"><small>Công ty TNHH Cơ điện tử</small><b>QUANG MINH ĐẠT</b></span></a>`;
+  const logo = `<a class="logo" href="index.html" aria-label="Trang chủ Quang Minh Đạt"><span class="mark">${window.damecoLogo()}</span><span class="nm"><small>Công ty TNHH Cơ điện tử</small><b>QUANG MINH ĐẠT</b></span></a>`;
   const NAV = [
     ["Trang chủ", "index.html", "home"],
-    ["Sản phẩm", "index.html#may", "products"],
-    ["Phụ tùng", V1 + "phu-tung.html"],
-    ["Video", V1 + "video.html"],
-    ["Tin tức", V1 + "tin-tuc.html"],
-    ["Giới thiệu", V1 + "gioi-thieu.html"],
-    ["Liên hệ", "#bao-gia"],
+    ["Sản phẩm", "san-pham.html", "products"],
+    ["Phụ tùng", "phu-tung.html", "parts"],
+    ["Video", "video.html", "video"],
+    ["Tin tức", "tin-tuc.html", "news"],
+    ["Giới thiệu", "gioi-thieu.html", "about"],
+    ["Liên hệ", "lien-he.html", "contact"],
   ];
   document.body.insertAdjacentHTML("afterbegin", `
     <header class="hdr" id="hdr"><div class="wrap">
       ${logo}
-      <nav class="nav" id="nav" aria-label="Menu chính">${NAV.map(([t, h, k]) => `<a href="${h}"${k && k === (page === "detail" ? "products" : page) ? ' class="on"' : ""}>${t}</a>`).join("")}</nav>
+      <nav class="nav" id="nav" aria-label="Menu chính">${NAV.map(([t, h, k]) => `<a href="${h}"${k && k === ({ detail: "products", post: "news", jobs: "about" }[page] || page) ? ' class="on"' : ""}>${t}</a>`).join("")}</nav>
       <a class="hdr-call" href="tel:${C.phoneRaw}">${ic("phone")} ${C.phone}</a>
       <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false">${ic("menu")}</button>
     </div></header>`);
@@ -40,10 +40,10 @@
     <footer class="ftr"><div class="wrap">
       <div class="cols">
         <div>${logo}<p>${C.fullName}. Thiết kế và chế tạo máy in flexo 1–4 màu tại TP. Hồ Chí Minh từ ${C.founded}.</p></div>
-        <div><h4>Sản phẩm</h4><ul>${D.categories.map((c) => `<li><a href="index.html?cat=${c.id}#may">${c.short}</a></li>`).join("")}</ul></div>
+        <div><h4>Sản phẩm</h4><ul>${D.categories.map((c) => `<li><a href="san-pham.html?cat=${c.id}">${c.short}</a></li>`).join("")}</ul></div>
         <div><h4>Công ty</h4><ul>
-          <li><a href="${V1}gioi-thieu.html">Giới thiệu</a></li><li><a href="${V1}phu-tung.html">Phụ tùng – vật tư</a></li>
-          <li><a href="${V1}video.html">Video máy chạy</a></li><li><a href="${V1}tin-tuc.html">Tin tức</a></li><li><a href="${V1}tuyen-dung.html">Tuyển dụng</a></li></ul></div>
+          <li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="phu-tung.html">Phụ tùng – vật tư</a></li>
+          <li><a href="video.html">Video máy chạy</a></li><li><a href="tin-tuc.html">Tin tức</a></li><li><a href="tuyen-dung.html">Tuyển dụng</a></li><li><a href="lien-he.html">Liên hệ</a></li></ul></div>
         <div><h4>Liên hệ</h4><ul>
           <li class="ci">${ic("pin")}<span>${C.address}</span></li>
           <li class="ci">${ic("phone")}<a href="tel:${C.phoneRaw}">${C.phone} (Zalo)</a></li>
@@ -190,7 +190,7 @@
 
     // parts + news
     $("#parts").innerHTML = D.parts.map((p) => `<div class="part">${ic(p.icon)}<div><b>${p.name}</b><span>${p.desc}</span></div></div>`).join("");
-    $("#posts").innerHTML = D.posts.map((p) => `<a class="post" href="${V1}tin-tuc.html">${thumb(p.video, "")}<div><small>${p.date}</small><h3>${p.title}</h3></div></a>`).join("");
+    $("#posts").innerHTML = D.posts.map((p) => `<a class="post" href="bai-viet.html?id=${p.id}">${thumb(p.video, "")}<div><small>${p.date}</small><h3>${p.title}</h3></div></a>`).join("");
 
     $("#quote-form").innerHTML = quoteForm();
   }
@@ -201,7 +201,7 @@
     const m = D.machines.find((x) => x.id === id) || D.machines[0];
     const cat = catOf(m.cat);
     document.title = `${m.name} – Quang Minh Đạt`;
-    $("#crumb").innerHTML = `<a href="index.html">Trang chủ</a><span>/</span><a href="index.html?cat=${cat.id}#may">${cat.short}</a><span>/</span><span>${m.name}</span>`;
+    $("#crumb").innerHTML = `<a href="index.html">Trang chủ</a><span>/</span><a href="san-pham.html?cat=${cat.id}">${cat.short}</a><span>/</span><span>${m.name}</span>`;
     $("#media").innerHTML = yt(m.video, m.name);
     $("#info").innerHTML = `
       <div class="mc-cat">${cat.name}</div>
@@ -224,6 +224,211 @@
     $("#quote-form").innerHTML = quoteForm(m.id);
     const rel = D.machines.filter((x) => x.id !== m.id && (x.cat === m.cat || x.colors === m.colors)).slice(0, 4);
     $("#related").innerHTML = rel.map(card).join("");
+  }
+
+  // =====================================================================
+  // inner pages: each HTML shell has <main id="main"> and a data-page; content is built here
+  const main = $("#main");
+  const head = (title, lead, crumbs = []) => `
+    <section class="p-head"><div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Trang chủ</a>${crumbs.map((c) => `<span>/</span>${c}`).join("")}</nav>
+      <h1>${title}</h1>${lead ? `<p>${lead}</p>` : ""}
+    </div></section>`;
+  const ctaBand = (title = "Chưa chọn được máy?", text = "Gửi mô tả sản phẩm cần in, công ty tư vấn dòng máy phù hợp và báo giá.") => `
+    <section class="sec" style="padding-bottom:0"><div class="wrap"><div class="band">
+      <div><h2>${title}</h2><p>${text}</p></div>
+      <div class="band-ctas"><a class="btn btn-red" href="lien-he.html#bao-gia">Nhận báo giá</a><a class="btn btn-ghost" href="tel:${C.phoneRaw}">${ic("phone")} ${C.phone}</a></div>
+    </div></div></section>`;
+  const vidsAll = [
+    ...D.machines.map((m) => ({ id: m.video, t: m.name, cat: m.cat })),
+    ...D.extraVideos.map((v) => ({ id: v.video, t: v.title, cat: "khac" })),
+  ];
+
+  // ---------- products ----------
+  if (page === "products") {
+    const q = new URLSearchParams(location.search);
+    const st = { cat: q.get("cat") || "all", colors: +(q.get("colors") || 0), auto: "all", text: "" };
+    main.innerHTML = head("Máy in flexo", "Máy in 1–4 màu cho từng loại sản phẩm. Giá thay đổi theo cấu hình, liên hệ để được báo giá.", ["<span>Sản phẩm</span>"]) + `
+      <section class="sec" style="padding-top:40px"><div class="wrap">
+        <div class="toolbar">
+          <label class="search">${ic("search")}<input id="q" type="search" placeholder="Tìm máy: khăn lạnh, túi nilon, 2 màu…" aria-label="Tìm máy"></label>
+          <div class="seg" id="colors" role="group" aria-label="Số màu"></div>
+          <div class="seg" id="auto" role="group" aria-label="Mức tự động"></div>
+        </div>
+        <div class="chips" id="cats" role="group" aria-label="Sản phẩm cần in" style="margin-bottom:24px"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </div></section>` + ctaBand();
+    $("#cats").innerHTML = [{ id: "all", short: "Tất cả" }, ...D.categories].map((c) => `<button class="chip" data-cat="${c.id}">${c.short} <span class="n">${c.id === "all" ? D.machines.length : D.machines.filter((m) => m.cat === c.id).length}</span></button>`).join("");
+    $("#colors").innerHTML = `<span>Số màu</span>` + [0, 1, 2, 3, 4].map((n) => `<button data-c="${n}">${n || "Tất cả"}</button>`).join("");
+    $("#auto").innerHTML = `<span>Vận hành</span>` + ["all", "Tự động", "Bán tự động"].map((a) => `<button data-a="${a}">${a === "all" ? "Tất cả" : a}</button>`).join("");
+    const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
+    const render = () => {
+      const t = norm(st.text.trim());
+      const list = D.machines.filter((m) => (st.cat === "all" || m.cat === st.cat) && (!st.colors || m.colors === st.colors) && (st.auto === "all" || m.auto === st.auto)
+        && (!t || norm(`${m.name} ${catOf(m.cat).name} ${m.colors} mau ${m.tech}`).includes(t)));
+      $("#grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Chưa có máy phù hợp. Công ty nhận <b>chế tạo theo yêu cầu</b>, <a href="lien-he.html#bao-gia" style="color:var(--blue);font-weight:600">gửi yêu cầu</a> hoặc <button class="linkbtn" id="reset">xóa bộ lọc</button>.</div>`;
+      $("#count").innerHTML = `<b>${list.length}</b> / ${D.machines.length} dòng máy`;
+      $$("#cats .chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === st.cat));
+      $$("#colors button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.c === st.colors));
+      $$("#auto button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.a === st.auto));
+    };
+    main.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.cat) st.cat = b.dataset.cat;
+      else if (b.dataset.c !== undefined) st.colors = +b.dataset.c;
+      else if (b.dataset.a) st.auto = b.dataset.a;
+      else if (b.id === "reset") { Object.assign(st, { cat: "all", colors: 0, auto: "all", text: "" }); $("#q").value = ""; }
+      else return;
+      render();
+    });
+    $("#q").addEventListener("input", (e) => { st.text = e.target.value; render(); });
+    render();
+  }
+
+  // ---------- parts ----------
+  if (page === "parts") {
+    main.innerHTML = head("Phụ tùng – vật tư ngành in", "Trục in, bản in, mực, dao gạt mực và phụ kiện cho máy in flexo. Có sẵn cho máy của Quang Minh Đạt và nhiều dòng máy khác.", ["<span>Phụ tùng</span>"]) + `
+      <section class="sec" style="padding-top:40px"><div class="wrap">
+        <div class="parts-grid">${D.parts.map((p) => `
+          <article class="pcard"><div class="ic">${ic(p.icon)}</div><h3>${p.name}</h3><p>${p.desc}</p>
+            <div class="pcard-ctas"><a class="btn btn-blue btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic("message")} Hỏi giá qua Zalo</a><a class="btn btn-line btn-sm" href="#bao-gia" data-part="${p.name}">Gửi yêu cầu</a></div></article>`).join("")}
+        </div>
+        <span class="note">${ic("alert")} Danh mục mẫu, chờ công ty gửi danh sách phụ tùng và ảnh thật</span>
+      </div></section>
+      <section id="bao-gia"><div class="wrap"><div class="quote">
+        <div><div class="kicker" style="color:#ff9ea2">Phụ tùng</div><h2>Cần phụ tùng cho máy của bạn?</h2><p>Gửi tên phụ tùng, khổ máy hoặc ảnh chụp bộ phận cần thay qua Zalo để được báo giá nhanh nhất.</p>
+          <div class="direct"><a class="btn btn-red" href="tel:${C.phoneRaw}">${ic("phone")} ${C.phone}</a><a class="btn btn-ghost" href="${zalo}" target="_blank" rel="noopener">${ic("message")} Gửi ảnh qua Zalo</a></div></div>
+        <div>${quoteForm()}</div></div></div></section>`;
+    main.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-part]"); if (!a) return;
+      const ta = $("#bao-gia textarea"); ta.value = `Cần báo giá: ${a.dataset.part}. Máy đang dùng: `; setTimeout(() => ta.focus(), 400);
+    });
+  }
+
+  // ---------- video ----------
+  if (page === "video") {
+    const cats = [{ id: "all", short: "Tất cả" }, ...D.categories, { id: "khac", short: "Khác" }];
+    main.innerHTML = head("Video máy chạy thực tế", "Quay tại xưởng, đăng trên kênh YouTube của công ty. Bấm để xem ngay trên trang.", ["<span>Video</span>"]) + `
+      <section class="sec" style="padding-top:40px"><div class="wrap">
+        <div class="filters"><div class="chips" id="vcats" role="group" aria-label="Lọc video">${cats.map((c) => `<button class="chip" data-v="${c.id}" aria-pressed="${c.id === "all"}">${c.short} <span class="n">${c.id === "all" ? vidsAll.length : vidsAll.filter((v) => v.cat === c.id).length}</span></button>`).join("")}</div>
+          <a class="btn btn-red btn-sm" href="${C.youtube}" target="_blank" rel="noopener">${ic("video")} Kênh YouTube</a></div>
+        <div class="vgrid" id="vgrid"></div>
+      </div></section>` + ctaBand("Muốn xem máy chạy với mẫu của bạn?", "Hẹn lịch đến xưởng Bình Chánh, mang theo mẫu sản phẩm để chạy thử trực tiếp.");
+    const render = (c) => {
+      $("#vgrid").innerHTML = vidsAll.filter((v) => c === "all" || v.cat === c).map((v) => `<div class="vid">${yt(v.id, v.t)}<h3>${v.t}</h3></div>`).join("");
+      $$("#vcats .chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === c));
+    };
+    $("#vcats").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) render(b.dataset.v); });
+    render("all");
+  }
+
+  // ---------- news list ----------
+  if (page === "news") {
+    const [first, ...rest] = D.posts;
+    const meta = (p) => `<small>${ic("calendar")} ${p.date}</small>`;
+    main.innerHTML = head("Tin tức – kiến thức in flexo", "Kinh nghiệm chọn máy, vận hành và bảo dưỡng máy in.", ["<span>Tin tức</span>"]) + `
+      <section class="sec" style="padding-top:40px"><div class="wrap">
+        <a class="feat" href="bai-viet.html?id=${first.id}">${thumb(first.video, "")}<div>${meta(first)}<h2>${first.title}</h2><p>${first.excerpt}</p><span class="more">Đọc bài →</span></div></a>
+        <div class="ngrid">${rest.map((p) => `<a class="ncard" href="bai-viet.html?id=${p.id}"><div class="ni">${thumb(p.video, "")}</div><div class="nb">${meta(p)}<h3>${p.title}</h3><p>${p.excerpt}</p></div></a>`).join("")}</div>
+        <span class="note">${ic("alert")} Bài viết mẫu, nhân viên công ty tự đăng bài từ trang quản trị</span>
+      </div></section>`;
+  }
+
+  // ---------- single post ----------
+  if (page === "post") {
+    const p = D.posts.find((x) => x.id === new URLSearchParams(location.search).get("id")) || D.posts[0];
+    document.title = `${p.title} – Quang Minh Đạt`;
+    const list = p.id === "bao-duong-may-in-flexo";
+    main.innerHTML = head(p.title, "", [`<a href="tin-tuc.html">Tin tức</a>`]) + `
+      <section class="sec" style="padding-top:40px"><div class="wrap post-wrap">
+        <article class="prose"><p class="pmeta">${ic("calendar")} ${p.date} · Quang Minh Đạt</p>
+          <p class="lead">${p.excerpt}</p>
+          ${yt(p.video, p.title)}
+          ${list ? `<ol>${p.body.map((t) => `<li>${t}</li>`).join("")}</ol>` : p.body.map((t) => `<p>${t}</p>`).join("")}
+          <span class="note">${ic("alert")} Bài viết mẫu, công ty sẽ viết nội dung thật</span>
+        </article>
+        <aside class="side">
+          <div class="panel"><h3>Cần tư vấn chọn máy?</h3><p>Gọi hoặc nhắn Zalo, kỹ thuật viên trả lời trong giờ làm việc.</p>
+            <a class="btn btn-red" href="tel:${C.phoneRaw}">${ic("phone")} ${C.phone}</a><a class="btn btn-line" href="${zalo}" target="_blank" rel="noopener">${ic("message")} Nhắn Zalo</a></div>
+          <div class="panel"><h3>Bài khác</h3>${D.posts.filter((x) => x !== p).map((x) => `<a class="post" href="bai-viet.html?id=${x.id}">${thumb(x.video, "")}<div><small>${x.date}</small><h3>${x.title}</h3></div></a>`).join("")}</div>
+        </aside>
+      </div></section>`;
+  }
+
+  // ---------- about ----------
+  if (page === "about") {
+    main.innerHTML = head("Về Quang Minh Đạt", `Thiết kế và chế tạo máy in flexo tại TP. Hồ Chí Minh từ năm ${C.founded}.`, ["<span>Giới thiệu</span>"]) + `
+      <section class="sec" style="padding-top:56px"><div class="wrap about">
+        <div><div class="kicker">Câu chuyện</div><h2>Máy in flexo “made in Vietnam”</h2>
+          <p>${C.fullName} (thương hiệu DAMECO) thành lập năm ${C.founded}, chuyên thiết kế và chế tạo máy in flexo, máy in trục đồng cho các xưởng sản xuất khăn lạnh, khăn ướt, túi nilon, túi bánh mì, màng ép miệng ly, giấy và vải không dệt.</p>
+          <p>Máy được sản xuất tại xưởng ở Bình Chánh: dễ vận hành, phụ tùng thay thế có sẵn, giá hợp lý so với máy nhập khẩu. Công ty nhận chế tạo máy theo yêu cầu riêng của từng khách hàng.</p>
+          <span class="note">${ic("alert")} Đoạn giới thiệu mẫu, công ty sẽ viết lại theo câu chuyện thật</span></div>
+        <div>${yt("PcAxmCDHRiQ", "Máy in flexo 2 màu")}</div>
+      </div></section>
+      <section class="sec" style="padding-top:0"><div class="wrap">
+        <div class="timeline">
+          <div><b>${C.founded}</b><span>Thành lập công ty, xưởng tại Bình Chánh</span></div>
+          <div><b>1–4 màu</b><span>Máy flexo, máy kết hợp trục đồng</span></div>
+          <div><b>16+</b><span>Dòng máy đang sản xuất</span></div>
+          <div><b>Xuất khẩu</b><span>Đã có máy giao sang Trung Quốc</span></div>
+        </div>
+      </div></section>
+      <section class="sec" style="padding-top:0"><div class="wrap">
+        <div class="sec-head"><div><div class="kicker">Thế mạnh</div><h2>Vì sao khách chọn Quang Minh Đạt</h2></div></div>
+        <div class="bento" id="bento"></div>
+      </div></section>
+      <section class="sec" style="padding-top:0"><div class="wrap">
+        <div class="sec-head"><div><div class="kicker">Hình ảnh</div><h2>Xưởng và đội ngũ</h2></div></div>
+        <div class="gallery">${["Ảnh xưởng sản xuất", "Ảnh đội ngũ kỹ thuật", "Ảnh lắp ráp máy", "Ảnh bàn giao máy cho khách"].map((t) => `<div>${ic("image")}<span>${t}</span></div>`).join("")}</div>
+        <span class="note">${ic("alert")} Chờ ảnh do nhân viên công ty chụp</span>
+      </div></section>` + ctaBand("Đến xưởng xem máy chạy", `${C.address}. Gọi trước để được hẹn giờ.`);
+    const S = [["factory", "Sản xuất tại Việt Nam", "Tự thiết kế cơ khí, điện, điều khiển và lắp ráp tại xưởng."], ["wrench", "Chế tạo theo yêu cầu", "Điều chỉnh khổ in, số màu theo sản phẩm của khách."], ["thumbsUp", "Dễ sử dụng", "Công nhân làm quen nhanh."], ["package", "Phụ tùng có sẵn", "Không phải chờ nhập khẩu."], ["tag", "Giá hợp lý", "Rẻ hơn máy nhập khẩu cùng tính năng."], ["shield", "Hậu mãi tận tâm", "Lắp đặt, hướng dẫn vận hành, bảo hành, hỗ trợ kỹ thuật nhanh."]];
+    $("#bento").innerHTML = S.map(([i, t, p], k) => `<div class="tile${k === 1 ? " red" : ""}"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
+    $("#bento").classList.add("b3");
+  }
+
+  // ---------- jobs ----------
+  if (page === "jobs") {
+    main.innerHTML = head("Tuyển dụng", "Cùng chế tạo máy in flexo “made in Vietnam”. Môi trường xưởng thực tế, được đào tạo nghề, thu nhập theo năng lực.", [`<a href="gioi-thieu.html">Giới thiệu</a>`, "<span>Tuyển dụng</span>"]) + `
+      <section class="sec" style="padding-top:40px"><div class="wrap">
+        <div class="jobs">${D.jobs.map((j, i) => `
+          <details class="job"${i === 0 ? " open" : ""}><summary><div><h3>${j.title}</h3><div class="mc-specs"><span>${ic("briefcase")} ${j.type}</span><span>${ic("pin")} ${j.place}</span></div></div><span class="btn btn-line btn-sm">Xem &amp; ứng tuyển</span></summary>
+            <div class="job-body"><p>${j.desc}</p>
+              <form class="form" data-apply><label>Họ tên<input required autocomplete="name"></label><label>Số điện thoại<input required type="tel" inputmode="tel" autocomplete="tel"></label>
+                <label class="full">Kinh nghiệm (ngắn gọn)<textarea placeholder="VD: 3 năm lắp ráp máy bao bì"></textarea></label>
+                <button class="btn btn-red full" type="submit">Gửi hồ sơ</button><small>Hoặc gọi ${C.phone} để hẹn phỏng vấn.</small></form></div></details>`).join("")}
+        </div>
+        <span class="note">${ic("alert")} Vị trí mẫu, công ty cập nhật vị trí thật từ trang quản trị</span>
+      </div></section>`;
+    main.addEventListener("submit", (e) => { if (!e.target.matches("[data-apply]")) return; e.preventDefault(); e.target.reset(); toast("Bản demo: hồ sơ ứng tuyển sẽ gửi về Gmail công ty."); });
+  }
+
+  // ---------- contact ----------
+  if (page === "contact") {
+    const map = "https://www.google.com/maps?q=167+H%C6%B0%C6%A1ng+l%E1%BB%99+11,+B%C3%ACnh+Ch%C3%A1nh,+H%E1%BB%93+Ch%C3%AD+Minh&output=embed";
+    main.innerHTML = head("Liên hệ & báo giá", "Gọi, nhắn Zalo hoặc gửi yêu cầu. Có thể hẹn lịch đến xưởng xem máy chạy thử.", ["<span>Liên hệ</span>"]) + `
+      <section class="sec" style="padding-top:40px"><div class="wrap">
+        <div class="cgrid">
+          <a class="ccard hot" href="tel:${C.phoneRaw}">${ic("phone")}<span>Hotline</span><b>${C.phone}</b></a>
+          <a class="ccard" href="${zalo}" target="_blank" rel="noopener">${ic("message")}<span>Zalo</span><b>${C.phone}</b></a>
+          <a class="ccard" href="mailto:${C.email}">${ic("mail")}<span>Email</span><b class="sm">${C.email}</b></a>
+          <div class="ccard">${ic("clock")}<span>Giờ làm việc</span><b>${C.hours}</b></div>
+        </div>
+        <div class="contact">
+          <div class="panel"><h2>${C.fullName}</h2>
+            <p class="ci">${ic("pin")} ${C.address}</p><p class="ci">${ic("receipt")} MST ${C.taxCode}</p>
+            <div class="map"><iframe loading="lazy" title="Bản đồ đến xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="${map}"></iframe></div>
+            <a class="btn btn-line btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=167+H%C6%B0%C6%A1ng+l%E1%BB%99+11+B%C3%ACnh+Ch%C3%A1nh" target="_blank" rel="noopener">${ic("map")} Chỉ đường</a>
+            <span class="note">${ic("alert")} Ghim bản đồ tìm theo địa chỉ, sẽ thay bằng Google Maps chính thức của công ty</span></div>
+          <div id="bao-gia"><h2 style="font-size:26px;margin-bottom:6px">Gửi yêu cầu báo giá</h2><p style="color:var(--muted);margin-bottom:16px">Kỹ thuật viên gọi lại tư vấn chọn máy phù hợp.</p>${quoteForm()}</div>
+        </div>
+      </div></section>`;
+    // extra fields only on the contact page: province, colours, visit booking
+    $("#bao-gia [data-quote] label.full").insertAdjacentHTML("beforebegin", `
+      <label>Tỉnh / thành phố<input name="province" placeholder="TP. Hồ Chí Minh"></label>
+      <label>Số màu cần in<select name="colors"><option>Chưa rõ</option><option>1 màu</option><option>2 màu</option><option>3 màu</option><option>4 màu</option></select></label>`);
+    $("#bao-gia [data-quote] button").insertAdjacentHTML("beforebegin", `<label class="full check"><input type="checkbox" name="visit"> Tôi muốn hẹn lịch đến xưởng xem máy chạy thử</label>`);
   }
 
   if (window.hydrateIcons) window.hydrateIcons();

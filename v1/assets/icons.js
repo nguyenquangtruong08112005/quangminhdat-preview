@@ -46,3 +46,15 @@
   window.hydrateIcons = hydrate;
   document.addEventListener("DOMContentLoaded", hydrate);
 })();
+
+// DAMECO logo, redrawn as vector from the company's logo (blue ring, red italic D, DAMECO, blue rule).
+// Colours follow CSS vars --lg-red / --lg-blue so the same mark works on light and dark headers.
+// full=false -> emblem only (ring + D), for tight spaces and the favicon.
+(function () {
+  const SERIF = `'Times New Roman',Times,'Liberation Serif','Noto Serif',serif`;
+  const ring = `<path class="lg-b" fill-rule="evenodd" d="M70 46a60 30 0 1 0 120 0a60 30 0 1 0-120 0ZM80 46a50 26.5 0 1 0 100 0a50 26.5 0 1 0-100 0Z"/>`;
+  const D = `<text class="lg-r" x="131" y="70" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="66">D</text>`;
+  window.damecoLogo = (full = true) => full
+    ? `<svg class="dmc" viewBox="0 0 260 142" role="img" aria-label="DAMECO">${ring}${D}<text class="lg-r" x="130" y="124" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="47" textLength="236" lengthAdjust="spacingAndGlyphs">DAMECO</text><rect class="lg-b" x="12" y="133" width="236" height="3.2"/></svg>`
+    : `<svg class="dmc" viewBox="66 12 128 68" role="img" aria-label="DAMECO">${ring}${D}</svg>`;
+})();

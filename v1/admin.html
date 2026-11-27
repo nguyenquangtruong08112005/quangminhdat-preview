@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quản trị website – Quang Minh Đạt (demo)</title>
 <style>
@@ -12,7 +13,9 @@
   .app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
   aside{background:#0f1f30;color:#b5c4d3;padding:18px 12px}
   aside .brand{color:#fff;font-weight:800;font-size:18px;padding:4px 10px 18px;display:flex;gap:8px;align-items:center}
-  aside .brand span{background:var(--orange);border-radius:7px;width:30px;height:30px;display:grid;place-items:center;font-size:13px}
+  aside .brand .lgw{background:#fff;border-radius:8px;height:34px;padding:3px 6px;display:block}
+  aside .brand .lgw .dmc{height:100%;width:auto;display:block}
+  .dmc .lg-r{fill:#e30613}.dmc .lg-b{fill:#1d3fd8}
   aside a{display:flex;justify-content:space-between;padding:9px 12px;border-radius:8px;margin:2px 0;cursor:pointer}
   aside a:hover{background:#1a3048;color:#fff} aside a.on{background:var(--navy);color:#fff}
   aside small{background:var(--orange);color:#fff;border-radius:99px;padding:0 7px;font-size:12px}
@@ -50,7 +53,7 @@
 <body>
 <div class="app">
   <aside id="side">
-    <div class="brand"><span>QMĐ</span> Quang Minh Đạt</div>
+    <div class="brand"><span class="lgw"></span> Quang Minh Đạt</div>
     <a class="on" data-v="dash"><span><i data-i="grid"></i>Tổng quan</span></a>
     <h5>Nội dung</h5>
     <a data-v="machines"><span><i data-i="printer"></i>Máy in</span><small>16</small></a>
@@ -96,7 +99,7 @@
 
     <!-- EDIT -->
     <section class="view" id="edit">
-      <div class="top"><h1>Thêm / sửa máy</h1><div><button class="btn">Lưu nháp</button> <button class="btn p" onclick="alert('Demo: máy sẽ hiển thị ngay trên website.')">Đăng lên web</button></div></div>
+      <div class="top"><h1>Thêm / sửa máy</h1><div><button class="btn" onclick="alert(&#39;Demo: lưu bản nháp, chưa hiện trên website.&#39;)">Lưu nháp</button> <button class="btn p" onclick="alert('Demo: máy sẽ hiển thị ngay trên website.')">Đăng lên web</button></div></div>
       <div class="panel"><h3>Thông tin máy</h3>
         <div class="formgrid">
           <div class="f full"><label>Tên máy</label><input value="Máy in khăn lạnh 3 màu"></div>
@@ -120,7 +123,7 @@
 
     <!-- LEADS -->
     <section class="view" id="leads">
-      <div class="top"><h1>Yêu cầu báo giá</h1><div><button class="btn menu" onclick="side.classList.toggle('open')"><i data-i="menu"></i></button> <button class="btn"><i data-i="download"></i> Xuất Excel</button></div></div>
+      <div class="top"><h1>Yêu cầu báo giá</h1><div><button class="btn menu" onclick="side.classList.toggle('open')"><i data-i="menu"></i></button> <button class="btn" onclick="alert(&#39;Demo: tải file Excel danh sách yêu cầu báo giá.&#39;)"><i data-i="download"></i> Xuất Excel</button></div></div>
       <div class="panel"><table><thead><tr><th>Thời gian</th><th>Khách hàng</th><th>SĐT</th><th class="hide-sm">Máy quan tâm</th><th class="hide-sm">Ghi chú</th><th>Trạng thái</th></tr></thead><tbody id="lfull"></tbody></table></div>
       <p class="hint">Mỗi yêu cầu mới sẽ được báo ngay qua Email / Zalo cho người phụ trách. (Dữ liệu mẫu)</p>
     </section>
@@ -131,6 +134,7 @@
 <script src="assets/data.js"></script>
 <script>
   const D = window.DAMECO;
+  document.querySelector(".lgw").innerHTML = window.damecoLogo(false);
   const leads = [
     ["Hôm nay 09:12", "Anh Tuấn – Long An", "0912 xxx 345", "Máy in khăn lạnh 3 màu", "Cần in 2 màu logo nhà hàng", "new"],
     ["Hôm nay 08:40", "Chị Hoa – Bình Dương", "0987 xxx 112", "Máy in túi bánh mì, bao đũa", "Muốn qua xưởng xem máy", "new"],

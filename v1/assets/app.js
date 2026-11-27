@@ -20,7 +20,7 @@
   const active = (k) => k === page || (k === "products" && page === "detail");
   const logo = (dark) => `
     <a class="logo${dark ? " dark" : ""}" href="index.html">
-      <span class="mark">${C.logo}</span>
+      <span class="mark">${window.damecoLogo()}</span>
       <span class="name"><small>Công ty TNHH Cơ điện tử</small>QUANG MINH ĐẠT</span>
     </a>`;
 
@@ -174,8 +174,21 @@
   // ---------- page: news ----------
   if (page === "news") {
     $("#posts").innerHTML = D.posts.map((p) => `
-      <a class="post" href="#"><div class="thumb"><img loading="lazy" src="${thumb(p.video)}" alt="" onerror="this.remove()"></div>
+      <a class="post" href="bai-viet.html?id=${p.id}"><div class="thumb"><img loading="lazy" src="${thumb(p.video)}" alt="" onerror="this.remove()"></div>
         <div class="body"><span class="date">${icon("calendar")} ${p.date}</span><h3>${p.title}</h3><p>${p.excerpt}</p><span class="more">Đọc tiếp →</span></div></a>`).join("");
+  }
+
+  // ---------- page: single post ----------
+  if (page === "post") {
+    const p = D.posts.find((x) => x.id === new URLSearchParams(location.search).get("id")) || D.posts[0];
+    document.title = p.title + " – Quang Minh Đạt";
+    $("#post-title").textContent = p.title;
+    $("#post-crumb").textContent = p.title;
+    $("#post").innerHTML = `<p class="date">${icon("calendar")} ${p.date}</p>
+      <div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${p.video}?rel=0" title="${p.title}" allowfullscreen loading="lazy"></iframe></div>
+      ${p.body.map((t) => `<p>${t}</p>`).join("")}
+      <p class="note-confirm">Bài viết mẫu, công ty sẽ tự viết và đăng bài thật từ trang quản trị.</p>
+      <p><a class="btn btn-primary" href="tin-tuc.html">← Tất cả bài viết</a></p>`;
   }
 
   // ---------- page: jobs ----------
