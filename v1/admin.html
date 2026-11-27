@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản trị website – Quang Minh Đạt (demo)</title>
+<style>
+  :root{--navy:#0b5cc4;--orange:#e3262d;--line:#e3e8ee;--muted:#5b6672;--bg:#f3f5f8}
+  *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#1b1f24;font-size:14.5px}
+  a{color:inherit;text-decoration:none}
+  .app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+  aside{background:#0f1f30;color:#b5c4d3;padding:18px 12px}
+  aside .brand{color:#fff;font-weight:800;font-size:18px;padding:4px 10px 18px;display:flex;gap:8px;align-items:center}
+  aside .brand span{background:var(--orange);border-radius:7px;width:30px;height:30px;display:grid;place-items:center;font-size:13px}
+  aside a{display:flex;justify-content:space-between;padding:9px 12px;border-radius:8px;margin:2px 0;cursor:pointer}
+  aside a:hover{background:#1a3048;color:#fff} aside a.on{background:var(--navy);color:#fff}
+  aside small{background:var(--orange);color:#fff;border-radius:99px;padding:0 7px;font-size:12px}
+  aside h5{margin:18px 12px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#6f8399}
+  main{padding:22px 28px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+  .top h1{margin:0;font-size:22px;color:var(--navy)}
+  .btn{display:inline-flex;gap:6px;align-items:center;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .btn.p{background:var(--orange);border-color:var(--orange);color:#fff}
+  .note{background:#fff3cd;color:#7a5a00;padding:10px 14px;border-radius:8px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .kpi span{color:var(--muted);font-size:13px} .kpi b{display:block;font-size:26px;color:var(--navy);margin-top:4px} .kpi em{font-style:normal;color:#17803d;font-size:12.5px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;overflow:hidden}
+  .panel h3{margin:0;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+  table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line)} th{font-size:12px;text-transform:uppercase;color:var(--muted);background:#fafbfc}
+  td img{width:64px;height:40px;object-fit:cover;border-radius:6px;background:#dfe7f0}
+  .st{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+  .st.new{background:#fff1dc;color:#b46a00}.st.done{background:#e3f6ea;color:#17693b}.st.pub{background:#e7f0fb;color:#0b3a66}
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+  .view{display:none}.view.on{display:block}
+  .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
+  .f{display:flex;flex-direction:column;gap:5px} .f.full{grid-column:1/-1}
+  .f label{font-weight:600;font-size:13px} .f input,.f select,.f textarea{padding:9px 11px;border:1px solid #cdd6e0;border-radius:8px;font:inherit}
+  .hint{font-size:12px;color:var(--muted)}
+  .yt{display:flex;gap:10px;align-items:center} .yt img{width:120px;border-radius:6px}
+  .drop{border:2px dashed #cdd6e0;border-radius:10px;padding:22px;text-align:center;color:var(--muted)}
+  .menu{display:none}
+  .i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+  aside a span{display:flex;gap:10px;align-items:center}
+  .drop .i{width:28px;height:28px}
+  @media (max-width:900px){.app{grid-template-columns:1fr} aside{display:none} aside.open{display:block} .menu{display:inline-flex} .kpis{grid-template-columns:1fr 1fr} .two,.formgrid{grid-template-columns:1fr} main{padding:16px} .hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side">
+    <div class="brand"><span>QMĐ</span> Quang Minh Đạt</div>
+    <a class="on" data-v="dash"><span><i data-i="grid"></i>Tổng quan</span></a>
+    <h5>Nội dung</h5>
+    <a data-v="machines"><span><i data-i="printer"></i>Máy in</span><small>16</small></a>
+    <a data-v="edit"><span><i data-i="plus"></i>Thêm máy mới</span></a>
+    <a><span><i data-i="folder"></i>Danh mục</span></a>
+    <a><span><i data-i="video"></i>Video</span></a>
+    <a><span><i data-i="package"></i>Phụ tùng</span></a>
+    <a><span><i data-i="file"></i>Tin tức</span></a>
+    <a><span><i data-i="briefcase"></i>Tuyển dụng</span></a>
+    <h5>Khách hàng</h5>
+    <a data-v="leads"><span><i data-i="inbox"></i>Yêu cầu báo giá</span><small>3</small></a>
+    <h5>Hệ thống</h5>
+    <a><span><i data-i="cog"></i>Thông tin công ty</span></a>
+    <a><span><i data-i="user"></i>Tài khoản</span></a>
+    <a href="index.html"><span><i data-i="back"></i>Xem website</span></a>
+  </aside>
+
+  <main>
+    <div class="note">Đây là <b>giao diện minh họa</b> trang quản trị — sau khi bàn giao, nhân viên công ty tự thêm máy, đổi thông số, đăng video, xem khách gửi báo giá mà <b>không cần biết lập trình</b>.</div>
+
+    <!-- DASHBOARD -->
+    <section class="view on" id="dash">
+      <div class="top"><h1>Tổng quan</h1><div><button class="btn menu" onclick="side.classList.toggle('open')"><i data-i="menu"></i> Menu</button> <button class="btn p" data-go="edit">+ Thêm máy mới</button></div></div>
+      <div class="kpis">
+        <div class="kpi"><span>Lượt truy cập (30 ngày)</span><b>3.482</b><em>▲ 18%</em></div>
+        <div class="kpi"><span>Yêu cầu báo giá</span><b>27</b><em>▲ 6 so với tháng trước</em></div>
+        <div class="kpi"><span>Bấm gọi / Zalo</span><b>94</b><em>▲ 12%</em></div>
+        <div class="kpi"><span>Máy đang hiển thị</span><b>16</b><em>2 bản nháp</em></div>
+      </div>
+      <div class="two">
+        <div class="panel"><h3>Yêu cầu báo giá mới nhất <a class="btn" data-go="leads">Xem tất cả</a></h3>
+          <table><thead><tr><th>Khách</th><th>Máy quan tâm</th><th>Trạng thái</th></tr></thead><tbody id="leads-mini"></tbody></table></div>
+        <div class="panel"><h3>Máy được xem nhiều</h3>
+          <table><tbody id="top"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- MACHINES -->
+    <section class="view" id="machines">
+      <div class="top"><h1>Máy in</h1><div><button class="btn menu" onclick="side.classList.toggle('open')"><i data-i="menu"></i></button> <input placeholder="Tìm máy…" style="padding:9px 12px;border:1px solid #cdd6e0;border-radius:8px;font:inherit"> <button class="btn p" data-go="edit">+ Thêm máy</button></div></div>
+      <div class="panel"><table><thead><tr><th></th><th>Tên máy</th><th class="hide-sm">Danh mục</th><th class="hide-sm">Số màu</th><th>Trạng thái</th><th></th></tr></thead><tbody id="mlist"></tbody></table></div>
+    </section>
+
+    <!-- EDIT -->
+    <section class="view" id="edit">
+      <div class="top"><h1>Thêm / sửa máy</h1><div><button class="btn">Lưu nháp</button> <button class="btn p" onclick="alert('Demo: máy sẽ hiển thị ngay trên website.')">Đăng lên web</button></div></div>
+      <div class="panel"><h3>Thông tin máy</h3>
+        <div class="formgrid">
+          <div class="f full"><label>Tên máy</label><input value="Máy in khăn lạnh 3 màu"></div>
+          <div class="f"><label>Danh mục</label><select><option>Máy in khăn lạnh – khăn ướt</option><option>Máy in túi nilon PE, PP</option><option>Máy in túi bánh mì – bao đũa</option></select></div>
+          <div class="f"><label>Giá hiển thị</label><select><option>Liên hệ báo giá</option><option>Hiện giá cụ thể</option><option>Giá từ …</option></select></div>
+          <div class="f"><label>Số màu</label><input value="3"></div>
+          <div class="f"><label>Khổ in tối đa (mm)</label><input value="300"></div>
+          <div class="f"><label>Tốc độ</label><input value="40–60 m/phút"></div>
+          <div class="f"><label>Mức tự động</label><select><option>Tự động</option><option>Bán tự động</option><option>Bám hình tự động</option></select></div>
+          <div class="f full"><label>Link video YouTube</label>
+            <div class="yt"><input style="flex:1" value="https://www.youtube.com/watch?v=__wu6QOo7-w"><img src="https://i.ytimg.com/vi/__wu6QOo7-w/mqdefault.jpg" alt="" onerror="this.remove()"></div>
+            <span class="hint">Dán link video là web tự hiện video + ảnh đại diện.</span></div>
+          <div class="f full"><label>Hình ảnh</label><div class="drop"><i data-i="image"></i><br>Kéo thả ảnh máy vào đây (tự động nén, tối ưu cho điện thoại)</div></div>
+          <div class="f full"><label>Mô tả</label><textarea rows="4">Máy in khăn lạnh 3 màu – dòng máy hiện đại nhất do Quang Minh Đạt sản xuất…</textarea></div>
+          <div class="f full"><label>Thông số kỹ thuật (thêm dòng tùy ý)</label>
+            <table><tbody><tr><td><input value="Công suất"></td><td><input value="3 kW"></td></tr><tr><td><input value="Nguồn điện"></td><td><input value="380V – 3 pha"></td></tr><tr><td colspan="2"><a class="btn">+ Thêm thông số</a></td></tr></tbody></table></div>
+          <div class="f full"><label>SEO – mô tả trên Google</label><input value="Máy in khăn lạnh 3 màu Quang Minh Đạt, sản xuất tại TP.HCM, chế tạo theo yêu cầu."><span class="hint">Giúp máy dễ được tìm thấy khi khách search “máy in khăn lạnh”.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADS -->
+    <section class="view" id="leads">
+      <div class="top"><h1>Yêu cầu báo giá</h1><div><button class="btn menu" onclick="side.classList.toggle('open')"><i data-i="menu"></i></button> <button class="btn"><i data-i="download"></i> Xuất Excel</button></div></div>
+      <div class="panel"><table><thead><tr><th>Thời gian</th><th>Khách hàng</th><th>SĐT</th><th class="hide-sm">Máy quan tâm</th><th class="hide-sm">Ghi chú</th><th>Trạng thái</th></tr></thead><tbody id="lfull"></tbody></table></div>
+      <p class="hint">Mỗi yêu cầu mới sẽ được báo ngay qua Email / Zalo cho người phụ trách. (Dữ liệu mẫu)</p>
+    </section>
+  </main>
+</div>
+
+<script src="assets/icons.js"></script>
+<script src="assets/data.js"></script>
+<script>
+  const D = window.DAMECO;
+  const leads = [
+    ["Hôm nay 09:12", "Anh Tuấn – Long An", "0912 xxx 345", "Máy in khăn lạnh 3 màu", "Cần in 2 màu logo nhà hàng", "new"],
+    ["Hôm nay 08:40", "Chị Hoa – Bình Dương", "0987 xxx 112", "Máy in túi bánh mì, bao đũa", "Muốn qua xưởng xem máy", "new"],
+    ["Hôm qua 16:05", "Cty Bao bì Minh Phát", "0283 xxx 789", "Máy in flexo 4 màu", "Hỏi giá + thời gian giao", "new"],
+    ["22/11 10:20", "Anh Long – Cần Thơ", "0939 xxx 001", "Máy in khăn ướt siêu gọn", "Đã báo giá", "done"],
+    ["20/11 14:55", "Anh Wang – Quảng Tây (TQ)", "+86 xxx", "Máy in khăn ướt 2 màu 2025", "Khách xuất khẩu", "done"],
+  ];
+  const st = (s) => s === "new" ? '<span class="st new">Mới</span>' : '<span class="st done">Đã liên hệ</span>';
+  document.getElementById("leads-mini").innerHTML = leads.slice(0, 4).map((l) => `<tr><td><b>${l[1]}</b><br><span class="hint">${l[0]}</span></td><td>${l[3]}</td><td>${st(l[5])}</td></tr>`).join("");
+  document.getElementById("lfull").innerHTML = leads.map((l) => `<tr><td>${l[0]}</td><td><b>${l[1]}</b></td><td>${l[2]}</td><td class="hide-sm">${l[3]}</td><td class="hide-sm">${l[4]}</td><td>${st(l[5])}</td></tr>`).join("");
+  document.getElementById("top").innerHTML = D.machines.slice(0, 5).map((m, i) => `<tr><td>${i + 1}. ${m.name}</td><td style="text-align:right">${[612, 480, 355, 290, 214][i]} lượt</td></tr>`).join("");
+  const cat = (id) => D.categories.find((c) => c.id === id).short;
+  document.getElementById("mlist").innerHTML = D.machines.map((m, i) => `<tr><td><img src="https://i.ytimg.com/vi/${m.video}/default.jpg" alt="" onerror="this.style.visibility='hidden'"></td><td><b>${m.name}</b></td><td class="hide-sm">${cat(m.cat)}</td><td class="hide-sm">${m.colors}</td><td>${i < 14 ? '<span class="st pub">Đang hiển thị</span>' : '<span class="st new">Nháp</span>'}</td><td><a class="btn" data-go="edit">Sửa</a></td></tr>`).join("");
+
+  const go = (v) => {
+    document.querySelectorAll(".view").forEach((x) => x.classList.toggle("on", x.id === v));
+    document.querySelectorAll("aside a[data-v]").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
+    document.getElementById("side").classList.remove("open");
+    scrollTo(0, 0);
+  };
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-v],[data-go]");
+    if (t) go(t.dataset.v || t.dataset.go);
+  });
+</script>
+</body>
+</html>
