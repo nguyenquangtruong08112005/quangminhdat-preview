@@ -458,3 +458,14 @@ a.ccard:hover{transform:translateY(-3px)}
   .ccard{padding:16px}
   .ccard b{font-size:15px}
 }
+
+/* parts photos */
+.pcard{padding:0;overflow:hidden;gap:0}
+.pimg{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#eef2f7,#dfe6ef)}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.pcard:hover .pimg img{transform:scale(1.04)}
+.pimg .ic{position:absolute;left:20px;bottom:-22px;margin:0;background:#fff;box-shadow:0 6px 18px rgba(12,20,34,.15)}
+.pbody{padding:34px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.part .pth{flex:none;width:76px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#dfe6ef}
+.part .pth img{width:100%;height:100%;object-fit:cover}
+.part{align-items:center}

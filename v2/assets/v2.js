@@ -189,7 +189,7 @@
     $$("[data-rail]").forEach((b) => b.addEventListener("click", () => { const r = $("#rail"); r.scrollBy({ left: (+b.dataset.rail) * r.clientWidth * 0.8, behavior: "smooth" }); }));
 
     // parts + news
-    $("#parts").innerHTML = D.parts.map((p) => `<div class="part">${ic(p.icon)}<div><b>${p.name}</b><span>${p.desc}</span></div></div>`).join("");
+    $("#parts").innerHTML = D.parts.map((p) => `<div class="part"><span class="pth"><img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;maxres&#39;,&#39;sd&#39;)"></span><div><b>${p.name}</b><span>${p.desc}</span></div></div>`).join("");
     $("#posts").innerHTML = D.posts.map((p) => `<a class="post" href="bai-viet.html?id=${p.id}">${thumb(p.video, "")}<div><small>${p.date}</small><h3>${p.title}</h3></div></a>`).join("");
 
     $("#quote-form").innerHTML = quoteForm();
@@ -291,10 +291,10 @@
     main.innerHTML = head("Phụ tùng – vật tư ngành in", "Trục in, bản in, mực, dao gạt mực và phụ kiện cho máy in flexo. Có sẵn cho máy của Quang Minh Đạt và nhiều dòng máy khác.", ["<span>Phụ tùng</span>"]) + `
       <section class="sec" style="padding-top:40px"><div class="wrap">
         <div class="parts-grid">${D.parts.map((p) => `
-          <article class="pcard"><div class="ic">${ic(p.icon)}</div><h3>${p.name}</h3><p>${p.desc}</p>
-            <div class="pcard-ctas"><a class="btn btn-blue btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic("message")} Hỏi giá qua Zalo</a><a class="btn btn-line btn-sm" href="#bao-gia" data-part="${p.name}">Gửi yêu cầu</a></div></article>`).join("")}
+          <article class="pcard"><div class="pimg"><img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;maxres&#39;,&#39;sd&#39;)"><span class="ic">${ic(p.icon)}</span></div><div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p>
+            <div class="pcard-ctas"><a class="btn btn-blue btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic("message")} Hỏi giá qua Zalo</a><a class="btn btn-line btn-sm" href="#bao-gia" data-part="${p.name}">Gửi yêu cầu</a></div></div></article>`).join("")}
         </div>
-        <span class="note">${ic("alert")} Danh mục mẫu, chờ công ty gửi danh sách phụ tùng và ảnh thật</span>
+        <span class="note">${ic("alert")} Ảnh lấy từ video YouTube của công ty; sẽ thay bằng ảnh chụp từng phụ tùng khi công ty gửi</span>
       </div></section>
       <section id="bao-gia"><div class="wrap"><div class="quote">
         <div><div class="kicker" style="color:#ff9ea2">Phụ tùng</div><h2>Cần phụ tùng cho máy của bạn?</h2><p>Gửi tên phụ tùng, khổ máy hoặc ảnh chụp bộ phận cần thay qua Zalo để được báo giá nhanh nhất.</p>

@@ -15,13 +15,14 @@ window.DAMECO = {
     youtube: "https://www.youtube.com/@ctydameco696",
     facebook: "https://www.facebook.com/dai.dotrong.54",
   },
+  // photo = khung hình từ video YouTube của công ty (ảnh thật, tạm dùng tới khi có ảnh chụp phụ tùng riêng)
   parts: [
-    { icon: "cog", name: "Trục in, trục anilox", desc: "Trục in flexo, trục đồng, trục anilox theo khổ máy." },
-    { icon: "image", name: "Bản in flexo", desc: "Làm bản in theo mẫu logo, hình ảnh của khách." },
-    { icon: "droplet", name: "Mực in", desc: "Mực nước, mực dầu cho màng, giấy, vải không dệt." },
-    { icon: "wrench", name: "Dao gạt mực", desc: "Dao gạt mực thay thế cho các dòng máy flexo." },
-    { icon: "layers", name: "Băng keo dán bản", desc: "Băng keo 2 mặt chuyên dán bản in flexo." },
-    { icon: "package", name: "Phụ kiện máy in", desc: "Bạc đạn, bánh răng, cảm biến, bộ điều khiển…" },
+    { icon: "cog", name: "Trục in, trục anilox", photo: "https://i.ytimg.com/vi/NCGKk2JnBdo/maxres2.jpg", desc: "Trục in flexo, trục đồng, trục anilox theo khổ máy." },
+    { icon: "image", name: "Bản in flexo", photo: "https://i.ytimg.com/vi/am6sNnrElZg/maxres3.jpg", desc: "Làm bản in theo mẫu logo, hình ảnh của khách." },
+    { icon: "droplet", name: "Mực in", photo: "https://i.ytimg.com/vi/PXeVvWKnqqI/maxres3.jpg", desc: "Mực nước, mực dầu cho màng, giấy, vải không dệt." },
+    { icon: "wrench", name: "Dao gạt mực", photo: "https://i.ytimg.com/vi/2Nze4Lj7BSo/maxres2.jpg", desc: "Dao gạt mực thay thế cho các dòng máy flexo." },
+    { icon: "layers", name: "Băng keo dán bản", photo: "https://i.ytimg.com/vi/A8Pi_sAk3oM/maxres2.jpg", desc: "Băng keo 2 mặt chuyên dán bản in flexo." },
+    { icon: "package", name: "Phụ kiện máy in", photo: "https://i.ytimg.com/vi/ELnaYn468nk/maxres2.jpg", desc: "Bạc đạn, bánh răng, cảm biến, bộ điều khiển…" },
   ],
   posts: [
     { id: "chon-may-in-khan-lanh", body: ["Trước khi đầu tư máy in khăn lạnh, xưởng nên xác định rõ ba điều: sản lượng mỗi ngày, số màu cần in và khổ khăn đang sản xuất.","Với xưởng nhỏ in logo 1 màu đơn giản, máy 1 màu bán tự động là đủ, chi phí đầu tư thấp và dễ vận hành. Khi đơn hàng tăng hoặc khách yêu cầu in logo nhiều màu, máy 2–3 màu tự động giúp in một lần ra thành phẩm, tiết kiệm nhân công.","Nên mang mẫu khăn và file logo đến xưởng để chạy thử trực tiếp trên máy. Đây là cách chắc chắn nhất để biết máy có in đúng màu, đúng tốc độ mong muốn hay không.","Ngoài giá máy, hãy hỏi kỹ về thời gian giao máy, bảo hành, phụ tùng thay thế và việc hướng dẫn công nhân vận hành."], video: "x_SBAmoq2ro", date: "20/11/2026", title: "Cách chọn máy in khăn lạnh phù hợp với sản lượng xưởng", excerpt: "1 màu hay 2 màu, bán tự động hay tự động? Những điều cần biết trước khi đầu tư máy in khăn lạnh." },

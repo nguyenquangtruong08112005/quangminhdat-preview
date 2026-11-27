@@ -167,7 +167,7 @@
   // ---------- page: parts ----------
   if (page === "parts") {
     $("#parts").innerHTML = D.parts.map((p) => `
-      <div class="part"><div class="ic">${icon(p.icon)}</div><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="part"><div class="part-img"><img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;maxres&#39;,&#39;sd&#39;)"><span class="ic">${icon(p.icon)}</span></div><h3>${p.name}</h3><p>${p.desc}</p>
         <div class="part-actions"><a class="btn btn-ghost" href="https://zalo.me/${C.phoneRaw}" target="_blank" rel="noopener">Hỏi giá qua Zalo</a></div></div>`).join("");
   }
 
