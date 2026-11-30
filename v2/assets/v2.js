@@ -54,7 +54,7 @@
         <span><a href="${C.youtube}" target="_blank" rel="noopener">YouTube</a> · <a href="${C.facebook}" target="_blank" rel="noopener">Facebook</a> · <a href="${zalo}" target="_blank" rel="noopener">Zalo</a></span></div>
     </div></footer>
     <div class="fab"><a class="zalo" href="${zalo}" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a><a class="call" href="tel:${C.phoneRaw}" aria-label="Gọi ${C.phone}">${ic("phone")}</a></div>
-    <div class="ver">Phương án 2 · <a href="${V1}">xem phương án 1</a></div>
+    <div class="ver">Phương án 2 · <a href="../">xem các phương án khác</a></div>
     <div class="toast" id="toast" role="status">${ic("checkCircle")}<span></span></div>`);
 
   const hdr = $("#hdr");
