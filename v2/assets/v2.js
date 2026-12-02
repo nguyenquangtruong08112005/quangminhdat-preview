@@ -316,7 +316,7 @@
 
   // ---------- parts ----------
   if (page === "parts") {
-    main.innerHTML = head("Phụ tùng – vật tư ngành in", "Trục in, bản in, mực, dao gạt mực và phụ kiện cho máy in flexo. Có sẵn cho máy của Quang Minh Đạt và nhiều dòng máy khác.", ["<span>Phụ tùng</span>"]) + `
+    main.innerHTML = head("Phụ tùng – vật tư ngành in", "Trục in, bản in, mực, dao gạt mực và phụ kiện cho máy in Flexo. Có sẵn cho máy của Quang Minh Đạt và nhiều dòng máy khác.", ["<span>Phụ tùng</span>"]) + `
       <section class="sec" style="padding-top:40px"><div class="wrap">
         <div class="parts-grid">${D.parts.map((p) => `
           <article class="pcard"><div class="pimg"><img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;maxres&#39;,&#39;sd&#39;)"><span class="ic">${ic(p.icon)}</span></div><div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p>

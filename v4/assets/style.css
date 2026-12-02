@@ -188,7 +188,7 @@ table.spec{width:100%;border-collapse:collapse;font-size:17px;margin-bottom:24px
   .nav{order:3;width:100%;margin:0;overflow-x:auto;gap:20px;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
   .nav a{white-space:nowrap}
-  html{scroll-padding-top:112px}
+  html{scroll-padding-top:72px} /* one-row header + menu button */
   .hero{min-height:0}
   .hero-copy{padding-block:64px 44px}
   .strip-row{grid-template-columns:1fr 1fr}.strip-row>div:nth-child(2){border-right:0}.strip-row>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.strip-row>div:nth-child(3){padding-left:0}

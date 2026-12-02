@@ -180,7 +180,7 @@ table.spec,table.apps{width:100%;border-collapse:collapse;font-size:15px;min-wid
   .nav::-webkit-scrollbar{display:none}
   .nav a{white-space:nowrap}
   .tel{margin-left:auto}
-  html{scroll-padding-top:120px}
+  html{scroll-padding-top:72px} /* one-row header + menu button */
   .hero,.spot,.about,.contact{grid-template-columns:minmax(0,1fr)}
   .hero{gap:28px;padding-block:32px}
   .quote-box{position:static}

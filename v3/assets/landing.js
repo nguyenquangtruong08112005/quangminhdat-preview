@@ -74,7 +74,7 @@
       const z = e.target.closest("[data-zalo]");
       if (z) {
         const m = D.machines.find((x) => x.id === z.dataset.zalo);
-        const msg = m ? `Chào Quang Minh Đạt, tôi quan tâm ${m.name} (${m.code}). Nhờ tư vấn và báo giá giúp tôi.` : "Chào Quang Minh Đạt, tôi cần tư vấn máy in flexo.";
+        const msg = m ? `Chào Quang Minh Đạt, tôi quan tâm ${m.name} (${m.code}). Nhờ tư vấn và báo giá giúp tôi.` : "Chào Quang Minh Đạt, tôi cần tư vấn máy in Flexo.";
         navigator.clipboard?.writeText(msg).then(() => toast("Đã chép sẵn tin nhắn, dán vào Zalo để gửi."), () => {});
       }
       const soon = e.target.closest("[data-soon]");
@@ -165,6 +165,7 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     secs.forEach((s) => io.observe(s));
+    const hero = $(".hero"); if (hero) io.observe(hero); // no menu link points here, so reaching it clears the highlight
   }
   mobileMenu();
 
