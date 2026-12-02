@@ -22,7 +22,7 @@
   nav.className = "dn";
   nav.setAttribute("aria-label", "Chọn phương án demo");
   nav.innerHTML = `<a class="dn-all" href="../" title="Xem tất cả phương án">Tất cả</a><span class="dn-name">Phương án ${cur} · ${V[cur - 1][1]}</span>` +
-    V.map(([n, t]) => `<a href="../v${n}/" title="Phương án ${n}: ${t}"${n === cur ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+    [1, 6, 7, 8, 5, 4, 2, 3].map((n) => [n, V[n - 1][1]]).map(([n, t]) => `<a href="../v${n}/" title="Phương án ${n}: ${t}"${n === cur ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   document.body.appendChild(nav);
 
   // sit above the phone contact bar when one is showing
