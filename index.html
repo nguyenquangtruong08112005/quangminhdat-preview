@@ -1,33 +1,150 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi">
+<head>
+<meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quang Minh Đạt – Bản demo giao diện</title>
+<title>Quang Minh Đạt – Các phương án giao diện</title>
+<link rel="icon" href="v1/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:#050f20;color:#fff;display:grid;place-items:center;padding:32px 16px}
-  main{max-width:1080px;width:100%} .mark{display:inline-block;background:#e3262d;font-weight:800;letter-spacing:.06em;padding:8px 12px;border-radius:9px}
-  h1{font-size:clamp(28px,4vw,44px);margin:20px 0 8px;letter-spacing:-.02em} p.lead{color:#a9bfdd;margin:0 0 32px;line-height:1.6}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px} h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#9cc4ff;margin:34px 0 14px}
-  a.card{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
-  a.card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)} .tag{font-size:13px;font-weight:600;color:#9cc4ff;text-transform:uppercase;letter-spacing:.06em}
-  a.card b{font-size:24px} a.card span{color:#c3d3ea;line-height:1.55} a.card em{font-style:normal;color:#ff6b70;font-weight:600;margin-top:auto}
-  .foot{margin-top:28px;color:#7f93b3;font-size:14px;line-height:1.6}
-</style></head><body><main>
-  <img src="v1/assets/logo.svg" alt="DAMECO" style="height:64px;background:#fff;border-radius:12px;padding:6px 10px">
-  <h1>Bản demo giao diện website Quang Minh Đạt</h1>
-  <p class="lead">Chọn phương án để xem. Thông số, số liệu là dữ liệu mẫu, ảnh và video lấy từ kênh YouTube của công ty.</p>
-  <h2>Phương án mới · trang chủ</h2>
-  <div class="cards">
-    <a class="card" href="v3/"><span class="tag">Phương án 3 · Bảng thông số</span><b>Gọn, chính xác như bảng kỹ thuật</b><span>Nền xám nhạt, đường kẻ mảnh, mã máy và thông số bằng chữ đơn cách. Bảng so sánh các biến thể máy cạnh nhau.</span><em>Xem phương án 3 →</em></a>
-    <a class="card" href="v4/"><span class="tag">Phương án 4 · Xưởng chế tạo</span><b>Mạnh, nhiều ảnh xưởng thật</b><span>Ảnh máy lớn, tiêu đề chữ in hoa cao, nút vuông. Nhấn mạnh chạy thử tại xưởng trước khi mua.</span><em>Xem phương án 4 →</em></a>
-    <a class="card" href="v5/"><span class="tag">Phương án 5 · Gần gũi</span><b>Dễ đọc, dễ gọi trên điện thoại</b><span>Nền trắng, màu xanh của logo, nút lớn, thanh Gọi / Zalo / Báo giá cố định trên điện thoại, có hỏi đáp.</span><em>Xem phương án 5 →</em></a>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:#f3f4f7;color:#141824;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+  header{background:#fff;border-bottom:1px solid #e2e5ea}
+  header .wrap{display:flex;align-items:center;gap:16px;padding-block:14px}
+  header img{height:44px;width:auto}
+  header span{color:#5b6372;font-size:14px}
+  .intro{padding-block:40px 8px}
+  h1{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+  .intro p{margin:0;color:#4a5262;max-width:68ch}
+  .how{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:14.5px;color:#4a5262}
+  .how li::before{content:"✓";color:#d7141a;font-weight:700;margin-right:6px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-block:28px 48px}
+  .card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:0 16px 36px rgba(20,24,36,.1);transform:translateY(-2px)}
+  .shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#dfe3ea;border-bottom:1px solid #e2e5ea}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+  .card:hover .shot img{transform:scale(1.02)}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tag{font-size:13px;font-weight:600;color:#d7141a;text-transform:uppercase;letter-spacing:.05em}
+  h2{font-size:22px;line-height:1.25;margin:0}
+  .body p{margin:0;color:#4a5262}
+  .pages{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+  .pages a{display:inline-block;padding:5px 11px;border-radius:999px;background:#f0f2f6;font-size:13.5px;text-decoration:none;color:#2b3242}
+  .pages a:hover{background:#293189;color:#fff}
+  .go{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none}
+  .btn.main{background:#d7141a;color:#fff}.btn.main:hover{background:#b30f14}
+  .btn.line{border:1.5px solid #c9ced8;color:#2b3242}.btn.line:hover{border-color:#293189;color:#293189}
+  .card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .card.wide .shot{aspect-ratio:auto;height:100%;min-height:280px;border-bottom:0;border-right:1px solid #e2e5ea}
+  footer{border-top:1px solid #e2e5ea;background:#fff;color:#5b6372;font-size:14px}
+  footer .wrap{padding-block:20px}
+  @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.card.wide{grid-template-columns:minmax(0,1fr)}.card.wide .shot{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid #e2e5ea}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="v1/assets/logo.svg" alt="DAMECO – Cơ điện tử Quang Minh Đạt" width="120" height="44"><span>Bản xem trước giao diện website</span></div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Chọn một phương án giao diện để xem</h1>
+    <p>Có 8 phương án cho website Công ty TNHH Cơ điện tử Quang Minh Đạt. Ảnh máy cắt nền, phụ tùng và xưởng là ảnh thật công ty gửi; ảnh nhỏ trên thẻ từng máy lấy từ video YouTube của công ty. Thông số máy là số liệu mẫu, giá luôn để "Liên hệ".</p>
+    <ul class="how">
+      <li>Bấm vào ảnh hoặc nút "Xem" để mở phương án</li>
+      <li>Trong trang demo, thanh "Tất cả · 1 … 8" ở góc dưới bên trái để chuyển nhanh</li>
+      <li>Nên xem thử cả trên điện thoại</li>
+    </ul>
+  </section>
+
+  <div class="grid">
+    <article class="card wide">
+      <a class="shot" href="v2/" aria-label="Xem phương án 2"><img src="thumbs/v2.webp" width="1440" height="900" alt="Trang chủ phương án 2"></a>
+      <div class="body">
+        <span class="tag">Phương án 2 · Đủ các trang</span>
+        <h2>Hiện đại, có mô hình máy in 3D</h2>
+        <p>Đầu trang là mô hình máy in xoay được để xem nguyên lý in Flexo, ngay dưới là các máy thật chụp tại xưởng. Có đủ trang sản phẩm, chi tiết máy, phụ tùng, video, tin tức, giới thiệu và liên hệ.</p>
+        <ul class="pages"><li><a href="v2/">Trang chủ</a></li><li><a href="v2/san-pham.html">Sản phẩm</a></li><li><a href="v2/may.html">Chi tiết máy</a></li><li><a href="v2/phu-tung.html">Phụ tùng</a></li><li><a href="v2/video.html">Video</a></li><li><a href="v2/gioi-thieu.html">Giới thiệu</a></li><li><a href="v2/lien-he.html">Liên hệ</a></li></ul>
+        <div class="go"><a class="btn main" href="v2/">Xem phương án 2</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="v1/" aria-label="Xem phương án 1"><img src="thumbs/v1.webp" width="1440" height="900" alt="Trang chủ phương án 1" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">Phương án 1 · Đủ các trang</span>
+        <h2>Truyền thống, rõ ràng</h2>
+        <p>Nền sáng, màu xanh dương, ảnh máy thật trên nền xưởng ở đầu trang. Bố cục quen thuộc của các trang bán máy, đủ các trang con.</p>
+        <ul class="pages"><li><a href="v1/">Trang chủ</a></li><li><a href="v1/san-pham.html">Sản phẩm</a></li><li><a href="v1/may.html">Chi tiết máy</a></li><li><a href="v1/phu-tung.html">Phụ tùng</a></li><li><a href="v1/gioi-thieu.html">Giới thiệu</a></li><li><a href="v1/lien-he.html">Liên hệ</a></li></ul>
+        <div class="go"><a class="btn main" href="v1/">Xem phương án 1</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="v3/" aria-label="Xem phương án 3"><img src="thumbs/v3.webp" width="1440" height="900" alt="Trang chủ phương án 3" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">Phương án 3 · Trang chủ</span>
+        <h2>Bảng thông số kỹ thuật</h2>
+        <p>Máy thật trình bày như bản vẽ kỹ thuật, có chú thích từng bộ phận. Bảng so sánh thông số các máy cùng nhóm đặt cạnh nhau.</p>
+        <div class="go"><a class="btn main" href="v3/">Xem phương án 3</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="v4/" aria-label="Xem phương án 4"><img src="thumbs/v4.webp" width="1440" height="900" alt="Trang chủ phương án 4" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">Phương án 4 · Trang chủ</span>
+        <h2>Xưởng chế tạo, mạnh mẽ</h2>
+        <p>Ảnh xưởng lớn, chữ in hoa đậm, nút vuông. Nhấn mạnh việc mang mẫu đến xưởng xem máy chạy trước khi mua.</p>
+        <div class="go"><a class="btn main" href="v4/">Xem phương án 4</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="v5/" aria-label="Xem phương án 5"><img src="thumbs/v5.webp" width="1440" height="900" alt="Trang chủ phương án 5" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">Phương án 5 · Trang chủ</span>
+        <h2>Gần gũi, dễ gọi trên điện thoại</h2>
+        <p>Nền trắng, nút lớn, máy xếp theo sản phẩm cần in, có phần hỏi đáp. Thanh Gọi, Zalo, Báo giá luôn ở cuối màn hình điện thoại.</p>
+        <div class="go"><a class="btn main" href="v5/">Xem phương án 5</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="v6/" aria-label="Xem phương án 6"><img src="thumbs/v6.webp" width="1440" height="900" alt="Trang chủ phương án 6" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">Phương án 6 · Trang chủ</span>
+        <h2>Bản in: trang như tờ in thử</h2>
+        <p>Nền giấy, dấu cắt, dấu chồng màu và dải màu như tờ in thử Flexo. Mở đầu bằng câu hỏi bao bì cần mấy màu để chọn máy.</p>
+        <div class="go"><a class="btn main" href="v6/">Xem phương án 6</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="v7/" aria-label="Xem phương án 7"><img src="thumbs/v7.webp" width="1440" height="900" alt="Trang chủ phương án 7" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">Phương án 7 · Trang chủ</span>
+        <h2>Cuộn màng chạy qua trang</h2>
+        <p>Một dải màng in chạy giữa các phần và chuyển động khi cuộn trang. Có sơ đồ máy in Flexo để xem máy in thế nào.</p>
+        <div class="go"><a class="btn main" href="v7/">Xem phương án 7</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="v8/" aria-label="Xem phương án 8"><img src="thumbs/v8.webp" width="1440" height="900" alt="Trang chủ phương án 8" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">Phương án 8 · Trang chủ</span>
+        <h2>Tổ ong, theo màu nhận diện</h2>
+        <p>Lấy cảm hứng từ banner của công ty: nền xám nhạt, xanh navy chính thức, khung tổ ong. Gọn và ít chi tiết.</p>
+        <div class="go"><a class="btn main" href="v8/">Xem phương án 8</a></div>
+      </div>
+    </article>
   </div>
-  <h2>Phương án trước · đủ các trang</h2>
-  <div class="cards">
-    <a class="card" href="v1/"><span class="tag">Phương án 1</span><b>Giao diện sáng, truyền thống</b><span>Đầy đủ các trang: sản phẩm, chi tiết máy, phụ tùng, video, tin tức, giới thiệu, tuyển dụng, liên hệ, trang quản trị.</span><em>Xem phương án 1 →</em></a>
-    <a class="card" href="v2/"><span class="tag">Phương án 2</span><b>Hiện đại, máy in 3D tương tác</b><span>Trang chủ có mô hình máy in xoay được, chọn số màu 1–4 để lọc máy. Đủ các trang: sản phẩm, chi tiết máy, phụ tùng, video, tin tức, giới thiệu, tuyển dụng, liên hệ.</span><em>Xem phương án 2 →</em></a>
-  </div>
-  <p class="foot">Bản xem trước, chưa phải website chính thức. Góp ý trực tiếp cho bên làm web.</p>
-</main></body></html>
+</main>
+
+<footer><div class="wrap">Bản xem trước, chưa phải website chính thức. Góp ý gửi cho bên làm web qua Zalo.</div></footer>
+</body>
+</html>

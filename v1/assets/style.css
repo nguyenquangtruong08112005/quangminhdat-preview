@@ -288,3 +288,60 @@ footer.site li .i{margin-top:3px;color:#7f97ad}
 .part-img img{width:100%;height:100%;object-fit:cover;display:block}
 .part-img .ic{position:absolute;left:14px;bottom:-20px;margin:0;box-shadow:0 4px 12px rgba(0,0,0,.15);background:#fff}
 .part h3{margin-top:12px}
+
+/* 03/12: real photos, workshop visit, footer + map, floating call, phone dock */
+.hero{--hero-img:url(img/w-wide.webp)}
+.hero-cut{justify-self:center;width:auto;height:auto;max-width:100%;max-height:470px;filter:drop-shadow(0 24px 36px rgba(0,0,0,.45))}
+.real-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.real{display:flex;flex-direction:column;gap:6px}
+.real-img{aspect-ratio:3/4;border-radius:var(--radius);background:#fff;border:1px solid var(--line);padding:12px;display:grid;place-items:center;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.real-img img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
+.real:hover .real-img{transform:translateY(-2px);box-shadow:0 12px 26px rgba(8,38,77,.12)}
+.real:hover .real-img img{transform:scale(1.03)}
+.real b{font-size:14.5px;line-height:1.35}
+.real small{color:var(--orange);font-weight:700;font-size:13px}
+.visit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.visit>img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+.visit h2{color:var(--navy);font-size:28px}
+.visit p{color:var(--muted)}
+.ticks{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px}
+.ticks li{padding-left:26px;position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:.45em;width:10px;height:6px;border-left:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(-45deg)}
+.visit .actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-outline-dark{border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+.real-gal figure{margin:0;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.real-gal img{width:100%;height:100%;object-fit:cover}
+.real-gal figure:last-child img{object-fit:contain;padding:8px}
+.part-img{background:#fff;border-bottom:1px solid var(--line)}
+.part-img img{position:absolute;inset:0;object-fit:contain;padding:14px 14px 28px}
+footer.site .legal{color:#7f97ad;font-size:13.5px;margin:10px 0 0}
+footer.site .social a{width:38px;height:38px}
+.foot-tel{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
+.foot-tel .i{width:20px;height:20px;color:#ff6b6f}
+.foot-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.foot-btns a{padding:9px 14px;border-radius:8px;font-weight:700;font-size:14px;color:#fff}
+.foot-btns .z{background:#0068ff}
+.foot-btns .q{background:var(--orange)}
+.foot-btns a:hover{filter:brightness(1.1)}
+.foot-map{position:relative;margin-top:36px;height:300px;border-radius:12px;overflow:hidden;background:#163e6e}
+.foot-map iframe{width:100%;height:100%;border:0;display:block}
+.foot-map .btn{position:absolute;left:16px;bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.float{align-items:flex-end}
+.float .call{width:auto;padding:0 18px 0 15px;border-radius:99px;display:flex;gap:8px;font-size:16px}
+.float .call span{font-weight:800;letter-spacing:.2px}
+.dock{display:none}
+@media (max-width:1120px){.real-row{grid-template-columns:repeat(3,minmax(0,1fr))}.visit{grid-template-columns:minmax(0,1fr)}.hero-cut{max-height:340px}}
+@media (max-width:600px){
+  .real-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero-cut{max-height:260px}
+  .float{display:none}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+  .dock a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;font-weight:700;font-size:15px;color:#fff}
+  .dock .i{width:18px;height:18px}
+  .dock .call{background:#e53935}
+  .dock .zalo{background:#0068ff}
+  .dock .quote{background:var(--navy)}
+  body{padding-bottom:66px}
+  .foot-map{height:230px}
+}
+@media (max-width:380px){header.site .wrap{gap:12px}.logo{min-width:0;gap:8px}.logo .mark{width:70px}.logo .mark svg{width:100%;height:auto}.logo .name{font-size:14.5px}.logo .name small{font-size:10px}}

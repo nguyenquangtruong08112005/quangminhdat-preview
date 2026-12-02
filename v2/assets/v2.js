@@ -39,22 +39,24 @@
   document.body.insertAdjacentHTML("beforeend", `
     <footer class="ftr"><div class="wrap">
       <div class="cols">
-        <div>${logo}<p>${C.fullName}. Thiết kế và chế tạo máy in Flexo 1–4 màu tại TP. Hồ Chí Minh từ ${C.founded}.</p></div>
-        <div><h4>Sản phẩm</h4><ul>${D.categories.map((c) => `<li><a href="san-pham.html?cat=${c.id}">${c.short}</a></li>`).join("")}</ul></div>
+        <div>${logo}<p>Thiết kế và chế tạo máy in Flexo 1–4 màu tại xưởng Bình Chánh từ ${C.founded}. Bán phụ tùng tại xưởng.</p><p class="legal">${C.fullName}<br>MST ${C.taxCode}</p>
+          <div class="social"><a href="${C.facebook}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">${ic("facebook")}</a><a href="${C.youtube}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">${ic("play")}</a><a href="${zalo}" target="_blank" rel="noopener" title="Zalo">Zalo</a></div></div>
+        <div><h4>Máy in Flexo</h4><ul>${D.categories.map((c) => `<li><a href="san-pham.html?cat=${c.id}">${c.short}</a></li>`).join("")}<li><a href="san-pham.html">Tất cả máy</a></li></ul></div>
         <div><h4>Công ty</h4><ul>
-          <li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="phu-tung.html">Phụ tùng – vật tư</a></li>
-          <li><a href="video.html">Video máy chạy</a></li><li><a href="tin-tuc.html">Tin tức</a></li><li><a href="tuyen-dung.html">Tuyển dụng</a></li><li><a href="lien-he.html">Liên hệ</a></li></ul></div>
-        <div><h4>Liên hệ</h4><ul>
+          <li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="phu-tung.html">Phụ tùng máy in</a></li>
+          <li><a href="video.html">Video máy chạy</a></li><li><a href="tin-tuc.html">Tin tức</a></li><li><a href="lien-he.html">Liên hệ</a></li></ul></div>
+        <div><h4>Liên hệ</h4><a class="ftr-tel" href="tel:${C.phoneRaw}">${ic("phone")}${C.phone}</a><ul>
           <li class="ci">${ic("pin")}<span>${C.address}</span></li>
-          <li class="ci">${ic("phone")}<a href="tel:${C.phoneRaw}">${C.phone} (Zalo)</a></li>
           <li class="ci">${ic("mail")}<a href="mailto:${C.email}">${C.email}</a></li>
-          <li class="ci">${ic("clock")}<span>${C.hours}</span></li></ul></div>
+          <li class="ci">${ic("clock")}<span>${C.hours}</span></li></ul>
+          <div class="ftr-btns"><a class="z" href="${zalo}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="q" href="#bao-gia">Nhận báo giá</a></div></div>
       </div>
+      ${page === "contact" ? "" : `<div class="ftr-map"><iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(C.address)}&output=embed"></iframe><a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.address)}" target="_blank" rel="noopener">${ic("map")} Chỉ đường đến xưởng</a></div>`}
       <div class="bottom"><span>© ${new Date().getFullYear()} ${C.fullName} · MST ${C.taxCode}</span>
         <span><a href="${C.youtube}" target="_blank" rel="noopener">YouTube</a> · <a href="${C.facebook}" target="_blank" rel="noopener">Facebook</a> · <a href="${zalo}" target="_blank" rel="noopener">Zalo</a></span></div>
     </div></footer>
-    <div class="fab"><a class="zalo" href="${zalo}" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a><a class="call" href="tel:${C.phoneRaw}" aria-label="Gọi ${C.phone}">${ic("phone")}</a></div>
-    <div class="ver">Phương án 2 · <a href="../">xem các phương án khác</a></div>
+    <div class="fab"><a class="zalo" href="${zalo}" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a><a class="call" href="tel:${C.phoneRaw}" aria-label="Gọi ${C.phone}">${ic("phone")}<span>${C.phone}</span></a></div>
+    <nav class="dock" aria-label="Liên hệ nhanh"><a class="call" href="tel:${C.phoneRaw}">${ic("phone")}Gọi</a><a class="zalo" href="${zalo}" target="_blank" rel="noopener">${ic("message")}Zalo</a><a class="quote" href="#bao-gia">Báo giá</a></nav>
     <div class="toast" id="toast" role="status">${ic("checkCircle")}<span></span></div>`);
 
   const hdr = $("#hdr");
@@ -104,6 +106,24 @@
     e.target.reset();
     toast("Bản demo: form thật sẽ gửi yêu cầu về Gmail công ty và lưu trong trang quản trị.");
   });
+
+  // ---------- the client's own photos (../v1/assets/img, built by scripts/build-photos.py) ----------
+  const photo = (f, w, h, alt = "", lazy = true) => `<img src="${V1}assets/img/${f}.webp" width="${w}" height="${h}" alt="${alt}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
+  // parts the company sells (client answers, 02/12)
+  const PARTS = [
+    ["p-shaft", 925, 1000, "cog", "Trục phim in", "Trục dán phim (bản in) cho máy in Flexo."],
+    ["p-blade", 1000, 555, "wrench", "Dao gạt mực", "Bản 30 mm và 50 mm."],
+    ["p-tape", 571, 900, "layers", "Băng keo dán bản", "Băng keo hai mặt dán bản in lên trục."],
+  ];
+  // the "strengths" tiles: only what the company has confirmed
+  const STRENGTHS = [
+    ["factory", "Sản xuất tại Việt Nam", "Tự thiết kế cơ khí, điện, điều khiển và lắp ráp tại xưởng Bình Chánh."],
+    ["wrench", "Chế tạo theo yêu cầu", "Điều chỉnh khổ in, số màu, bộ phận theo sản phẩm của khách."],
+    ["video", "Xem máy chạy thật", "Video trên kênh YouTube, hoặc hẹn giờ đến xưởng xem máy."],
+    ["package", "Phụ tùng tại xưởng", "Trục phim in, bộ trục lấy mực, dao gạt mực 30 và 50 mm, băng keo dán bản."],
+    ["tag", "Giá theo cấu hình máy", "Giá phụ thuộc khổ in, số màu và bộ phận đi kèm. Gửi mẫu qua Zalo để được báo giá đúng máy."],
+    ["shield", "Lắp đặt, hướng dẫn vận hành", "Kỹ thuật lắp máy, hướng dẫn công nhân vận hành, sau đó hỗ trợ, bảo hành qua điện thoại và Zalo."],
+  ];
 
   // ---------- machine card ----------
   const card = (m) => `
@@ -197,17 +217,18 @@
       if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
     }
 
-    // strengths
-    const S = [
-      ["factory", "Sản xuất tại Việt Nam", "Tự thiết kế cơ khí, điện, điều khiển và lắp ráp tại xưởng Bình Chánh."],
-      ["wrench", "Chế tạo theo yêu cầu", "Điều chỉnh khổ in, số màu, bộ phận theo sản phẩm của khách."],
-      ["thumbsUp", "Dễ sử dụng", "Thiết kế đơn giản, công nhân làm quen nhanh."],
-      ["package", "Phụ tùng có sẵn", "Không phải chờ nhập khẩu khi cần thay thế."],
-      ["tag", "Giá hợp lý", "Rẻ hơn máy nhập khẩu cùng tính năng."],
-      ["shield", "Hậu mãi tận tâm", "Lắp đặt, hướng dẫn vận hành, bảo hành, hỗ trợ kỹ thuật nhanh."],
+    // real machines under the 3D model (names from the client's photo folders)
+    const REAL = [
+      ["m1-btd", 920, 1203, "1 màu bán tự động"], ["m1-nilon", 949, 1400, "1 màu in túi nilon"], ["m1-350-nilon", 1015, 1184, "1 màu khổ 350 mm in nilon"],
+      ["m2-studio", 855, 1249, "2 màu bán tự động"], ["m2-350-nilon", 748, 1305, "2 màu khổ 350 mm in nilon"], ["m2-350-side", 1055, 1128, "2 màu khổ 350 mm, nhìn ngang"],
     ];
+    $("#real-row").innerHTML = REAL.map(([f, w, h, n]) =>
+      `<a class="real" href="#bao-gia"><span class="real-img">${photo(f, w, h, "Máy in Flexo " + n)}</span><b>${n}</b><small>Hỏi giá →</small></a>`).join("");
+
+    // strengths
+    const S = STRENGTHS;
     $("#bento").innerHTML =
-      `<div class="tile big">${thumb("PXKbq3YgRm8", "Máy in tại xưởng")}<div class="ic">${ic(S[0][0])}</div><h3>${S[0][1]}</h3><p>${S[0][2]} Khách có thể đến xưởng xem máy chạy với mẫu của mình.</p></div>` +
+      `<div class="tile big">${photo("w-wide", 1800, 810, "Xưởng Quang Minh Đạt tại Bình Chánh")}<div class="ic">${ic(S[0][0])}</div><h3>${S[0][1]}</h3><p>${S[0][2]} Khách có thể đến xưởng xem máy chạy với mẫu của mình.</p></div>` +
       S.slice(1).map(([i, t, p], k) => `<div class="tile${k === 0 ? " red" : k === 4 ? " wide" : ""}"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${p}</p></div>`).join("") +
       `<div class="tile wide visit"><div class="ic">${ic("map")}</div><h3>Hẹn lịch đến xưởng xem máy chạy</h3><p>${C.address}. Mang mẫu sản phẩm của bạn để chạy thử.</p><a class="btn btn-red btn-sm" href="#bao-gia">Đặt lịch xem máy</a></div>`;
 
@@ -217,7 +238,7 @@
     $$("[data-rail]").forEach((b) => b.addEventListener("click", () => { const r = $("#rail"); r.scrollBy({ left: (+b.dataset.rail) * r.clientWidth * 0.8, behavior: "smooth" }); }));
 
     // parts + news
-    $("#parts").innerHTML = D.parts.map((p) => `<div class="part"><span class="pth"><img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;maxres&#39;,&#39;sd&#39;)"></span><div><b>${p.name}</b><span>${p.desc}</span></div></div>`).join("");
+    $("#parts").innerHTML = PARTS.map(([f, w, h, , n, d]) => `<div class="part"><span class="pth">${photo(f, w, h, n)}</span><div><b>${n}</b><span>${d}</span></div></div>`).join("");
     $("#posts").innerHTML = D.posts.map((p) => `<a class="post" href="bai-viet.html?id=${p.id}">${thumb(p.video, "")}<div><small>${p.date}</small><h3>${p.title}</h3></div></a>`).join("");
 
     $("#quote-form").innerHTML = quoteForm();
@@ -316,13 +337,13 @@
 
   // ---------- parts ----------
   if (page === "parts") {
-    main.innerHTML = head("Phụ tùng – vật tư ngành in", "Trục in, bản in, mực, dao gạt mực và phụ kiện cho máy in Flexo. Có sẵn cho máy của Quang Minh Đạt và nhiều dòng máy khác.", ["<span>Phụ tùng</span>"]) + `
+    main.innerHTML = head("Phụ tùng máy in Flexo", "Trục phim in, bộ trục lấy mực, dao gạt mực 30 mm và 50 mm, băng keo dán bản. Bán tại xưởng Bình Chánh.", ["<span>Phụ tùng</span>"]) + `
       <section class="sec" style="padding-top:40px"><div class="wrap">
-        <div class="parts-grid">${D.parts.map((p) => `
-          <article class="pcard"><div class="pimg"><img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;maxres&#39;,&#39;sd&#39;)"><span class="ic">${ic(p.icon)}</span></div><div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p>
-            <div class="pcard-ctas"><a class="btn btn-blue btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic("message")} Hỏi giá qua Zalo</a><a class="btn btn-line btn-sm" href="#bao-gia" data-part="${p.name}">Gửi yêu cầu</a></div></div></article>`).join("")}
+        <div class="parts-grid">${PARTS.map(([f, w, h, i, n, d]) => `
+          <article class="pcard"><div class="pimg">${photo(f, w, h, n)}<span class="ic">${ic(i)}</span></div><div class="pbody"><h3>${n}</h3><p>${d}</p>
+            <div class="pcard-ctas"><a class="btn btn-blue btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic("message")} Hỏi giá qua Zalo</a><a class="btn btn-line btn-sm" href="#bao-gia" data-part="${n}">Gửi yêu cầu</a></div></div></article>`).join("")}
         </div>
-        <span class="note">${ic("alert")} Ảnh lấy từ video YouTube của công ty; sẽ thay bằng ảnh chụp từng phụ tùng khi công ty gửi</span>
+        <span class="note">${ic("alert")} Bộ trục lấy mực chưa có ảnh; loại khác: gọi hoặc nhắn Zalo để hỏi</span>
       </div></section>
       <section id="bao-gia"><div class="wrap"><div class="quote">
         <div><div class="kicker" style="color:#ff9ea2">Phụ tùng</div><h2>Cần phụ tùng cho máy của bạn?</h2><p>Gửi tên phụ tùng, khổ máy hoặc ảnh chụp bộ phận cần thay qua Zalo để được báo giá nhanh nhất.</p>
@@ -390,7 +411,7 @@
       <section class="sec" style="padding-top:56px"><div class="wrap about">
         <div><div class="kicker">Câu chuyện</div><h2>Máy in Flexo “made in Vietnam”</h2>
           <p>${C.fullName} (thương hiệu DAMECO) thành lập năm ${C.founded}, chuyên thiết kế và chế tạo máy in Flexo, máy in trục đồng cho các xưởng sản xuất khăn lạnh, khăn ướt, túi nilon, túi bánh mì, màng ép miệng ly, giấy và vải không dệt.</p>
-          <p>Máy được sản xuất tại xưởng ở Bình Chánh: dễ vận hành, phụ tùng thay thế có sẵn, giá hợp lý so với máy nhập khẩu. Công ty nhận chế tạo máy theo yêu cầu riêng của từng khách hàng.</p>
+          <p>Máy được thiết kế và lắp ráp tại xưởng ở Bình Chánh, phụ tùng bán ngay tại xưởng. Công ty nhận chế tạo máy theo yêu cầu riêng của từng khách hàng.</p>
           <span class="note">${ic("alert")} Đoạn giới thiệu mẫu, công ty sẽ viết lại theo câu chuyện thật</span></div>
         <div>${yt("PcAxmCDHRiQ", "Máy in Flexo 2 màu")}</div>
       </div></section>
@@ -398,8 +419,8 @@
         <div class="timeline">
           <div><b>${C.founded}</b><span>Thành lập công ty, xưởng tại Bình Chánh</span></div>
           <div><b>1–4 màu</b><span>Máy Flexo, máy kết hợp trục đồng</span></div>
-          <div><b>16+</b><span>Dòng máy đang sản xuất</span></div>
-          <div><b>Xuất khẩu</b><span>Đã có máy giao sang Trung Quốc</span></div>
+          <div><b>Làm theo mẫu</b><span>Khổ in, số màu, bộ phận đổi theo sản phẩm của khách</span></div>
+          <div><b>In thử tại xưởng</b><span>Khách mang mẫu đến xem máy chạy trước khi đặt</span></div>
         </div>
       </div></section>
       <section class="sec" style="padding-top:0"><div class="wrap">
@@ -408,11 +429,10 @@
       </div></section>
       <section class="sec" style="padding-top:0"><div class="wrap">
         <div class="sec-head"><div><div class="kicker">Hình ảnh</div><h2>Xưởng và đội ngũ</h2></div></div>
-        <div class="gallery">${["Ảnh xưởng sản xuất", "Ảnh đội ngũ kỹ thuật", "Ảnh lắp ráp máy", "Ảnh bàn giao máy cho khách"].map((t) => `<div>${ic("image")}<span>${t}</span></div>`).join("")}</div>
-        <span class="note">${ic("alert")} Chờ ảnh do nhân viên công ty chụp</span>
+        <div class="gallery real-gal">${[["w-wide", 1800, 810, "Xưởng sản xuất tại Bình Chánh"], ["w-machine", 1050, 1400, "Máy in đang lắp ráp"], ["w-line", 630, 1400, "Máy hoàn thiện trong xưởng"], ["m2-studio-b", 886, 1400, "Máy in Flexo 2 màu bán tự động"]].map(([f, w, h, t]) => `<figure>${photo(f, w, h, t)}</figure>`).join("")}</div>
+        <span class="note">${ic("alert")} Còn thiếu ảnh đội ngũ kỹ thuật và ảnh bàn giao máy</span>
       </div></section>` + ctaBand("Đến xưởng xem máy chạy", `${C.address}. Gọi trước để được hẹn giờ.`);
-    const S = [["factory", "Sản xuất tại Việt Nam", "Tự thiết kế cơ khí, điện, điều khiển và lắp ráp tại xưởng."], ["wrench", "Chế tạo theo yêu cầu", "Điều chỉnh khổ in, số màu theo sản phẩm của khách."], ["thumbsUp", "Dễ sử dụng", "Công nhân làm quen nhanh."], ["package", "Phụ tùng có sẵn", "Không phải chờ nhập khẩu."], ["tag", "Giá hợp lý", "Rẻ hơn máy nhập khẩu cùng tính năng."], ["shield", "Hậu mãi tận tâm", "Lắp đặt, hướng dẫn vận hành, bảo hành, hỗ trợ kỹ thuật nhanh."]];
-    $("#bento").innerHTML = S.map(([i, t, p], k) => `<div class="tile${k === 1 ? " red" : ""}"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
+    $("#bento").innerHTML = STRENGTHS.map(([i, t, p], k) => `<div class="tile${k === 1 ? " red" : ""}"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
     $("#bento").classList.add("b3");
   }
 
@@ -461,3 +481,6 @@
 
   if (window.hydrateIcons) window.hydrateIcons();
 })();
+
+// demo-only switcher between the preview options
+document.body.appendChild(Object.assign(document.createElement("script"), { src: "../v1/assets/demo-nav.js" }));

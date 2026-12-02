@@ -39,7 +39,7 @@
   <section class="wrap proof" aria-label="Điểm mạnh">
     <div><b>Chạy thử tại xưởng</b>Mang mẫu của bạn đến in thử trên máy thật.</div>
     <div><b>Chế tạo theo yêu cầu</b>Đổi khổ in, số màu, bộ phận theo sản phẩm.</div>
-    <div><b>Phụ tùng có sẵn</b>Trục phim in, dao gạt mực, băng keo.</div>
+    <div><b>Phụ tùng tại xưởng</b>Trục phim in, dao gạt mực, băng keo.</div>
     <div><b>Thành lập 2020</b>Xưởng tại Bình Chánh, TP. Hồ Chí Minh.</div>
   </section>
 
@@ -60,22 +60,21 @@
   </section>
 
   <section class="sec" id="chay-thu">
-    <div class="wrap">
-      <h2>Mua máy như thế nào?</h2>
-      <p class="sub">Quy trình mẫu, chờ công ty xác nhận.</p>
-      <ol class="steps">
-        <li><b>Gọi hoặc nhắn Zalo</b><span>Cho biết sản phẩm cần in, khổ, số màu và sản lượng mỗi ngày.</span></li>
-        <li><b>Đến xưởng chạy thử</b><span>Mang mẫu của bạn đến, xem máy in thật trước khi đặt.</span></li>
-        <li><b>Chế tạo máy</b><span>Thống nhất cấu hình, công ty sản xuất và kiểm tra máy.</span></li>
-        <li><b>Lắp đặt, hướng dẫn</b><span>Bàn giao, hướng dẫn công nhân vận hành, bảo hành.</span></li>
-      </ol>
+    <div class="wrap visit">
+      <img src="../v1/assets/img/w-machine.webp" width="1050" height="1400" alt="Máy in đang lắp ráp tại xưởng Quang Minh Đạt" loading="lazy" decoding="async">
+      <div>
+        <h2>Xem máy chạy tại xưởng</h2>
+        <p class="sub">Mang mẫu sản phẩm của bạn đến xưởng ở Bình Chánh để xem máy in thật trước khi quyết định. Gọi trước để kỹ thuật chuẩn bị máy.</p>
+        <ul class="ticks"><li>Chạy thử với mẫu khăn, túi, màng của bạn</li><li>Hỏi trực tiếp kỹ thuật về khổ in, số màu, tốc độ</li><li>Đổi khổ in, số màu, bộ phận theo sản phẩm</li></ul>
+        <div class="btns" id="visit-btns"></div>
+      </div>
     </div>
   </section>
 
   <section class="sec soft" id="phu-tung">
     <div class="wrap">
-      <h2>Phụ tùng, vật tư ngành in</h2>
-      <p class="sub">Có sẵn tại xưởng, không phải chờ nhập khẩu.</p>
+      <h2>Phụ tùng máy in</h2>
+      <p class="sub">Trục phim in, bộ trục lấy mực, dao gạt mực 30 mm và 50 mm, băng keo dán bản. Bán tại xưởng Bình Chánh.</p>
       <div class="parts" id="parts"></div>
     </div>
   </section>
@@ -114,7 +113,15 @@
   </section>
 </main>
 
-<footer class="foot"><div class="wrap foot-row"><div id="foot-logo" class="foot-logo"></div><p id="foot-text"></p></div></footer>
+<footer class="foot">
+  <div class="wrap foot-cols">
+    <div><div id="foot-logo" class="foot-logo"></div><p id="foot-text"></p><div class="foot-social" id="foot-social"></div></div>
+    <div><h4>Máy in Flexo</h4><ul id="foot-cats"></ul></div>
+    <div><h4>Liên hệ</h4><a class="foot-tel" id="foot-tel"></a><ul id="foot-contact"></ul></div>
+  </div>
+  <div class="wrap"><div class="foot-map" id="foot-map"></div><p class="foot-bottom" id="foot-bottom"></p></div>
+</footer>
+<div class="fab" id="fab"></div>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
   <div class="sheet-in">
@@ -131,7 +138,7 @@
 </dialog>
 
 <nav class="dock" aria-label="Liên hệ nhanh" id="dock"></nav>
-<a class="demo-badge" href="../">Phương án 5 · xem các phương án khác</a>
+<script src="../v1/assets/demo-nav.js" defer></script>
 
 <script src="../v1/assets/icons.js"></script>
 <script src="../v1/assets/data.js"></script>

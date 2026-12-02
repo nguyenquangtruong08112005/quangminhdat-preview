@@ -27,7 +27,8 @@
 
 <main id="main">
   <section class="hero">
-    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-bg"><img src="../v1/assets/img/w-wide.webp" width="1800" height="810" alt="" fetchpriority="high"></div>
+    <img class="hero-machine" src="../v1/assets/img/m2-studio.webp" width="855" height="1249" alt="Máy in Flexo 2 màu bán tự động chế tạo tại xưởng Quang Minh Đạt">
     <div class="wrap hero-copy">
       <p class="tag">Xưởng chế tạo · Bình Chánh, TP.HCM</p>
       <h1>Máy in Flexo làm tại xưởng, chạy thử trước khi mua</h1>
@@ -73,20 +74,19 @@
           <p class="lede">Không cần đoán qua ảnh. Bạn xem máy chạy với chính cuộn khăn, túi hoặc màng của mình, rồi mới đặt máy.</p>
           <a class="btn red" href="#lien-he" data-quote="">Đặt lịch chạy thử</a>
         </div>
-        <ol class="process">
-          <li><b>Tư vấn</b><span>Gọi hoặc nhắn Zalo, gửi mẫu và sản lượng.</span></li>
-          <li><b>Chạy thử</b><span>Đến xưởng xem máy chạy với mẫu của bạn.</span></li>
-          <li><b>Chế tạo</b><span>Chốt cấu hình, khổ in, số màu, sản xuất máy.</span></li>
-          <li><b>Bàn giao</b><span>Lắp đặt, hướng dẫn vận hành, bảo hành.</span></li>
-        </ol>
+        <ul class="process plain">
+          <li><b>Mẫu của bạn</b><span>Chạy thử với cuộn khăn, túi hoặc màng bạn mang đến.</span></li>
+          <li><b>Hỏi kỹ thuật</b><span>Hỏi trực tiếp về khổ in, số màu, tốc độ.</span></li>
+          <li><b>Theo yêu cầu</b><span>Đổi khổ in, số màu, bộ phận theo sản phẩm.</span></li>
+          <li><b>Gọi trước</b><span>Hẹn giờ để kỹ thuật chuẩn bị máy.</span></li>
+        </ul>
       </div>
-      <p class="note light">Quy trình mẫu, chờ công ty xác nhận.</p>
     </div>
   </section>
 
   <section class="sec" id="phu-tung">
     <div class="wrap">
-      <div class="sec-h"><h2>Phụ tùng, vật tư</h2><p class="sub">Có sẵn tại xưởng, không chờ nhập khẩu.</p></div>
+      <div class="sec-h"><h2>Phụ tùng bán tại xưởng</h2><p class="sub">Trục phim in, bộ trục lấy mực, dao gạt mực 30 mm và 50 mm, băng keo dán bản.</p></div>
       <div class="parts" id="parts"></div>
     </div>
   </section>
@@ -100,7 +100,7 @@
 
   <section class="sec" id="gioi-thieu">
     <div class="wrap about">
-      <div class="about-img" id="about-img"></div>
+      <div class="about-img"><img src="../v1/assets/img/w-machine.webp" width="1050" height="1400" alt="Máy in Flexo hoàn thiện trong xưởng Bình Chánh" loading="lazy"></div>
       <div>
         <p class="model">Về chúng tôi</p>
         <h2>Tự thiết kế, tự lắp ráp, tự chạy thử</h2>
@@ -132,10 +132,17 @@
   </section>
 </main>
 
-<footer class="foot"><div class="wrap foot-row"><div id="foot-logo" class="foot-logo"></div><p id="foot-text"></p></div></footer>
-
-<a class="fab" id="fab" aria-label="Gọi ngay"></a>
-<a class="demo-badge" href="../">Phương án 4 · xem các phương án khác</a>
+<footer class="foot">
+  <div class="wrap foot-cols">
+    <div><div id="foot-logo" class="foot-logo"></div><p id="foot-text"></p><div class="foot-social" id="foot-social"></div></div>
+    <div><h4>Máy in Flexo</h4><ul id="foot-cats"></ul></div>
+    <div><h4>Liên hệ</h4><a class="foot-tel" id="foot-tel"></a><ul id="foot-contact"></ul></div>
+  </div>
+  <div class="wrap"><div class="foot-map" id="foot-map"></div><p class="foot-bottom" id="foot-bottom"></p></div>
+</footer>
+<div class="fab" id="fab"></div>
+<nav class="dock" aria-label="Liên hệ nhanh" id="dock"></nav>
+<script src="../v1/assets/demo-nav.js" defer></script>
 
 <script src="../v1/assets/icons.js"></script>
 <script src="../v1/assets/data.js"></script>

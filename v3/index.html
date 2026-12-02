@@ -35,15 +35,37 @@
       <dl class="data" id="hero-data"></dl>
       <div class="btns"><a class="btn red" href="#lien-he" data-quote="">Nhận báo giá</a><a class="btn line" href="#may">Xem các dòng máy</a></div>
     </div>
-    <figure class="hero-fig">
-      <div class="crop"><div class="shot" id="hero-shot"></div></div>
-      <figcaption><span id="hero-cap"></span><span>Ảnh tại xưởng</span></figcaption>
+    <!-- the machine as a technical drawing sheet: real cut-out photo, numbered leaders, title block -->
+    <figure class="sheet">
+      <div class="draw">
+        <img src="../v1/assets/img/m2-btd.webp" width="1014" height="1600" alt="Máy in Flexo 2 màu bán tự động chụp tại xưởng Quang Minh Đạt" fetchpriority="high">
+        <svg class="leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline data-k="1" points="55.7,25 62,14 70,14" pathLength="1"/><circle data-k="1" cx="55.7" cy="25" r=".9"/>
+          <polyline data-k="2" points="58.9,31.5 64,30 70,30" pathLength="1"/><circle data-k="2" cx="58.9" cy="31.5" r=".9"/>
+          <polyline data-k="3" points="9.5,45 9.5,52 66,52 70,48" pathLength="1"/><circle data-k="3" cx="9.5" cy="45" r=".9"/>
+          <polyline data-k="4" points="15.8,72 15.8,66 70,66" pathLength="1"/><circle data-k="4" cx="15.8" cy="72" r=".9"/>
+          <polyline data-k="5" points="34,95 40,86 70,86" pathLength="1"/><circle data-k="5" cx="34" cy="95" r=".9"/>
+        </svg>
+        <ol class="callouts">
+          <li data-k="1" style="--y:14"><span>01</span>Màn hình cảm ứng</li>
+          <li data-k="2" style="--y:30"><span>02</span>Nút dừng khẩn</li>
+          <li data-k="3" style="--y:48"><span>03</span>Cụm in mực xanh</li>
+          <li data-k="4" style="--y:66"><span>04</span>Cụm in mực đỏ</li>
+          <li data-k="5" style="--y:86"><span>05</span>Bánh xe di chuyển</li>
+        </ol>
+      </div>
+      <figcaption class="title-block">
+        <div><span>Bản vẽ</span><b>Máy in Flexo 2 màu bán tự động</b></div>
+        <div><span>Nguồn ảnh</span><b>Chụp tại xưởng Bình Chánh</b></div>
+        <div><span>Số màu</span><b>2</b></div>
+        <div><span>Đơn vị</span><b>DAMECO</b></div>
+      </figcaption>
     </figure>
   </section>
 
   <section class="router wrap" aria-label="Bạn cần gì">
-    <a href="#may"><span class="mono">Mua máy mới</span><b>Chọn máy in theo sản phẩm</b><em>Xem 16 dòng máy →</em></a>
-    <a href="#phu-tung"><span class="mono">Phụ tùng, vật tư</span><b>Trục in, bản in, dao gạt mực</b><em>Xem phụ tùng →</em></a>
+    <a href="#may"><span class="mono">Mua máy mới</span><b>Chọn máy in theo sản phẩm</b><em>Xem các dòng máy →</em></a>
+    <a href="#phu-tung"><span class="mono">Phụ tùng</span><b>Trục phim in, dao gạt mực, băng keo</b><em>Xem phụ tùng →</em></a>
     <a href="#lien-he" data-quote=""><span class="mono">Bảo trì, sửa chữa</span><b>Bảo hành, hỗ trợ kỹ thuật</b><em>Gửi yêu cầu →</em></a>
   </section>
 
@@ -81,21 +103,22 @@
     </div>
   </section>
 
-  <section class="sec" id="quy-trinh">
-    <div class="wrap">
-      <div class="sec-h"><h2>Quy trình mua máy</h2><p class="muted">Quy trình mẫu, chờ công ty xác nhận.</p></div>
-      <ol class="process">
-        <li><b>Tư vấn</b><span>Gọi hoặc nhắn Zalo, gửi mẫu sản phẩm và sản lượng cần in.</span></li>
-        <li><b>Chạy thử</b><span>Đến xưởng xem máy chạy với mẫu của bạn trước khi đặt.</span></li>
-        <li><b>Chế tạo</b><span>Thống nhất cấu hình, khổ in, số màu, rồi sản xuất và kiểm tra máy.</span></li>
-        <li><b>Bàn giao</b><span>Lắp đặt, hướng dẫn vận hành, bảo hành, cung cấp phụ tùng.</span></li>
-      </ol>
+  <section class="sec" id="xem-may">
+    <div class="wrap visit">
+      <img src="../v1/assets/img/w-machine.webp" width="1050" height="1400" alt="Máy in đang lắp ráp tại xưởng Quang Minh Đạt" loading="lazy" decoding="async">
+      <div>
+        <p class="kicker">Trước khi mua</p>
+        <h2>Xem máy chạy tại xưởng</h2>
+        <p class="muted">Mang mẫu sản phẩm của bạn đến xưởng ở Bình Chánh để xem máy in thật trước khi quyết định. Gọi trước để kỹ thuật chuẩn bị máy.</p>
+        <ul class="ticks"><li>Chạy thử với mẫu khăn, túi, màng của bạn</li><li>Hỏi trực tiếp kỹ thuật về khổ in, số màu, tốc độ</li><li>Đổi khổ in, số màu, bộ phận theo sản phẩm</li></ul>
+        <div class="btns"><a class="btn red" href="#lien-he" data-quote="">Hẹn lịch xem máy</a><a class="btn line" id="visit-map" target="_blank" rel="noopener">Chỉ đường đến xưởng</a></div>
+      </div>
     </div>
   </section>
 
   <section class="sec" id="phu-tung">
     <div class="wrap">
-      <div class="sec-h"><h2>Phụ tùng, vật tư</h2><p class="muted">Có sẵn tại xưởng, không phải chờ nhập khẩu.</p></div>
+      <div class="sec-h"><h2>Phụ tùng bán tại xưởng</h2><p class="muted">Trục phim in, bộ trục lấy mực, dao gạt mực 30 mm và 50 mm, băng keo dán bản. Loại khác: gọi hoặc nhắn Zalo.</p></div>
       <div class="parts" id="parts"></div>
     </div>
   </section>
@@ -109,6 +132,7 @@
 
   <section class="sec" id="gioi-thieu">
     <div class="wrap about">
+      <figure class="about-fig"><div class="crop"><img src="../v1/assets/img/w-wide.webp" width="1800" height="810" alt="Xưởng Quang Minh Đạt với máy tiện CNC và máy in đang lắp ráp" loading="lazy"></div></figure>
       <div>
         <h2>Xưởng chế tạo máy in tại Bình Chánh</h2>
         <p>Công ty TNHH Cơ điện tử Quang Minh Đạt tự thiết kế phần cơ khí, điện và điều khiển, rồi lắp ráp và chạy thử từng máy tại xưởng. Mỗi máy có thể đổi khổ in, số màu và bộ phận theo sản phẩm của khách.</p>
@@ -141,13 +165,17 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
-    <div id="foot-logo" class="foot-logo"></div>
-    <p id="foot-text"></p>
+  <div class="wrap foot-cols">
+    <div><div id="foot-logo" class="foot-logo"></div><p id="foot-text"></p><div class="foot-social" id="foot-social"></div></div>
+    <div><h4>Máy in Flexo</h4><ul id="foot-cats"></ul></div>
+    <div><h4>Liên hệ</h4><a class="foot-tel" id="foot-tel"></a><ul id="foot-contact"></ul></div>
   </div>
+  <div class="wrap"><div class="foot-map" id="foot-map"></div><p class="foot-bottom" id="foot-bottom"></p></div>
 </footer>
+<div class="fab" id="fab"></div>
+<nav class="dock" aria-label="Liên hệ nhanh" id="dock"></nav>
 
-<a class="demo-badge" href="../">Phương án 3 · xem các phương án khác</a>
+<script src="../v1/assets/demo-nav.js" defer></script>
 
 <script src="../v1/assets/icons.js"></script>
 <script src="../v1/assets/data.js"></script>

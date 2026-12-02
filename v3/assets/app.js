@@ -4,15 +4,12 @@
   const mono = (s) => `<span class="mono">${s}</span>`;
 
   $("#logo").innerHTML = L.logo();
-  $("#top-tel").href = tel; $("#top-tel").textContent = C.phone;
+  $("#top-tel").href = tel; $("#top-tel").setAttribute("aria-label", `Gọi ${C.phone}`);
+  $("#top-tel").innerHTML = `${window.icon("phone")}<span>${C.phone}</span>`;
 
-  // hero
-  const widths = D.machines.map((m) => m.width);
+  // hero: only confirmed facts (the sample catalogue's widths and count are not)
   $("#hero-data").innerHTML =
-    `<div><dt>Số màu</dt><dd>1–4</dd></div><div><dt>Khổ in</dt><dd>${Math.min(...widths)}–${Math.max(...widths)} mm</dd></div><div><dt>Dòng máy</dt><dd>${D.machines.length}</dd></div>`;
-  const heroM = D.machines.find((m) => m.colors === 4) || D.machines[0];
-  $("#hero-shot").innerHTML = img(heroM.video, heroM.name + " tại xưởng", { lazy: false });
-  $("#hero-cap").textContent = `${heroM.code} · ${heroM.name}`;
+    `<div><dt>Số màu</dt><dd>1–4</dd></div><div><dt>Khổ in</dt><dd>Theo sản phẩm</dd></div><div><dt>Thành lập</dt><dd>${C.founded}</dd></div><div><dt>Giá</dt><dd>Liên hệ</dd></div>`;
 
   // machine grid + filter
   let filter = "all", current = D.machines[0].id;
@@ -72,10 +69,15 @@
   $("#apps").addEventListener("click", (e) => { const r = e.target.closest("[data-cat-row]"); if (r) pickRow(r); });
   $("#apps").addEventListener("keydown", (e) => { const r = e.target.closest("[data-cat-row]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickRow(r); } });
 
-  // parts
-  $("#parts").innerHTML = D.parts.map((p) => `
-    <article class="part"><div class="img"><img src="${p.photo}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/maxres(\\d)/,'hq$1')"></div>
-    <div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><a href="#lien-he" data-quote="phu-tung">Hỏi giá →</a></div></article>`).join("");
+  // parts the company sells (client answers, 02/12), photographed by the client
+  const PARTS = [
+    ["p-shaft", 925, 1000, "Trục phim in", "Trục dán phim (bản in) cho máy in Flexo.", "TPI"],
+    ["p-blade", 1000, 555, "Dao gạt mực", "Bản 30 mm và 50 mm.", "DGM-30 / 50"],
+    ["p-tape", 571, 900, "Băng keo dán bản", "Băng keo hai mặt dán bản in lên trục.", "BKD"],
+  ];
+  $("#parts").innerHTML = PARTS.map(([f, w, h, n, d, code]) => `
+    <article class="part"><div class="img"><img src="../v1/assets/img/${f}.webp" width="${w}" height="${h}" alt="${esc(n)}" loading="lazy" decoding="async"></div>
+    <div class="body">${mono(code)}<h3>${esc(n)}</h3><p>${esc(d)}</p><a href="#lien-he" data-quote="phu-tung">Hỏi giá →</a></div></article>`).join("");
 
   // videos: one large + the rest small
   const vids = [...D.extraVideos.map((v) => ({ id: v.video, t: v.title })), ...D.machines.slice(0, 1).map((m) => ({ id: m.video, t: m.name }))];
@@ -83,15 +85,29 @@
   $("#yt-link").href = C.youtube;
 
   // about + contact facts
-  $("#facts").innerHTML = [["Thành lập", C.founded], ["Mã số thuế", C.taxCode], ["Xưởng", "Bình Chánh, TP.HCM"], ["Sản phẩm", `${D.machines.length} dòng máy, 1–4 màu`]]
+  $("#facts").innerHTML = [["Thành lập", C.founded], ["Mã số thuế", C.taxCode], ["Xưởng", "Bình Chánh, TP.HCM"], ["Sản phẩm", "Máy in Flexo 1–4 màu, phụ tùng"]]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
   $("#contact-facts").innerHTML = [["Hotline / Zalo", `<a href="${tel}">${C.phone}</a>`], ["Email", `<a href="mailto:${C.email}">${C.email}</a>`], ["Địa chỉ xưởng", esc(C.address)], ["Giờ làm việc", esc(C.hours)]]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("#map-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.address);
   $("#machine-select").innerHTML = machineOptions();
 
+  $("#visit-map").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(C.address);
+
+  // footer: company, machine groups, contact, then the map at the very bottom
+  const ic = (n) => window.icon(n), q = encodeURIComponent(C.address);
   $("#foot-logo").innerHTML = L.logo();
-  $("#foot-text").innerHTML = `${esc(C.fullName)} · MST ${C.taxCode}<br>${esc(C.address)} · ${C.phone}<br>© ${new Date().getFullYear()} · Bản demo giao diện, số liệu mẫu.`;
+  $("#foot-text").innerHTML = `Thiết kế, chế tạo máy in Flexo 1–4 màu tại xưởng Bình Chánh từ năm ${C.founded}. Bán phụ tùng tại xưởng.<br><span class="legal">${esc(C.fullName)} · MST ${C.taxCode}</span>`;
+  $("#foot-social").innerHTML = [[C.facebook, "facebook", "Facebook"], [C.youtube, "play", "YouTube"]].map(([u, i, t]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${t}" title="${t}">${ic(i)}</a>`).join("") + `<a href="${zalo}" target="_blank" rel="noopener" title="Zalo">Zalo</a>`;
+  $("#foot-cats").innerHTML = cats.map((c) => `<li><a href="#may" data-foot-cat="${c.id}">${esc(c.name)}</a></li>`).join("") + `<li><a href="#phu-tung">Phụ tùng máy in</a></li><li><a href="#video">Video máy chạy</a></li>`;
+  $("#foot-cats").addEventListener("click", (e) => { const a = e.target.closest("[data-foot-cat]"); if (a) $(`#seg [data-cat="${a.dataset.footCat}"]`)?.click(); });
+  $("#foot-tel").href = tel; $("#foot-tel").innerHTML = `${ic("phone")}${C.phone}`;
+  $("#foot-contact").innerHTML = [["pin", esc(C.address)], ["clock", esc(C.hours)], ["mail", `<a href="mailto:${C.email}">${C.email}</a>`]].map(([i, t]) => `<li>${ic(i)}<span>${t}</span></li>`).join("");
+  $("#foot-map").innerHTML = `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&output=embed"></iframe><a class="btn red" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">${ic("map")}Chỉ đường đến xưởng</a>`;
+  $("#foot-bottom").textContent = `© ${new Date().getFullYear()} ${C.fullName} · Bản demo giao diện, số liệu mẫu.`;
+  // floating contact: a call pill + Zalo on wide screens, a bottom bar on phones
+  $("#fab").innerHTML = `<a class="fab-zalo" href="${zalo}" target="_blank" rel="noopener" data-zalo="">Zalo</a><a class="fab-call" href="${tel}" aria-label="Gọi ${C.phone}">${ic("phone")}<span>${C.phone}</span></a>`;
+  $("#dock").innerHTML = `<a class="d-call" href="${tel}">${ic("phone")}Gọi</a><a class="d-zalo" href="${zalo}" target="_blank" rel="noopener" data-zalo="">${ic("message")}Zalo</a><a class="d-quote" href="#lien-he" data-quote="">Báo giá</a>`;
 
   renderGrid(); show(current); L.bind();
 })();

@@ -37,29 +37,35 @@
     <button class="menu-btn" aria-label="Menu">${icon("menu")}</button>
   </div></header>`;
 
+  const mapQ = encodeURIComponent(C.address);
   const footer = `
   <footer class="site"><div class="wrap">
     <div class="cols">
       <div>${logo(true)}
-        <p>Thiết kế, chế tạo máy in Flexo, máy in trục đồng cho ngành khăn lạnh, túi nilon, bao bì giấy. Thành lập năm ${C.founded}, máy sản xuất tại Việt Nam, phụ tùng thay thế có sẵn.</p></div>
-      <div><h4>Sản phẩm</h4><ul>${D.categories.map((c) => `<li><a href="san-pham.html?cat=${c.id}">${c.short}</a></li>`).join("")}<li><a href="phu-tung.html">Phụ tùng – vật tư in</a></li></ul></div>
-      <div><h4>Công ty</h4><ul><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="video.html">Video máy chạy</a></li><li><a href="tin-tuc.html">Tin tức – kiến thức</a></li><li><a href="tuyen-dung.html">Tuyển dụng</a></li><li><a href="admin.html">Trang quản trị (demo)</a></li></ul></div>
-      <div><h4>Liên hệ</h4><ul>
-        <li>${icon("pin")}<span>${C.address}</span></li>
-        <li>${icon("phone")}<span>${C.phone}</span></li>
-        <li>${icon("mail")}<span>${C.email}</span></li>
-        <li>${icon("clock")}<span>${C.hours}</span></li>
-      </ul>
-      <div class="social"><a href="${C.facebook}" target="_blank" rel="noopener" title="Facebook">${icon("facebook")}</a><a href="${C.youtube}" target="_blank" rel="noopener" title="YouTube">${icon("play")}</a><a href="https://zalo.me/${C.phoneRaw}" target="_blank" rel="noopener" title="Zalo">Zalo</a></div></div>
+        <p>Thiết kế, chế tạo máy in Flexo, máy in trục đồng cho ngành khăn lạnh, túi nilon, bao bì giấy. Thành lập năm ${C.founded}, máy sản xuất tại Việt Nam, bán phụ tùng tại xưởng.</p>
+        <p class="legal">${C.fullName}<br>MST ${C.taxCode}</p>
+        <div class="social"><a href="${C.facebook}" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">${icon("facebook")}</a><a href="${C.youtube}" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">${icon("play")}</a><a href="https://zalo.me/${C.phoneRaw}" target="_blank" rel="noopener" title="Zalo">Zalo</a></div></div>
+      <div><h4>Máy in Flexo</h4><ul>${D.categories.map((c) => `<li><a href="san-pham.html?cat=${c.id}">${c.short}</a></li>`).join("")}<li><a href="san-pham.html">Tất cả máy</a></li></ul></div>
+      <div><h4>Thông tin</h4><ul><li><a href="phu-tung.html">Phụ tùng máy in</a></li><li><a href="video.html">Video máy chạy</a></li><li><a href="tin-tuc.html">Tin tức – kiến thức</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="lien-he.html">Liên hệ</a></li><li><a href="admin.html">Trang quản trị (demo)</a></li></ul></div>
+      <div><h4>Liên hệ</h4>
+        <a class="foot-tel" href="tel:${C.phoneRaw}">${icon("phone")}${C.phone}</a>
+        <ul>
+          <li>${icon("pin")}<span>${C.address}</span></li>
+          <li>${icon("clock")}<span>${C.hours}</span></li>
+          <li>${icon("mail")}<span>${C.email}</span></li>
+        </ul>
+        <div class="foot-btns"><a class="z" href="https://zalo.me/${C.phoneRaw}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="q" href="lien-he.html#bao-gia">Nhận báo giá</a></div></div>
     </div>
+    ${page === "contact" ? "" : `<div class="foot-map"><iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${mapQ}&output=embed"></iframe><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=${mapQ}" target="_blank" rel="noopener">${icon("pin")} Chỉ đường đến xưởng</a></div>`}
     <div class="bottom">© 2026 ${C.fullName} · MST ${C.taxCode}. Mockup giao diện.</div>
   </div></footer>
   <div class="float">
-    <a class="yt" href="${C.youtube}" target="_blank" rel="noopener" title="Kênh YouTube">${icon("play")}</a>
-    <a class="fb" href="${C.facebook}" target="_blank" rel="noopener" title="Facebook">${icon("facebook")}</a>
+    <a class="yt" href="${C.youtube}" target="_blank" rel="noopener" title="Kênh YouTube" aria-label="Kênh YouTube">${icon("play")}</a>
+    <a class="fb" href="${C.facebook}" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">${icon("facebook")}</a>
     <a class="zalo" href="https://zalo.me/${C.phoneRaw}" target="_blank" rel="noopener" title="Chat Zalo">Zalo</a>
-    <a class="call" href="tel:${C.phoneRaw}" title="Gọi ngay">${icon("phone")}</a>
-  </div>`;
+    <a class="call" href="tel:${C.phoneRaw}" title="Gọi ngay" aria-label="Gọi ${C.phone}">${icon("phone")}<span>${C.phone}</span></a>
+  </div>
+  <nav class="dock" aria-label="Liên hệ nhanh"><a class="call" href="tel:${C.phoneRaw}">${icon("phone")}Gọi</a><a class="zalo" href="https://zalo.me/${C.phoneRaw}" target="_blank" rel="noopener">${icon("message")}Zalo</a><a class="quote" href="lien-he.html#bao-gia">Báo giá</a></nav>`;
 
   document.body.insertAdjacentHTML("afterbegin", header);
   document.body.insertAdjacentHTML("beforeend", footer);
@@ -119,9 +125,6 @@
   // ---------- page: home ----------
   if (page === "home") {
     tabsGrid($("#cat-tabs"), $("#machines"));
-    $("#hero-machines").innerHTML = ["khan-lanh-3-mau", "tui-banh-mi-bao-dua", "tui-nilon-800", "flexo-4-mau"]
-      .map((id) => D.machines.find((m) => m.id === id))
-      .map((m) => `<a href="may.html?id=${m.id}"><div class="thumb"><img src="${thumb(m.video)}" alt="${m.name}" onerror="this.remove()"></div><span>${m.name}</span></a>`).join("");
     $("#videos").innerHTML = D.extraVideos.map((x) => vid(x.video, x.title)).join("");
   }
 
@@ -167,7 +170,7 @@
   // ---------- page: parts ----------
   if (page === "parts") {
     $("#parts").innerHTML = D.parts.map((p) => `
-      <div class="part"><div class="part-img"><img src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;maxres&#39;,&#39;sd&#39;)"><span class="ic">${icon(p.icon)}</span></div><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="part"><div class="part-img"><img src="${p.photo}" width="${p.w}" height="${p.h}" alt="${p.name}" loading="lazy" decoding="async"><span class="ic">${icon(p.icon)}</span></div><h3>${p.name}</h3><p>${p.desc}</p>
         <div class="part-actions"><a class="btn btn-ghost" href="https://zalo.me/${C.phoneRaw}" target="_blank" rel="noopener">Hỏi giá qua Zalo</a></div></div>`).join("");
   }
 
@@ -230,6 +233,9 @@
   document.querySelectorAll("select[data-machines]").forEach((s) => {
     s.innerHTML = `<option value="">— Chọn loại máy / sản phẩm cần in —</option>` +
       D.categories.map((c) => `<optgroup label="${c.name}">${D.machines.filter((m) => m.cat === c.id).map((m) => `<option>${m.name}</option>`).join("")}</optgroup>`).join("") +
-      `<option>Phụ tùng – vật tư in</option><option>Máy theo yêu cầu riêng</option>`;
+      `<option>Phụ tùng máy in</option><option>Máy theo yêu cầu riêng</option>`;
   });
 })();
+
+// demo-only switcher between the preview options
+document.body.appendChild(Object.assign(document.createElement("script"), { src: "../v1/assets/demo-nav.js" }));
