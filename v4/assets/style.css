@@ -1,4 +1,4 @@
-/* Phương án 4 · Workshop: factory photos, Barlow Condensed uppercase headlines, square edges, red only for actions. */
+/* Option 4 · Workshop: factory photos, Barlow Condensed uppercase headlines, square edges, red only for actions. */
 :root{
   --ink:#16181c; --steel:#24282f; --steel-2:#2f343c; --conc:#eceae6; --paper:#ffffff; --sub:#5d6168; --rule:#d9d6d0;
   --red:#e30613; --red-d:#b8050f; --on-dark:#c9ccd2;
@@ -217,3 +217,7 @@ table.spec{width:100%;border-collapse:collapse;font-size:17px;margin-bottom:24px
 /* logo colours (damecoLogo paths use .lg-r / .lg-b) */
 .dmc .lg-r{fill:var(--lg-red)}
 .dmc .lg-b{fill:var(--lg-blue)}
+
+/* Phone menu colours (menu itself is built by ../v3/assets/landing.js) */
+.top{--mm-accent:#fff;--mm-rule:rgba(255,255,255,.22);--mm-radius:0}
+.mm-panel ul a.is-on{background:rgba(255,255,255,.06)}

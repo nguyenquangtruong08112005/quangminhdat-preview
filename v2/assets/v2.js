@@ -39,7 +39,7 @@
   document.body.insertAdjacentHTML("beforeend", `
     <footer class="ftr"><div class="wrap">
       <div class="cols">
-        <div>${logo}<p>${C.fullName}. Thiết kế và chế tạo máy in flexo 1–4 màu tại TP. Hồ Chí Minh từ ${C.founded}.</p></div>
+        <div>${logo}<p>${C.fullName}. Thiết kế và chế tạo máy in Flexo 1–4 màu tại TP. Hồ Chí Minh từ ${C.founded}.</p></div>
         <div><h4>Sản phẩm</h4><ul>${D.categories.map((c) => `<li><a href="san-pham.html?cat=${c.id}">${c.short}</a></li>`).join("")}</ul></div>
         <div><h4>Công ty</h4><ul>
           <li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="phu-tung.html">Phụ tùng – vật tư</a></li>
@@ -152,7 +152,7 @@
       const count = D.machines.filter((m) => m.colors === n).length;
       $("#stage-cap").innerHTML = `${count} máy ${n} màu →`;
       if (press) press.setColors(n);
-      else { const p = $("#stage-poster"); if (p) { p.src = `assets/press-poster-${n}.webp`; p.alt = `Mô hình máy in flexo ${n} màu`; } }
+      else { const p = $("#stage-poster"); if (p) { p.src = `assets/press-poster-${n}.webp`; p.alt = `Mô hình máy in Flexo ${n} màu`; } }
       if (filter) { state.colors = n; state.cat = "all"; render(); }
     }
     $("#inks").addEventListener("click", (e) => { const b = e.target.closest("[data-ink]"); if (b) setInk(+b.dataset.ink); });
@@ -276,7 +276,7 @@
   if (page === "products") {
     const q = new URLSearchParams(location.search);
     const st = { cat: q.get("cat") || "all", colors: +(q.get("colors") || 0), auto: "all", text: "" };
-    main.innerHTML = head("Máy in flexo", "Máy in 1–4 màu cho từng loại sản phẩm. Giá thay đổi theo cấu hình, liên hệ để được báo giá.", ["<span>Sản phẩm</span>"]) + `
+    main.innerHTML = head("Máy in Flexo", "Máy in 1–4 màu cho từng loại sản phẩm. Giá thay đổi theo cấu hình, liên hệ để được báo giá.", ["<span>Sản phẩm</span>"]) + `
       <section class="sec" style="padding-top:40px"><div class="wrap">
         <div class="toolbar">
           <label class="search">${ic("search")}<input id="q" type="search" placeholder="Tìm máy: khăn lạnh, túi nilon, 2 màu…" aria-label="Tìm máy"></label>
@@ -355,7 +355,7 @@
   if (page === "news") {
     const [first, ...rest] = D.posts;
     const meta = (p) => `<small>${ic("calendar")} ${p.date}</small>`;
-    main.innerHTML = head("Tin tức – kiến thức in flexo", "Kinh nghiệm chọn máy, vận hành và bảo dưỡng máy in.", ["<span>Tin tức</span>"]) + `
+    main.innerHTML = head("Tin tức – kiến thức in Flexo", "Kinh nghiệm chọn máy, vận hành và bảo dưỡng máy in.", ["<span>Tin tức</span>"]) + `
       <section class="sec" style="padding-top:40px"><div class="wrap">
         <a class="feat" href="bai-viet.html?id=${first.id}">${thumb(first.video, "")}<div>${meta(first)}<h2>${first.title}</h2><p>${first.excerpt}</p><span class="more">Đọc bài →</span></div></a>
         <div class="ngrid">${rest.map((p) => `<a class="ncard" href="bai-viet.html?id=${p.id}"><div class="ni">${thumb(p.video, "")}</div><div class="nb">${meta(p)}<h3>${p.title}</h3><p>${p.excerpt}</p></div></a>`).join("")}</div>
@@ -386,18 +386,18 @@
 
   // ---------- about ----------
   if (page === "about") {
-    main.innerHTML = head("Về Quang Minh Đạt", `Thiết kế và chế tạo máy in flexo tại TP. Hồ Chí Minh từ năm ${C.founded}.`, ["<span>Giới thiệu</span>"]) + `
+    main.innerHTML = head("Về Quang Minh Đạt", `Thiết kế và chế tạo máy in Flexo tại TP. Hồ Chí Minh từ năm ${C.founded}.`, ["<span>Giới thiệu</span>"]) + `
       <section class="sec" style="padding-top:56px"><div class="wrap about">
-        <div><div class="kicker">Câu chuyện</div><h2>Máy in flexo “made in Vietnam”</h2>
-          <p>${C.fullName} (thương hiệu DAMECO) thành lập năm ${C.founded}, chuyên thiết kế và chế tạo máy in flexo, máy in trục đồng cho các xưởng sản xuất khăn lạnh, khăn ướt, túi nilon, túi bánh mì, màng ép miệng ly, giấy và vải không dệt.</p>
+        <div><div class="kicker">Câu chuyện</div><h2>Máy in Flexo “made in Vietnam”</h2>
+          <p>${C.fullName} (thương hiệu DAMECO) thành lập năm ${C.founded}, chuyên thiết kế và chế tạo máy in Flexo, máy in trục đồng cho các xưởng sản xuất khăn lạnh, khăn ướt, túi nilon, túi bánh mì, màng ép miệng ly, giấy và vải không dệt.</p>
           <p>Máy được sản xuất tại xưởng ở Bình Chánh: dễ vận hành, phụ tùng thay thế có sẵn, giá hợp lý so với máy nhập khẩu. Công ty nhận chế tạo máy theo yêu cầu riêng của từng khách hàng.</p>
           <span class="note">${ic("alert")} Đoạn giới thiệu mẫu, công ty sẽ viết lại theo câu chuyện thật</span></div>
-        <div>${yt("PcAxmCDHRiQ", "Máy in flexo 2 màu")}</div>
+        <div>${yt("PcAxmCDHRiQ", "Máy in Flexo 2 màu")}</div>
       </div></section>
       <section class="sec" style="padding-top:0"><div class="wrap">
         <div class="timeline">
           <div><b>${C.founded}</b><span>Thành lập công ty, xưởng tại Bình Chánh</span></div>
-          <div><b>1–4 màu</b><span>Máy flexo, máy kết hợp trục đồng</span></div>
+          <div><b>1–4 màu</b><span>Máy Flexo, máy kết hợp trục đồng</span></div>
           <div><b>16+</b><span>Dòng máy đang sản xuất</span></div>
           <div><b>Xuất khẩu</b><span>Đã có máy giao sang Trung Quốc</span></div>
         </div>
@@ -418,7 +418,7 @@
 
   // ---------- jobs ----------
   if (page === "jobs") {
-    main.innerHTML = head("Tuyển dụng", "Cùng chế tạo máy in flexo “made in Vietnam”. Môi trường xưởng thực tế, được đào tạo nghề, thu nhập theo năng lực.", [`<a href="gioi-thieu.html">Giới thiệu</a>`, "<span>Tuyển dụng</span>"]) + `
+    main.innerHTML = head("Tuyển dụng", "Cùng chế tạo máy in Flexo “made in Vietnam”. Môi trường xưởng thực tế, được đào tạo nghề, thu nhập theo năng lực.", [`<a href="gioi-thieu.html">Giới thiệu</a>`, "<span>Tuyển dụng</span>"]) + `
       <section class="sec" style="padding-top:40px"><div class="wrap">
         <div class="jobs">${D.jobs.map((j, i) => `
           <details class="job"${i === 0 ? " open" : ""}><summary><div><h3>${j.title}</h3><div class="mc-specs"><span>${ic("briefcase")} ${j.type}</span><span>${ic("pin")} ${j.place}</span></div></div><span class="btn btn-line btn-sm">Xem &amp; ứng tuyển</span></summary>

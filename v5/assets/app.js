@@ -8,7 +8,7 @@
   $("#info").innerHTML = `<span>${ic("pin")}Xưởng: 167 Hương lộ 11, Bình Chánh, TP.HCM</span><span>${ic("phone")}Hotline / Zalo <a href="${tel}"><b>${C.phone}</b></a> · 7:30–17:00</span>`;
   $("#logo").innerHTML = L.logo();
   $("#hero-btns").innerHTML = callBtn() + zaloBtn() + `<a class="btn soft" href="#may">Xem các dòng máy</a>`;
-  $("#hero-photo").innerHTML = img("fXVvqJlfAjE", "Máy in flexo 4 màu tại xưởng Bình Chánh", { lazy: false });
+  $("#hero-photo").innerHTML = img("fXVvqJlfAjE", "Máy in Flexo 4 màu tại xưởng Bình Chánh", { lazy: false });
 
   // product chooser -> jump to that group
   $("#need").innerHTML = cats.map((c) => {
@@ -61,7 +61,7 @@
     ["Giá máy in bao nhiêu?", "Giá tùy cấu hình: số màu, khổ in, mức tự động và bộ phận đi kèm. Gọi hoặc nhắn Zalo, gửi mẫu sản phẩm để được báo giá đúng máy bạn cần."],
     ["Có được xem máy chạy trước khi mua không?", "Có. Bạn mang mẫu sản phẩm đến xưởng ở Bình Chánh để chạy thử trên máy thật trước khi đặt."],
     ["Có chế tạo máy theo yêu cầu không?", "Có. Công ty tự thiết kế và chế tạo, nên có thể đổi khổ in, số màu và bộ phận theo sản phẩm của bạn."],
-    ["Có bán phụ tùng, vật tư không?", "Có sẵn trục in, trục anilox, bản in flexo, mực in, dao gạt mực, băng keo dán bản và phụ kiện máy in."],
+    ["Có bán phụ tùng, vật tư không?", "Có bán trục phim in (trục dán phim), bộ trục lấy mực, dao gạt mực bản 30 mm và 50 mm, băng keo dán bản. Cần loại khác thì gọi hoặc nhắn Zalo để hỏi."],
     ["Giờ làm việc của xưởng?", `${C.hours}. Nên gọi trước khi đến để kỹ thuật chuẩn bị máy chạy thử.`],
   ];
   $("#faq").innerHTML = FAQ.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${esc(a)}</p></details>`).join("");

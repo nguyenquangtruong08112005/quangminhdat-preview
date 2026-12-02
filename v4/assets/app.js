@@ -59,7 +59,7 @@
   $$("[data-rail]").forEach((b) => b.addEventListener("click", () => { const r = $("#rail"); r.scrollBy({ left: +b.dataset.rail * r.clientWidth * 0.8, behavior: "smooth" }); }));
   $("#yt-link").href = C.youtube;
 
-  $("#about-img").innerHTML = img("fXVvqJlfAjE", "Máy in flexo 4 màu tại xưởng Bình Chánh");
+  $("#about-img").innerHTML = img("fXVvqJlfAjE", "Máy in Flexo 4 màu tại xưởng Bình Chánh");
   $("#facts").innerHTML = [["Thành lập", C.founded], ["Xưởng", "Bình Chánh, TP.HCM"], ["Mã số thuế", C.taxCode], ["Giờ làm việc", C.hours]]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
 

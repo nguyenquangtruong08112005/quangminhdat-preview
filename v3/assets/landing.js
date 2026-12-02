@@ -90,6 +90,84 @@
     });
   }
 
+  // Phone menu (client feedback 02/12): under 900px the top nav is replaced by a "Menu" button that opens a
+  // panel of big section links, so visitors can jump instead of scrolling through every section.
+  // The links are copied from the page's own <nav class="nav">; the current section is highlighted.
+  // Colours come from --mm-* variables, set per version in its style.css.
+  function mobileMenu() {
+    const top = $(".top"), row = $(".top-row"), nav = $(".top .nav");
+    if (!top || !row || !nav) return;
+    const links = $$("a", nav).map((a) => [a.getAttribute("href"), a.textContent.trim()]);
+
+    const css = document.createElement("style");
+    css.textContent = `
+.mm-btn,.mm-panel{display:none}
+@media (max-width:900px){
+  .top .nav{display:none!important}
+  .mm-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:8px;padding:0 12px;border:1px solid var(--mm-rule,rgba(0,0,0,.2));border-radius:var(--mm-radius,8px);background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+  .mm-bars{display:grid;gap:4px;width:18px}.mm-bars i{display:block;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+  .mm-btn.on .mm-bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .mm-btn.on .mm-bars i:nth-child(2){opacity:0}
+  .mm-btn.on .mm-bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .mm-panel:not([hidden]){display:block;border-top:1px solid var(--mm-rule,rgba(0,0,0,.12));padding-block:12px 16px;max-height:calc(100dvh - 70px);overflow-y:auto}
+  .mm-panel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mm-panel ul a{display:flex;align-items:center;min-height:52px;padding:0 14px;border:1px solid var(--mm-rule,rgba(0,0,0,.15));border-radius:var(--mm-radius,8px);color:inherit;text-decoration:none;font-size:16px;font-weight:600}
+  .mm-panel ul a.is-on{border-color:var(--mm-accent,#1d3fd8);color:var(--mm-accent,#1d3fd8);box-shadow:inset 3px 0 0 var(--mm-accent,#1d3fd8)}
+  .mm-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .mm-acts a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:var(--mm-radius,8px);font-size:15.5px;font-weight:700;text-decoration:none}
+  .mm-call{background:var(--red,#e30613);color:#fff}
+  .mm-quote{border:1.5px solid currentColor;color:inherit}
+}`;
+    document.head.appendChild(css);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mm-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "mm-panel");
+    btn.innerHTML = `<span class="mm-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mm-label">Menu</span>`;
+    row.appendChild(btn);
+
+    const panel = document.createElement("div");
+    panel.id = "mm-panel";
+    panel.className = "wrap mm-panel";
+    panel.hidden = true;
+    panel.innerHTML = `<nav aria-label="Menu"><ul>${links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></nav>
+      <div class="mm-acts"><a class="mm-call" href="tel:${C.phoneRaw}">Gọi ${esc(C.phone)}</a><a class="mm-quote" href="#lien-he" data-quote="">Nhận báo giá</a></div>`;
+    top.appendChild(panel);
+
+    const label = $(".mm-label", btn);
+    const set = (open) => {
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.classList.toggle("on", open);
+      label.textContent = open ? "Đóng" : "Menu";
+    };
+    btn.addEventListener("click", () => set(panel.hidden));
+    panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!panel.hidden && !e.target.closest(".top")) set(false); });
+    matchMedia("(min-width:901px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+
+    // Highlight the section currently in the middle of the screen, in both menus.
+    const secs = links.map(([h]) => h.startsWith("#") && document.getElementById(h.slice(1))).filter(Boolean);
+    if (!("IntersectionObserver" in window) || !secs.length) return;
+    const menuLinks = $$(".top .nav a, .mm-panel ul a");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const h = "#" + en.target.id;
+        menuLinks.forEach((a) => {
+          const on = a.getAttribute("href") === h;
+          a.classList.toggle("is-on", on);
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secs.forEach((s) => io.observe(s));
+  }
+  mobileMenu();
+
   window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, toast, machineOptions, bind,
     tel: `tel:${C.phoneRaw}`, zalo: `https://zalo.me/${C.phoneRaw}`, logo: (full = true) => window.damecoLogo(full) };
 })();

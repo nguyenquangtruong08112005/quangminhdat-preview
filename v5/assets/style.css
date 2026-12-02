@@ -1,4 +1,4 @@
-/* Phương án 5 · Close to home: white pages, logo blue, big friendly buttons, Be Vietnam Pro, mobile contact bar. */
+/* Option 5 · Close to home: white pages, logo blue, big friendly buttons, Be Vietnam Pro, mobile contact bar. */
 :root{
   --ink:#13213a; --sub:#55627a; --paper:#ffffff; --soft:#f1f4fb; --soft-2:#e6ecf8; --rule:#dfe4ee;
   --blue:#1d3fd8; --blue-d:#152f9e; --red:#e30613; --red-d:#b8050f; --zalo:#0068ff; --zalo-d:#0052cc;
@@ -42,7 +42,7 @@ img.lb{transform:scale(1.28)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding-block:48px 36px}
 h1{font-size:clamp(30px,3.6vw,46px);line-height:1.22;font-weight:700;letter-spacing:-.01em;margin:0 0 16px}
-h1 span{color:var(--red)}
+h1 span{color:inherit} /* client 30/11: no red headline text */
 .lede{color:var(--sub);margin:0 0 24px;max-width:50ch;font-size:18px}
 .photo{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -203,3 +203,6 @@ h2{font-size:clamp(25px,2.6vw,32px);font-weight:700;line-height:1.25;margin:0 0 
 /* logo colours (damecoLogo paths use .lg-r / .lg-b) */
 .dmc .lg-r{fill:var(--lg-red)}
 .dmc .lg-b{fill:var(--lg-blue)}
+
+/* Phone menu colours (menu itself is built by ../v3/assets/landing.js) */
+.top{--mm-accent:var(--blue);--mm-rule:var(--rule);--mm-radius:12px}

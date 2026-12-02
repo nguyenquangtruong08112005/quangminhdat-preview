@@ -27,7 +27,7 @@
   const header = `
   <div class="sample">${icon("alert")} Bản demo giao diện — thông số, hình ảnh là <b>dữ liệu mẫu</b>, sẽ thay bằng thông tin thật của công ty.</div>
   <div class="topbar"><div class="wrap">
-    <span>${icon("factory")}Sản xuất máy in flexo tại Việt Nam — chế tạo theo yêu cầu</span>
+    <span>${icon("factory")}Sản xuất máy in Flexo tại Việt Nam — chế tạo theo yêu cầu</span>
     <span>Hotline / Zalo: <b>${C.phone}</b><span class="hide-sm"> &nbsp;·&nbsp; ${C.hours}</span></span>
   </div></div>
   <header class="site"><div class="wrap">
@@ -41,7 +41,7 @@
   <footer class="site"><div class="wrap">
     <div class="cols">
       <div>${logo(true)}
-        <p>Thiết kế, chế tạo máy in flexo, máy in trục đồng cho ngành khăn lạnh, túi nilon, bao bì giấy. Thành lập năm ${C.founded}, máy sản xuất tại Việt Nam, phụ tùng thay thế có sẵn.</p></div>
+        <p>Thiết kế, chế tạo máy in Flexo, máy in trục đồng cho ngành khăn lạnh, túi nilon, bao bì giấy. Thành lập năm ${C.founded}, máy sản xuất tại Việt Nam, phụ tùng thay thế có sẵn.</p></div>
       <div><h4>Sản phẩm</h4><ul>${D.categories.map((c) => `<li><a href="san-pham.html?cat=${c.id}">${c.short}</a></li>`).join("")}<li><a href="phu-tung.html">Phụ tùng – vật tư in</a></li></ul></div>
       <div><h4>Công ty</h4><ul><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="video.html">Video máy chạy</a></li><li><a href="tin-tuc.html">Tin tức – kiến thức</a></li><li><a href="tuyen-dung.html">Tuyển dụng</a></li><li><a href="admin.html">Trang quản trị (demo)</a></li></ul></div>
       <div><h4>Liên hệ</h4><ul>

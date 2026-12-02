@@ -1,4 +1,4 @@
-/* Phương án 3 · Spec sheet: light grey paper, thin rules, IBM Plex Sans + Mono for codes and numbers. */
+/* Option 3 · Spec sheet: light grey paper, thin rules, IBM Plex Sans + Mono for codes and numbers. */
 :root{
   --ink:#101828; --sub:#55606f; --paper:#f3f5f8; --card:#ffffff; --rule:#d5dae1; --rule-2:#e6e9ee;
   --blue:#1d3fd8; --blue-soft:#e8edff; --red:#e30613; --red-d:#b8050f;
@@ -208,3 +208,6 @@ table.spec,table.apps{width:100%;border-collapse:collapse;font-size:15px;min-wid
 /* logo colours (damecoLogo paths use .lg-r / .lg-b) */
 .dmc .lg-r{fill:var(--lg-red)}
 .dmc .lg-b{fill:var(--lg-blue)}
+
+/* Phone menu colours (menu itself is built by ../v3/assets/landing.js) */
+.top{--mm-accent:var(--blue);--mm-rule:var(--rule);--mm-radius:4px}

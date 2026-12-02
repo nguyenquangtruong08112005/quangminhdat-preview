@@ -43,7 +43,8 @@ nav.main a:hover,nav.main a.active{color:var(--navy);background:#eef3f8}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero .eyebrow{display:inline-block;background:rgba(255,255,255,.16);color:#fff;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:14px}
 .hero h1{font-size:40px;font-weight:800}
-.hero h1 span{color:#fff;background:var(--orange);padding:0 .2em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* client 30/11: no red highlight behind headline words */
+.hero h1 span{color:inherit}
 .hero p{font-size:18px;color:#eaf2fc;max-width:560px}
 .hero .actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 .hero .video-frame{border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.15)}
