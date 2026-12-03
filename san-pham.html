@@ -20,7 +20,7 @@
     <a class="logo" href="./" aria-label="Công ty TNHH Cơ điện tử Quang Minh Đạt – trang chủ" id="logo"></a>
     <nav class="nav" aria-label="Chính">
       <a href="./">Trang chủ</a>
-      <a href="./#gioi-thieu">Giới thiệu</a>
+      <a href="gioi-thieu.html">Giới thiệu</a>
       <div class="dd">
         <a href="san-pham.html" aria-haspopup="true" aria-current="page" class="is-on">Sản phẩm</a>
         <div class="dd-menu">
@@ -32,8 +32,9 @@
           <a href="san-pham.html?nhom=phu-tung">Linh kiện – phụ tùng</a>
         </div>
       </div>
-      <a href="./#video">Video</a>
-      <a href="#lien-he">Liên hệ</a>
+      <a href="video.html">Video</a>
+      <a href="tin-tuc.html">Tin tức</a>
+      <a href="lien-he.html">Liên hệ</a>
     </nav>
     <a class="btn red sm top-call" id="top-call"></a>
   </div>
@@ -57,8 +58,10 @@
           <p class="prod-count" id="prod-count"></p>
         </div>
         <div class="prod-filters" id="prod-filters">
+          <div class="frow"><label class="flbl" for="f-q">Tìm máy</label><input class="fsearch" id="f-q" type="search" placeholder="Tên máy, ví dụ: khăn ướt 2 màu" autocomplete="off"></div>
           <div class="frow"><span class="flbl">Số màu</span><div class="fchips" id="f-colors"></div></div>
           <div class="frow"><span class="flbl">Khổ in</span><div class="fchips" id="f-widths"></div></div>
+          <div class="frow"><span class="flbl">Vận hành</span><div class="fchips" id="f-auto"></div></div>
         </div>
         <div class="prod-grid" id="prod-grid"></div>
       </div>
@@ -74,11 +77,19 @@
         <ul class="facts" id="contact-facts"></ul>
       </div>
       <form class="form" id="quote-form" data-demo-form>
-        <label>Họ tên<input name="name" autocomplete="name" required></label>
-        <label>Số điện thoại / Zalo<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <div class="row2">
+          <label>Họ tên<input name="name" autocomplete="name" required></label>
+          <label>Số điện thoại / Zalo<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="row2">
+          <label>Tỉnh / Thành phố<input name="province" autocomplete="address-level1"></label>
+          <label>Số màu cần in<select name="colors"><option value="">Chưa rõ</option><option>1 màu</option><option>2 màu</option><option>3 màu</option><option>4 màu</option></select></label>
+        </div>
         <label>Máy quan tâm<select name="machine" id="machine-select"></select></label>
-        <label>Cần in gì, mấy màu, khổ bao nhiêu<textarea name="note" rows="3"></textarea></label>
+        <label>Cần in gì, khổ bao nhiêu, sản lượng mỗi ngày<textarea name="note" rows="3"></textarea></label>
+        <label class="chk"><input type="checkbox" name="visit">Tôi muốn hẹn lịch đến xưởng xem máy chạy thử</label>
         <button class="btn red" type="submit">Gửi yêu cầu báo giá</button>
+        <p class="consent">Thông tin chỉ dùng để tư vấn và báo giá. Xem <a href="chinh-sach-bao-mat.html">chính sách bảo mật</a>.</p>
       </form>
     </div>
   </section>

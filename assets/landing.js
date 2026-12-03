@@ -1,4 +1,4 @@
-// Shared helpers for the landing-page mockups v3, v4, v5 (one page each, same data as v1/v2).
+// Shared helpers for option 8 (first written for the v3–v5 landing pages, now in archive/).
 // Needs assets/data.js (window.DAMECO) and assets/icons.js (icon, damecoLogo) loaded first.
 (function () {
   const D = window.DAMECO, C = D.company;
@@ -64,7 +64,9 @@
       const q = e.target.closest("[data-quote]");
       if (q) {
         e.preventDefault();
-        const form = $("#quote-form"); if (!form) return;
+        const form = $("#quote-form");
+        // pages without the form send the visitor to the contact page, machine preselected
+        if (!form) { location.href = "lien-he.html" + (q.dataset.quote ? `?may=${encodeURIComponent(q.dataset.quote)}` : ""); return; }
         const s = form.querySelector("select[name=machine]");
         if (s && q.dataset.quote) s.value = q.dataset.quote;
         form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
@@ -86,7 +88,7 @@
       e.preventDefault();
       const phone = f.querySelector("[name=phone]");
       if (phone && !/^[0-9 +.]{9,14}$/.test(phone.value.trim())) { phone.focus(); toast("Số điện thoại chưa đúng, vui lòng kiểm tra lại."); return; }
-      f.reset(); toast("Đã gửi yêu cầu (bản demo). Kỹ thuật sẽ gọi lại trong giờ làm việc.");
+      location.href = "cam-on.html"; // demo: the real site saves the entry and emails the company first
     });
   }
 
@@ -97,7 +99,7 @@
   function mobileMenu() {
     const top = $(".top"), row = $(".top-row"), nav = $(".top .nav");
     if (!top || !row || !nav) return;
-    const pair = (a) => [a.getAttribute("href"), a.textContent.trim()];
+    const pair = (a) => [a.getAttribute("href"), a.textContent.trim(), a.hasAttribute("aria-current")];
     const links = $$(":scope > a, :scope > .dd > a", nav).map(pair);
     const subs = $$(".dd-menu a", nav).map(pair); // the Sản phẩm dropdown, listed under the main links
 
@@ -137,9 +139,9 @@
     panel.id = "mm-panel";
     panel.className = "wrap mm-panel";
     panel.hidden = true;
-    const li = ([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`;
+    const li = ([h, t, cur]) => `<li><a href="${esc(h)}"${cur ? ' class="is-on" aria-current="page"' : ""}>${esc(t)}</a></li>`;
     panel.innerHTML = `<nav aria-label="Menu"><ul>${links.map(li).join("")}</ul>${subs.length ? `<p class="mm-sub-lbl">Sản phẩm</p><ul class="mm-sub">${subs.map(li).join("")}</ul>` : ""}</nav>
-      <div class="mm-acts"><a class="mm-call" href="tel:${C.phoneRaw}">Gọi ${esc(C.phone)}</a><a class="mm-quote" href="#lien-he" data-quote="">Nhận báo giá</a></div>`;
+      <div class="mm-acts"><a class="mm-call" href="tel:${C.phoneRaw}">Gọi ${esc(C.phone)}</a><a class="mm-quote" href="lien-he.html" data-quote="">Nhận báo giá</a></div>`;
     top.appendChild(panel);
 
     const label = $(".mm-label", btn);

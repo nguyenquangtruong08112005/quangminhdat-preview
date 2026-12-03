@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài viết – Công ty TNHH Cơ điện tử Quang Minh Đạt</title>
+<meta name="description" content="Bài viết kiến thức về máy in Flexo.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, đến nội dung</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="./" aria-label="Công ty TNHH Cơ điện tử Quang Minh Đạt – trang chủ" id="logo"></a>
+    <nav class="nav" aria-label="Chính">
+      <a href="./">Trang chủ</a>
+      <a href="gioi-thieu.html">Giới thiệu</a>
+      <div class="dd">
+        <a href="san-pham.html" aria-haspopup="true">Sản phẩm</a>
+        <div class="dd-menu">
+          <a href="san-pham.html?nhom=khan-lanh">Máy in khăn lạnh – khăn ướt</a>
+          <a href="san-pham.html?nhom=tui-nilon">Máy in túi nilon PE, PP</a>
+          <a href="san-pham.html?nhom=tui-banh-mi">Máy in túi bánh mì – bao đũa</a>
+          <a href="san-pham.html?nhom=mang-ly">Máy in màng ép miệng ly</a>
+          <a href="san-pham.html?nhom=giay-vai">Máy in giấy, vải không dệt</a>
+          <a href="san-pham.html?nhom=phu-tung">Linh kiện – phụ tùng</a>
+        </div>
+      </div>
+      <a href="video.html">Video</a>
+      <a href="tin-tuc.html" aria-current="page" class="is-on">Tin tức</a>
+      <a href="lien-he.html">Liên hệ</a>
+    </nav>
+    <a class="btn red sm top-call" id="top-call"></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="./">Trang chủ</a> › <a href="tin-tuc.html">Tin tức</a> › <span id="post-crumb">Bài viết</span></p>
+      <h1 id="post-title" class="long">Bài viết</h1>
+      <p class="post-date" id="post-date"></p>
+      
+    </div>
+  </section>
+
+  <section class="sec prod-sec" aria-label="Nội dung bài viết">
+    <div class="wrap">
+      <article class="prose" id="post"></article>
+    </div>
+  </section>
+
+  <section class="sec tint" aria-labelledby="bk-title">
+    <div class="wrap">
+      <div class="sec-head row"><h2 id="bk-title" class="h2-sm">Bài viết khác</h2><a class="more" href="tin-tuc.html">Tất cả bài viết</a></div>
+      <div class="posts" id="posts" data-limit="3"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="lien-he" aria-labelledby="c-title">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Liên hệ hỗ trợ tư vấn máy</p>
+        <h2 id="c-title">Nhận báo giá máy</h2>
+        <p class="sub">Để lại số điện thoại, kỹ thuật gọi lại trong giờ làm việc.</p>
+        <ul class="facts" id="contact-facts"></ul>
+      </div>
+      <form class="form" id="quote-form" data-demo-form>
+        <div class="row2">
+          <label>Họ tên<input name="name" autocomplete="name" required></label>
+          <label>Số điện thoại / Zalo<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="row2">
+          <label>Tỉnh / Thành phố<input name="province" autocomplete="address-level1"></label>
+          <label>Số màu cần in<select name="colors"><option value="">Chưa rõ</option><option>1 màu</option><option>2 màu</option><option>3 màu</option><option>4 màu</option></select></label>
+        </div>
+        <label>Máy quan tâm<select name="machine" id="machine-select"></select></label>
+        <label>Cần in gì, khổ bao nhiêu, sản lượng mỗi ngày<textarea name="note" rows="3"></textarea></label>
+        <label class="chk"><input type="checkbox" name="visit">Tôi muốn hẹn lịch đến xưởng xem máy chạy thử</label>
+        <button class="btn red" type="submit">Gửi yêu cầu báo giá</button>
+        <p class="consent">Thông tin chỉ dùng để tư vấn và báo giá. Xem <a href="chinh-sach-bao-mat.html">chính sách bảo mật</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-cols">
+    <div><div class="foot-logo" id="foot-logo"></div><p id="foot-text"></p><div class="foot-social" id="foot-social"></div></div>
+    <div><h4>Chăm sóc khách hàng</h4><div id="foot-care"></div></div>
+    <div><h4>Liên hệ</h4><p class="foot-name" id="foot-name"></p><ul id="foot-contact"></ul></div>
+  </div>
+  <div class="wrap"><div class="foot-map" id="foot-map"></div><p class="foot-bottom" id="foot-bottom"></p></div>
+</footer>
+
+<div class="fab" id="fab"></div>
+<nav class="dock" aria-label="Liên hệ nhanh" id="dock"></nav>
+
+<script src="assets/icons.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/landing.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
