@@ -1,5 +1,5 @@
 // Shared helpers for the landing-page mockups v3, v4, v5 (one page each, same data as v1/v2).
-// Needs ../v1/assets/data.js (window.DAMECO) and ../v1/assets/icons.js (icon, damecoLogo) loaded first.
+// Needs assets/data.js (window.DAMECO) and assets/icons.js (icon, damecoLogo) loaded first.
 (function () {
   const D = window.DAMECO, C = D.company;
   const $ = (s, r = document) => r.querySelector(s);
@@ -97,7 +97,9 @@
   function mobileMenu() {
     const top = $(".top"), row = $(".top-row"), nav = $(".top .nav");
     if (!top || !row || !nav) return;
-    const links = $$("a", nav).map((a) => [a.getAttribute("href"), a.textContent.trim()]);
+    const pair = (a) => [a.getAttribute("href"), a.textContent.trim()];
+    const links = $$(":scope > a, :scope > .dd > a", nav).map(pair);
+    const subs = $$(".dd-menu a", nav).map(pair); // the Sản phẩm dropdown, listed under the main links
 
     const css = document.createElement("style");
     css.textContent = `
@@ -113,6 +115,9 @@
   .mm-panel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .mm-panel ul a{display:flex;align-items:center;min-height:52px;padding:0 14px;border:1px solid var(--mm-rule,rgba(0,0,0,.15));border-radius:var(--mm-radius,8px);color:inherit;text-decoration:none;font-size:16px;font-weight:600}
   .mm-panel ul a.is-on{border-color:var(--mm-accent,#1d3fd8);color:var(--mm-accent,#1d3fd8);box-shadow:inset 3px 0 0 var(--mm-accent,#1d3fd8)}
+  .mm-sub-lbl{margin:14px 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+  .mm-panel ul.mm-sub{grid-template-columns:minmax(0,1fr);gap:0}
+  .mm-panel ul.mm-sub a{min-height:44px;border:0;border-bottom:1px solid var(--mm-rule,rgba(0,0,0,.12));border-radius:0;font-weight:500;font-size:15.5px}
   .mm-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
   .mm-acts a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:var(--mm-radius,8px);font-size:15.5px;font-weight:700;text-decoration:none}
   .mm-call{background:var(--red,#e30613);color:#fff}
@@ -132,7 +137,8 @@
     panel.id = "mm-panel";
     panel.className = "wrap mm-panel";
     panel.hidden = true;
-    panel.innerHTML = `<nav aria-label="Menu"><ul>${links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></nav>
+    const li = ([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`;
+    panel.innerHTML = `<nav aria-label="Menu"><ul>${links.map(li).join("")}</ul>${subs.length ? `<p class="mm-sub-lbl">Sản phẩm</p><ul class="mm-sub">${subs.map(li).join("")}</ul>` : ""}</nav>
       <div class="mm-acts"><a class="mm-call" href="tel:${C.phoneRaw}">Gọi ${esc(C.phone)}</a><a class="mm-quote" href="#lien-he" data-quote="">Nhận báo giá</a></div>`;
     top.appendChild(panel);
 

@@ -4,147 +4,156 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quang Minh Đạt – Các phương án giao diện</title>
-<link rel="icon" href="v1/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:#f3f4f7;color:#141824;line-height:1.55}
-  a{color:inherit}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
-  header{background:#fff;border-bottom:1px solid #e2e5ea}
-  header .wrap{display:flex;align-items:center;gap:16px;padding-block:14px}
-  header img{height:44px;width:auto}
-  header span{color:#5b6372;font-size:14px}
-  .intro{padding-block:40px 8px}
-  h1{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
-  .intro p{margin:0;color:#4a5262;max-width:68ch}
-  .how{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:14.5px;color:#4a5262}
-  .how li::before{content:"✓";color:#d7141a;font-weight:700;margin-right:6px}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-block:28px 48px}
-  .card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-  .card:hover{box-shadow:0 16px 36px rgba(20,24,36,.1);transform:translateY(-2px)}
-  .shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#dfe3ea;border-bottom:1px solid #e2e5ea}
-  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
-  .card:hover .shot img{transform:scale(1.02)}
-  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .tag{font-size:13px;font-weight:600;color:#d7141a;text-transform:uppercase;letter-spacing:.05em}
-  h2{font-size:22px;line-height:1.25;margin:0}
-  .body p{margin:0;color:#4a5262}
-  .pages{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
-  .pages a{display:inline-block;padding:5px 11px;border-radius:999px;background:#f0f2f6;font-size:13.5px;text-decoration:none;color:#2b3242}
-  .pages a:hover{background:#293189;color:#fff}
-  .go{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none}
-  .btn.main{background:#d7141a;color:#fff}.btn.main:hover{background:#b30f14}
-  .btn.line{border:1.5px solid #c9ced8;color:#2b3242}.btn.line:hover{border-color:#293189;color:#293189}
-  .card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-  .card.wide .shot{aspect-ratio:auto;height:100%;min-height:280px;border-bottom:0;border-right:1px solid #e2e5ea}
-  footer{border-top:1px solid #e2e5ea;background:#fff;color:#5b6372;font-size:14px}
-  footer .wrap{padding-block:20px}
-  @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.card.wide{grid-template-columns:minmax(0,1fr)}.card.wide .shot{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid #e2e5ea}}
-</style>
+<title>Công ty TNHH Cơ điện tử Quang Minh Đạt (DAMECO) – Chế tạo máy in Flexo bao bì</title>
+<meta name="description" content="Công ty TNHH Cơ điện tử Quang Minh Đạt chuyên chế tạo máy in Flexo cho ngành in ấn bao bì, thế mạnh máy in khăn lạnh. In túi nilon, túi bánh mì, màng ép miệng ly, giấy, vải không dệt. Bán linh kiện, phụ tùng máy in.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header><div class="wrap"><img src="v1/assets/logo.svg" alt="DAMECO – Cơ điện tử Quang Minh Đạt" width="120" height="44"><span>Bản xem trước giao diện website</span></div></header>
+<!-- Option 8 · "Tổ ong", chosen 03/12/2026. Round 1 client feedback applied (checklist R1-01…R1-15):
+     company name up front, fewer phone numbers, featured machines with clips, products by category. -->
+<a class="skip" href="#main">Bỏ qua, đến nội dung</a>
 
-<main class="wrap">
-  <section class="intro">
-    <h1>Chọn một phương án giao diện để xem</h1>
-    <p>Có 8 phương án cho website Công ty TNHH Cơ điện tử Quang Minh Đạt. Ảnh máy cắt nền, phụ tùng và xưởng là ảnh thật công ty gửi; ảnh nhỏ trên thẻ từng máy lấy từ video YouTube của công ty. Thông số máy là số liệu mẫu, giá luôn để "Liên hệ".</p>
-    <ul class="how">
-      <li>Bấm vào ảnh hoặc nút "Xem" để mở phương án</li>
-      <li>Trong trang demo, thanh "Tất cả" và các số ở góc dưới bên trái để chuyển nhanh</li>
-      <li>Nên xem thử cả trên điện thoại</li>
-    </ul>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="./" aria-label="Công ty TNHH Cơ điện tử Quang Minh Đạt – trang chủ" id="logo"></a>
+    <nav class="nav" aria-label="Chính">
+      <a href="./">Trang chủ</a>
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <div class="dd">
+        <a href="san-pham.html" aria-haspopup="true">Sản phẩm</a>
+        <div class="dd-menu">
+          <a href="san-pham.html?nhom=khan-lanh">Máy in khăn lạnh – khăn ướt</a>
+          <a href="san-pham.html?nhom=tui-nilon">Máy in túi nilon PE, PP</a>
+          <a href="san-pham.html?nhom=tui-banh-mi">Máy in túi bánh mì – bao đũa</a>
+          <a href="san-pham.html?nhom=mang-ly">Máy in màng ép miệng ly</a>
+          <a href="san-pham.html?nhom=giay-vai">Máy in giấy, vải không dệt</a>
+          <a href="san-pham.html?nhom=phu-tung">Linh kiện – phụ tùng</a>
+        </div>
+      </div>
+      <a href="#video">Video</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="btn red sm top-call" id="top-call"></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <div class="hero-head">
+        <p class="eyebrow">Công ty TNHH Cơ điện tử Quang Minh Đạt</p>
+        <h1 id="hero-title">Chuyên chế tạo máy trong ngành <span class="hl">in ấn bao bì</span></h1>
+        <p class="lede">Thế mạnh: máy in Flexo khăn lạnh, khăn ướt. Máy in túi nilon, túi bánh mì, màng ép miệng ly, giấy và vải không dệt, từ 1 đến 4 màu.</p>
+      </div>
+      <div class="comb" id="comb" aria-hidden="true"></div>
+      <ul class="checks hero-list">
+        <li>Thiết kế, chế tạo và lắp ráp tại xưởng của công ty</li>
+        <li>Từ 1 đến 4 màu, khổ in theo sản phẩm bạn cần in</li>
+        <li>Bán linh kiện, phụ tùng: trục phim in, dao gạt mực, băng keo</li>
+        <li>Xem máy chạy thật tại xưởng, hẹn trước qua Zalo</li>
+      </ul>
+      <div class="btns hero-btns">
+        <a class="btn red" href="#lien-he" data-quote="">Nhận báo giá</a>
+        <a class="btn line" id="hero-zalo" target="_blank" rel="noopener" data-zalo="">Nhắn Zalo</a>
+      </div>
+    </div>
   </section>
 
-  <div class="grid">
-    <article class="card">
-      <a class="shot" href="v1/" aria-label="Xem phương án 1"><img src="thumbs/v1.webp" width="1440" height="900" alt="Trang chủ phương án 1"></a>
-      <div class="body">
-        <span class="tag">Phương án 1 · Đủ các trang</span>
-        <h2>Truyền thống, rõ ràng</h2>
-        <p>Nền sáng, màu xanh dương, ảnh máy thật trên nền xưởng ở đầu trang. Bố cục quen thuộc của các trang bán máy, đủ các trang con.</p>
-        <ul class="pages"><li><a href="v1/">Trang chủ</a></li><li><a href="v1/san-pham.html">Sản phẩm</a></li><li><a href="v1/may.html">Chi tiết máy</a></li><li><a href="v1/phu-tung.html">Phụ tùng</a></li><li><a href="v1/gioi-thieu.html">Giới thiệu</a></li><li><a href="v1/lien-he.html">Liên hệ</a></li></ul>
-        <div class="go"><a class="btn main" href="v1/">Xem phương án 1</a></div>
+  <section class="sec tint" id="gioi-thieu" aria-labelledby="gt-title">
+    <div class="wrap xuong">
+      <div class="xuong-photos">
+        <figure class="ph wide"><img src="assets/img/w-wide.webp" width="1800" height="810" alt="Xưởng Công ty Quang Minh Đạt với máy tiện CNC và máy in đang lắp ráp" loading="lazy"></figure>
+        <figure class="ph hx-ph"><img src="assets/img/w-machine.webp" width="1050" height="1400" alt="Hai máy in Flexo đang được lắp ráp tại xưởng" loading="lazy"></figure>
       </div>
-    </article>
+      <div>
+        <p class="eyebrow">Về chúng tôi</p>
+        <h2 id="gt-title" class="h2-sm">Công ty TNHH Cơ điện tử Quang Minh Đạt</h2>
+        <div class="about" id="about"></div>
+        <ul class="facts" id="about-facts"></ul>
+      </div>
+    </div>
+  </section>
 
-    <article class="card">
-      <a class="shot" href="v6/" aria-label="Xem phương án 6"><img src="thumbs/v6.webp" width="1440" height="900" alt="Trang chủ phương án 6" loading="lazy"></a>
-      <div class="body">
-        <span class="tag">Phương án 6 · Trang chủ</span>
-        <h2>Bản in: trang như tờ in thử</h2>
-        <p>Nền giấy, dấu cắt, dấu chồng màu và dải màu như tờ in thử Flexo. Mở đầu bằng câu hỏi bao bì cần mấy màu để chọn máy.</p>
-        <div class="go"><a class="btn main" href="v6/">Xem phương án 6</a></div>
+  <section class="sec" id="noi-bat" aria-labelledby="nb-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Sản phẩm nổi bật</p>
+        <h2 id="nb-title">Máy in nổi bật</h2>
+        <p class="sub">Bấm vào video để xem máy chạy thật. Thông số là số liệu mẫu, giá liên hệ.</p>
       </div>
-    </article>
+      <div class="feat" id="feat"></div>
+    </div>
+  </section>
 
-    <article class="card">
-      <a class="shot" href="v7/" aria-label="Xem phương án 7"><img src="thumbs/v7.webp" width="1440" height="900" alt="Trang chủ phương án 7" loading="lazy"></a>
-      <div class="body">
-        <span class="tag">Phương án 7 · Trang chủ</span>
-        <h2>Cuộn màng chạy qua trang</h2>
-        <p>Một dải màng in chạy giữa các phần và chuyển động khi cuộn trang. Có sơ đồ máy in Flexo để xem máy in thế nào.</p>
-        <div class="go"><a class="btn main" href="v7/">Xem phương án 7</a></div>
+  <section class="sec tint" id="san-pham" aria-labelledby="sp-title">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><p class="eyebrow">Sản phẩm</p><h2 id="sp-title">Chọn theo sản phẩm cần in</h2></div>
+        <a class="more" href="san-pham.html">Xem tất cả sản phẩm</a>
       </div>
-    </article>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
 
-    <article class="card">
-      <a class="shot" href="v8/" aria-label="Xem phương án 8"><img src="thumbs/v8.webp" width="1440" height="900" alt="Trang chủ phương án 8" loading="lazy"></a>
-      <div class="body">
-        <span class="tag">Phương án 8 · Trang chủ</span>
-        <h2>Tổ ong, theo màu nhận diện</h2>
-        <p>Lấy cảm hứng từ banner của công ty: nền xám nhạt, xanh navy chính thức, khung tổ ong. Gọn và ít chi tiết.</p>
-        <div class="go"><a class="btn main" href="v8/">Xem phương án 8</a></div>
+  <section class="sec" id="may" aria-labelledby="may-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Máy chụp tại xưởng</p>
+        <h2 id="may-title">Máy in Flexo của công ty</h2>
+        <p class="sub">Khổ in, tốc độ và bộ phận làm theo sản phẩm bạn cần in. Giá liên hệ.</p>
       </div>
-    </article>
+      <div class="mx" id="mx"></div>
+    </div>
+  </section>
 
-    <article class="card">
-      <a class="shot" href="v5/" aria-label="Xem phương án 5"><img src="thumbs/v5.webp" width="1440" height="900" alt="Trang chủ phương án 5" loading="lazy"></a>
-      <div class="body">
-        <span class="tag">Phương án 5 · Trang chủ</span>
-        <h2>Gần gũi, dễ gọi trên điện thoại</h2>
-        <p>Nền trắng, nút lớn, máy xếp theo sản phẩm cần in, có phần hỏi đáp. Thanh Gọi, Zalo, Báo giá luôn ở cuối màn hình điện thoại.</p>
-        <div class="go"><a class="btn main" href="v5/">Xem phương án 5</a></div>
+  <section class="sec tint" id="video" aria-labelledby="v-title">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><p class="eyebrow">Video</p><h2 id="v-title">Máy chạy thật</h2></div>
+        <a class="more" id="yt-link" target="_blank" rel="noopener">Kênh YouTube của công ty</a>
       </div>
-    </article>
+      <div class="vids" id="vids"></div>
+    </div>
+  </section>
 
-    <article class="card">
-      <a class="shot" href="v4/" aria-label="Xem phương án 4"><img src="thumbs/v4.webp" width="1440" height="900" alt="Trang chủ phương án 4" loading="lazy"></a>
-      <div class="body">
-        <span class="tag">Phương án 4 · Trang chủ</span>
-        <h2>Xưởng chế tạo, mạnh mẽ</h2>
-        <p>Ảnh xưởng lớn, chữ in hoa đậm, nút vuông. Nhấn mạnh việc mang mẫu đến xưởng xem máy chạy trước khi mua.</p>
-        <div class="go"><a class="btn main" href="v4/">Xem phương án 4</a></div>
+  <section class="sec" id="lien-he" aria-labelledby="c-title">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Liên hệ hỗ trợ tư vấn máy</p>
+        <h2 id="c-title">Nhận báo giá máy</h2>
+        <p class="sub">Để lại số điện thoại, kỹ thuật gọi lại trong giờ làm việc.</p>
+        <ul class="facts" id="contact-facts"></ul>
       </div>
-    </article>
-
-    <article class="card">
-      <a class="shot" href="v2/" aria-label="Xem phương án 2"><img src="thumbs/v2.webp" width="1440" height="900" alt="Trang chủ phương án 2" loading="lazy"></a>
-      <div class="body">
-        <span class="tag">Phương án 2 · Đủ các trang</span>
-        <h2>Hiện đại, có mô hình máy in 3D</h2>
-        <p>Đầu trang là mô hình máy in xoay được để xem nguyên lý in Flexo, ngay dưới là các máy thật chụp tại xưởng. Có đủ trang sản phẩm, chi tiết máy, phụ tùng, video, tin tức, giới thiệu và liên hệ.</p>
-        <ul class="pages"><li><a href="v2/">Trang chủ</a></li><li><a href="v2/san-pham.html">Sản phẩm</a></li><li><a href="v2/may.html">Chi tiết máy</a></li><li><a href="v2/phu-tung.html">Phụ tùng</a></li><li><a href="v2/video.html">Video</a></li><li><a href="v2/gioi-thieu.html">Giới thiệu</a></li><li><a href="v2/lien-he.html">Liên hệ</a></li></ul>
-        <div class="go"><a class="btn main" href="v2/">Xem phương án 2</a></div>
-      </div>
-    </article>
-
-    <article class="card">
-      <a class="shot" href="v3/" aria-label="Xem phương án 3"><img src="thumbs/v3.webp" width="1440" height="900" alt="Trang chủ phương án 3" loading="lazy"></a>
-      <div class="body">
-        <span class="tag">Phương án 3 · Trang chủ</span>
-        <h2>Bảng thông số kỹ thuật</h2>
-        <p>Máy thật trình bày như bản vẽ kỹ thuật, có chú thích từng bộ phận. Bảng so sánh thông số các máy cùng nhóm đặt cạnh nhau.</p>
-        <div class="go"><a class="btn main" href="v3/">Xem phương án 3</a></div>
-      </div>
-    </article>
-  </div>
+      <form class="form" id="quote-form" data-demo-form>
+        <label>Họ tên<input name="name" autocomplete="name" required></label>
+        <label>Số điện thoại / Zalo<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label>Máy quan tâm<select name="machine" id="machine-select"></select></label>
+        <label>Cần in gì, mấy màu, khổ bao nhiêu<textarea name="note" rows="3"></textarea></label>
+        <button class="btn red" type="submit">Gửi yêu cầu báo giá</button>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap">Bản xem trước, chưa phải website chính thức. Góp ý gửi cho bên làm web qua Zalo.</div></footer>
+<footer class="foot">
+  <div class="wrap foot-cols">
+    <div><div class="foot-logo" id="foot-logo"></div><p id="foot-text"></p><div class="foot-social" id="foot-social"></div></div>
+    <div><h4>Chăm sóc khách hàng</h4><div id="foot-care"></div></div>
+    <div><h4>Liên hệ</h4><p class="foot-name" id="foot-name"></p><ul id="foot-contact"></ul></div>
+  </div>
+  <div class="wrap"><div class="foot-map" id="foot-map"></div><p class="foot-bottom" id="foot-bottom"></p></div>
+</footer>
+
+<div class="fab" id="fab"></div>
+<nav class="dock" aria-label="Liên hệ nhanh" id="dock"></nav>
+
+<script src="assets/icons.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/landing.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

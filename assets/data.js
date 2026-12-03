@@ -18,9 +18,9 @@ window.DAMECO = {
   // photo = khung hình từ video YouTube của công ty (ảnh thật, tạm dùng tới khi có ảnh chụp phụ tùng riêng)
   // the parts the company sells (client answers, 02/12); "bộ trục lấy mực" has no photo yet
   parts: [
-    { icon: "cog", name: "Trục phim in", photo: "../v1/assets/img/p-shaft.webp", w: 925, h: 1000, desc: "Trục dán phim (bản in) cho máy in Flexo." },
-    { icon: "wrench", name: "Dao gạt mực", photo: "../v1/assets/img/p-blade.webp", w: 1000, h: 555, desc: "Bản 30 mm và 50 mm." },
-    { icon: "layers", name: "Băng keo dán bản", photo: "../v1/assets/img/p-tape.webp", w: 571, h: 900, desc: "Băng keo hai mặt dán bản in lên trục." },
+    { icon: "cog", name: "Trục phim in", photo: "assets/img/p-shaft.webp", w: 925, h: 1000, desc: "Trục dán phim (bản in) cho máy in Flexo." },
+    { icon: "wrench", name: "Dao gạt mực", photo: "assets/img/p-blade.webp", w: 1000, h: 555, desc: "Bản 30 mm và 50 mm." },
+    { icon: "layers", name: "Băng keo dán bản", photo: "assets/img/p-tape.webp", w: 571, h: 900, desc: "Băng keo hai mặt dán bản in lên trục." },
   ],
   posts: [
     { id: "chon-may-in-khan-lanh", body: ["Trước khi đầu tư máy in khăn lạnh, xưởng nên xác định rõ ba điều: sản lượng mỗi ngày, số màu cần in và khổ khăn đang sản xuất.","Với xưởng nhỏ in logo 1 màu đơn giản, máy 1 màu bán tự động là đủ, chi phí đầu tư thấp và dễ vận hành. Khi đơn hàng tăng hoặc khách yêu cầu in logo nhiều màu, máy 2–3 màu tự động giúp in một lần ra thành phẩm, tiết kiệm nhân công.","Nên mang mẫu khăn và file logo đến xưởng để chạy thử trực tiếp trên máy. Đây là cách chắc chắn nhất để biết máy có in đúng màu, đúng tốc độ mong muốn hay không.","Ngoài giá máy, hãy hỏi kỹ về thời gian giao máy, bảo hành, phụ tùng thay thế và việc hướng dẫn công nhân vận hành."], video: "x_SBAmoq2ro", date: "20/11/2026", title: "Cách chọn máy in khăn lạnh phù hợp với sản lượng xưởng", excerpt: "1 màu hay 2 màu, bán tự động hay tự động? Những điều cần biết trước khi đầu tư máy in khăn lạnh." },
@@ -40,12 +40,12 @@ window.DAMECO = {
     { id: "giay-vai", name: "Máy in giấy, vải không dệt", short: "Giấy, vải không dệt" },
   ],
   machines: [
-    { id: "khan-lanh-3-mau", name: "Máy in khăn lạnh 3 màu", cat: "khan-lanh", colors: 3, tech: "Flexo", auto: "Tự động", width: 300, speed: "40–60 m/phút", video: "__wu6QOo7-w", tag: "Hiện đại nhất" },
-    { id: "khan-uot-2-mau-2025", name: "Máy in khăn ướt 2 màu 2025", cat: "khan-lanh", colors: 2, tech: "Flexo", auto: "Tự động", width: 300, speed: "40–60 m/phút", video: "WWNcTV877OE", tag: "Mới 2025" },
-    { id: "khan-uot-sieu-gon", name: "Máy in khăn ướt siêu gọn", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 250, speed: "20–30 m/phút", video: "siLbgOfpt1I", tag: "Giá rẻ" },
-    { id: "khan-lanh-1-mau-tu-dong", name: "Máy in Flexo 1 màu khăn lạnh tự động", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Tự động", width: 300, speed: "30–50 m/phút", video: "x_SBAmoq2ro" },
-    { id: "flexo-truc-dong-2in1", name: "Máy in Flexo + trục đồng khăn lạnh (2 trong 1)", cat: "khan-lanh", colors: 1, tech: "Flexo + trục đồng", auto: "Tự động", width: 300, speed: "30–50 m/phút", video: "PXKbq3YgRm8", tag: "2 trong 1" },
-    { id: "flexo-2-mau-truc-dong-5cn", name: "Máy in Flexo 2 màu kết hợp trục đồng (5 chức năng)", cat: "khan-lanh", colors: 3, tech: "Flexo + trục đồng", auto: "Tự động", width: 350, speed: "40–60 m/phút", video: "HXao0EEIjkw", tag: "5 chức năng" },
+    { id: "khan-lanh-3-mau", name: "Máy in khăn lạnh 3 màu", cat: "khan-lanh", colors: 3, tech: "Flexo", auto: "Tự động", width: 600, speed: "40–60 m/phút", video: "__wu6QOo7-w", tag: "Hiện đại nhất" },
+    { id: "khan-uot-2-mau-2025", name: "Máy in khăn ướt 2 màu 2025", cat: "khan-lanh", colors: 2, tech: "Flexo", auto: "Tự động", width: 350, speed: "40–60 m/phút", video: "WWNcTV877OE", tag: "Mới 2025" },
+    { id: "khan-uot-sieu-gon", name: "Máy in khăn ướt siêu gọn", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 270, speed: "20–30 m/phút", video: "siLbgOfpt1I", tag: "Giá rẻ" },
+    { id: "khan-lanh-1-mau-tu-dong", name: "Máy in Flexo 1 màu khăn lạnh tự động", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Tự động", width: 350, speed: "30–50 m/phút", video: "x_SBAmoq2ro" },
+    { id: "flexo-truc-dong-2in1", name: "Máy in Flexo + trục đồng khăn lạnh (2 trong 1)", cat: "khan-lanh", colors: 1, tech: "Flexo + trục đồng", auto: "Tự động", width: 800, speed: "30–50 m/phút", video: "PXKbq3YgRm8", tag: "2 trong 1" },
+    { id: "flexo-2-mau-truc-dong-5cn", name: "Máy in Flexo 2 màu kết hợp trục đồng (5 chức năng)", cat: "khan-lanh", colors: 2, tech: "Flexo + trục đồng", auto: "Tự động", width: 600, speed: "40–60 m/phút", video: "HXao0EEIjkw", tag: "5 chức năng" },
     { id: "tui-nilon-800", name: "Máy in Flexo 1 màu túi nilon khổ 800mm", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Tự động", width: 800, speed: "30–50 m/phút", video: "P2dr-ehfIIQ", tag: "Khổ lớn" },
     { id: "tui-pe-pp-2-mau-500", name: "Máy in Flexo túi PE, PP 2 màu khổ 500mm", cat: "tui-nilon", colors: 2, tech: "Flexo", auto: "Tự động", width: 500, speed: "30–50 m/phút", video: "-m8XE3yv6IE" },
     { id: "tui-nilon-lat-mat", name: "Máy in Flexo túi nilon in lật mặt", cat: "tui-nilon", colors: 2, tech: "Flexo", auto: "Tự động", width: 500, speed: "30–50 m/phút", video: "OroVUAWEVgw", tag: "In 2 mặt" },
