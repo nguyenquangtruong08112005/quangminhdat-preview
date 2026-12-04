@@ -380,4 +380,141 @@ img.lb{transform:scale(1.28)}
 @media (max-width:900px){.md{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .ph.wide{grid-column:1/-1;aspect-ratio:16/9}}
 @media (max-width:640px){.why,.posts,.steps,.form .row2,.job{grid-template-columns:minmax(0,1fr)}.spec th,.spec td{padding:12px}.flbl{min-width:0;flex-basis:100%}}
 
+/* ---- Round 2 (client feedback 03/12/2026) ---- */
+/* R2-04 hero: .checks{margin:0} above cancelled the list's top margin, so the lede sat on the checklist */
+.hero .hero-list{margin-top:clamp(24px,3vw,36px)}
+.tint .eyebrow{color:var(--red-d)} /* #d7141a on the tint was 4.1:1; the darker brand red passes 4.5:1 */
+
+/* machine cut-out on white; --dx moves the machine body (measured per photo) to the centre of its frame */
+img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;object-fit:contain;transform:translate(calc(-50% + var(--dx,0%)),-50%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* R2-05 machine card (featured, products, related): 4 per row on desktop, 2 on tablet and phone */
+.feat{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mc{position:relative;background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.mc:hover{transform:translateY(-2px);box-shadow:0 22px 40px -26px rgba(21,26,61,.5)}
+.mc:has(.mc-link:focus-visible){outline:3px solid var(--navy);outline-offset:3px}
+.mc-pic{position:relative;aspect-ratio:1/1;background:#fff;border-bottom:1px solid var(--rule);overflow:hidden}
+.mc:hover img.cut{transform:translate(calc(-50% + var(--dx,0%)),-50%) scale(1.03)}
+.mc-body{display:grid;gap:12px;align-content:start;flex:1;padding:16px 18px 18px}
+.mc h3{font-size:18px;font-weight:800;line-height:1.3}
+.mc-link{color:inherit;text-decoration:none}
+.mc-link::after{content:"";position:absolute;inset:0;z-index:1}
+.mc-link:focus-visible{outline:none}
+.mc:hover .mc-link{color:var(--red-btn)}
+.mc .chips{justify-content:flex-start}
+.mc-quote{position:relative;z-index:2;justify-self:start;margin-top:auto}
+
+/* R2-03 about: three identity facts in one strip */
+.idfacts{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.3fr);border-block:1px solid var(--rule)}
+.idfacts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:16px 14px 16px 0}
+.idfacts li+li{border-left:1px solid var(--rule);padding-left:14px}
+.idfacts svg{color:var(--red-btn);margin-top:2px}
+.idfacts span{font-weight:800;font-size:17px;line-height:1.35;color:var(--navy)}
+.idfacts small{display:block;margin-bottom:2px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+
+/* R2-02 product groups: an index list, one hexagon icon style for every row */
+.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.gi{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.gi:nth-child(-n+2){border-top:1px solid var(--rule)}
+.gi-ic{display:grid;place-items:center;width:56px;aspect-ratio:1/.866;clip-path:var(--hex-flat);background:var(--navy);color:#fff;transition:background-color .25s}
+.gi-ic svg{width:24px;height:24px}
+.gi-t{display:grid;gap:2px;min-width:0}
+.gi-t b{font-size:19px;line-height:1.3;color:var(--navy);transition:color .2s}
+.gi-t span{font-size:15px;color:var(--sub)}
+.gi-n{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14.5px;color:var(--navy);white-space:nowrap}
+.gi-n::after,.sh-go::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+.gi:hover .gi-ic{background:var(--red-btn)}
+.gi:hover .gi-t b{color:var(--red-btn)}
+.gi:hover .gi-n::after,.sh:hover .sh-go::after{transform:translateX(4px) rotate(45deg)}
+
+/* R2-06 workshop machines: one connected sheet of cells, each opens its machine page */
+.mx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:1px;background:var(--rule);border-radius:14px;overflow:hidden}
+.sh{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:18px 18px 20px;background:var(--card);color:var(--ink);text-decoration:none;transition:background-color .25s}
+.sh-pic{position:relative;display:block;aspect-ratio:1/1}
+.sh-name{font-weight:800;font-size:17px;line-height:1.3;color:var(--navy)}
+.sh-go{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:var(--red-btn)}
+.sh:hover{background:#fff8dc}
+.sh:hover img.cut{transform:translate(calc(-50% + var(--dx,0%)),-50%) scale(1.03)}
+.sh-cta{align-content:center;gap:14px;background:var(--navy);color:#fff}
+.sh-cta b{font-size:clamp(20px,1.8vw,24px);font-weight:900;line-height:1.2;text-transform:uppercase}
+.sh-cta span:not(.sh-go){color:#cfd3f0;font-size:15.5px}
+.sh-cta .sh-go{color:var(--yl)}
+.sh-cta:hover{background:var(--navy-d)}
+
+/* R2-07 products filters: one panel, search first, segmented choices */
+.prod-filters{background:var(--card);border-radius:12px;padding:16px;gap:14px}
+.fsearch-w{position:relative;display:block}
+.fsearch-w svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--sub);pointer-events:none}
+.fsearch-w .fsearch{width:100%;min-height:48px;padding-left:46px;border-color:transparent;border-radius:10px;background:var(--bg)}
+.fgroups{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px}
+.fg{display:grid;gap:6px;min-width:0;max-width:100%}
+.fg .flbl{min-width:0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.seg{display:flex;gap:2px;max-width:100%;padding:3px;border-radius:10px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.seg button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:transparent;font:600 14.5px var(--font);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
+.seg button:hover{background:rgba(41,49,137,.08)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.freset{margin-left:auto;min-height:40px;padding:0 4px;border:0;background:none;font:700 14.5px var(--font);color:var(--red-btn);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.prod-filters[hidden],.fg[hidden],.freset[hidden]{display:none}
+.empty.made{display:grid;gap:12px;justify-items:start}
+.empty.made h3{font-size:20px;line-height:1.3;color:var(--navy)}
+.grid-sub{grid-column:1/-1;margin-top:12px;font-size:18px;font-weight:800}
+
+/* machine page photos */
+.md-media{display:grid;gap:12px}
+.md-pic{position:relative;aspect-ratio:5/4;border-radius:12px;background:#fff;overflow:hidden}
+.md-pic img.cut{height:90%}
+.md-thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.md-th{position:relative;width:84px;aspect-ratio:1/1;padding:0;border:2px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer}
+.md-th:hover{border-color:var(--sub)}
+.md-th[aria-pressed="true"]{border-color:var(--navy)}
+
+/* R2-08 article page sidebar */
+.post-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,4vw,56px);align-items:start}
+.post-side{display:grid;gap:16px}
+.side-card{display:grid;gap:12px;padding:20px;border-radius:12px;background:var(--card)}
+.side-h{font-size:17px;font-weight:800;line-height:1.3;color:var(--navy)}
+.side-quote{background:var(--navy);color:#fff}
+.side-quote .side-h{font-size:21px;color:#fff}
+.side-quote p{color:#cfd3f0;font-size:15.5px}
+.side-quote .btn.line{border-color:#fff;color:#fff}
+.side-quote .btn.line:hover{background:#fff;color:var(--navy)}
+.side-list{list-style:none;margin:0;padding:0;display:grid}
+.side-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--rule);color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.35;text-decoration:none}
+.side-list li:first-child a{border-top:0}
+.side-list a:hover{color:var(--red-btn)}
+.side-list small{flex:none;font-weight:500;color:var(--sub)}
+.side-list .side-m{justify-content:flex-start}
+.side-m-pic{position:relative;flex:none;width:56px;height:56px;border:1px solid var(--rule);border-radius:8px;background:#fff;overflow:hidden}
+.side-card .more{justify-self:start}
+
+@media (max-width:1100px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.post-layout{grid-template-columns:minmax(0,1fr) 300px}}
+@media (max-width:900px){
+  .mx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .post-layout{grid-template-columns:minmax(0,1fr)}
+  .post-side{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+}
+@media (max-width:640px){
+  .feat,.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prod-grid>.vid{grid-column:1/-1}
+  .mc-body{gap:10px;padding:12px}
+  .mc h3{font-size:15px}
+  .mc .chips span{font-size:12px;padding:2px 8px}
+  .mc-quote{justify-self:stretch;min-height:44px}
+  .cats{grid-template-columns:minmax(0,1fr)}
+  .gi:nth-child(2){border-top:0}
+  .gi{grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:16px 2px}
+  .gi-ic{width:48px;grid-row:span 2}
+  .gi-t b{font-size:17px}
+  .gi-n{grid-column:2;font-size:13.5px}
+  .sh{padding:12px 12px 14px}
+  .sh-name{font-size:14.5px}
+  .sh-go{font-size:13.5px}
+  .sh-cta b{font-size:17px}
+  .sh-cta span:not(.sh-go){font-size:13.5px}
+  .idfacts{grid-template-columns:minmax(0,1fr)}
+  .idfacts li+li{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+  .prod-filters{padding:12px}
+  .seg button{min-height:44px;padding:0 12px}
+}
+
 .dmc .lg-r{fill:var(--lg-red)} .dmc .lg-b{fill:var(--lg-blue)}

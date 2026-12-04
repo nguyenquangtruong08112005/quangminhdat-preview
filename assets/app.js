@@ -1,7 +1,7 @@
 // Option 8 · "Tổ ong" (chosen design). Shared helpers and sample data come from window.L (assets/landing.js).
 // One script for every page: each block runs only if its element is on the page.
 (function () {
-  const { D, C, $, $$, esc, video, machineOptions, specRows, tel, zalo } = window.L;
+  const { D, C, $, $$, esc, video, photo, machineOptions, specRows, tel, zalo } = window.L;
   const qs = new URLSearchParams(location.search);
   const mLink = (m) => `may.html?id=${m.id}`;
   const ic = (n) => window.icon(n);
@@ -30,7 +30,7 @@
     `<li class="facts-btns">${zaloBtn()}</li>`,
   ].join(""));
 
-  set("#foot-text", `Chế tạo máy in Flexo cho ngành in ấn bao bì từ năm ${C.founded}. Bán linh kiện, phụ tùng máy in.<br><span class="legal">${esc(C.fullName)} · MST ${C.taxCode}</span>`);
+  set("#foot-text", `<span class="legal">${esc(C.fullName)}<br>MST ${C.taxCode}</span>`); // client 04/12: the "Chế tạo… phụ tùng" sentence is gone
   set("#foot-social", [[C.facebook, "facebook", "Facebook"], [C.youtube, "play", "YouTube"]].map(([u, i, t]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${t}" title="${t}">${ic(i)}</a>`).join("") + `<a href="${zalo}" target="_blank" rel="noopener" title="Zalo">Zalo</a>`);
   set("#foot-care", `<a class="care-box" href="mailto:${C.email}">${ic("mail")}<span><small>Gửi email cho công ty</small>${esc(C.email)}</span></a>
     <ul><li>${ic("clock")}<span>${esc(C.hours)}</span></li><li>${ic("message")}<a href="${zalo}" target="_blank" rel="noopener" data-zalo="">Nhắn Zalo để được tư vấn</a></li></ul>`);
@@ -62,52 +62,38 @@
   // about (client R1-02, R1-15): only facts we have, no claims
   set("#about", `<p>${esc(C.fullName)} (thương hiệu DAMECO) thiết kế và chế tạo máy in Flexo cho ngành in ấn bao bì từ năm ${C.founded}, tại xưởng của công ty.</p>
     <p>Thế mạnh của công ty là máy in Flexo khăn lạnh, khăn ướt. Mỗi máy làm theo sản phẩm của khách: số màu, khổ in và bộ phận đi kèm. Công ty bán cả linh kiện, phụ tùng cho máy in.</p>`);
-  set("#about-facts", [
-    `<li>${ic("file")}<span>Mã số thuế ${C.taxCode}</span></li>`,
-    `<li>${ic("factory")}<span>Xưởng chế tạo riêng, xem máy chạy thật khi hẹn trước</span></li>`,
-    `<li>${ic("video")}<span>Video máy chạy trên kênh YouTube của công ty</span><a class="link" href="${C.youtube}" target="_blank" rel="noopener">Xem kênh</a></li>`,
-  ].join(""));
+  // about facts (client R2-03): three facts of the same kind, the company's identity, in one format
+  set("#about-facts", [["file", "Mã số thuế", C.taxCode], ["calendar", "Thành lập", `Năm ${C.founded}`], ["factory", "Xưởng sản xuất", "Bình Chánh, TP. Hồ Chí Minh"]]
+    .map(([i, k, v]) => `<li>${ic(i)}<span><small>${k}</small>${esc(v)}</span></li>`).join(""));
 
-  // featured machines with their clips (client R1-04; sample picks until the company chooses)
   const byId = (id) => D.machines.find((m) => m.id === id);
-  const spec = (m) => [`${m.colors} màu`, `Khổ ${m.width} mm`, m.auto];
-  set("#feat", ["khan-lanh-1-mau-tu-dong", "khan-uot-2-mau-2025", "tui-banh-mi-bao-dua"].map(byId).filter(Boolean).map((m) => `
-    <article class="fm">
-      ${video(m.video, m.name)}
-      <div class="fm-body">
-        <h3><a href="${mLink(m)}">${esc(m.name)}</a></h3>
+  const spec = (m) => [m.colors ? `${m.colors} màu` : m.tech, m.width && `Khổ ${m.width} mm`, m.auto].filter(Boolean);
+  // one machine card everywhere (featured, products, related): the whole card opens the machine page, "Hỏi giá" sits above that link
+  const mcard = (m, lazy = true) => `
+    <article class="mc">
+      <div class="mc-pic">${photo(m.photos[0], m.name, lazy)}</div>
+      <div class="mc-body">
+        <h3><a class="mc-link" href="${mLink(m)}">${esc(m.name)}</a></h3>
         ${chips(spec(m))}
-        <div class="fm-acts"><a class="btn red sm" href="#lien-he" data-quote="${m.id}">Hỏi giá máy này</a>${zaloBtn("line sm", m.id)}</div>
+        <a class="btn red sm mc-quote" href="#lien-he" data-quote="${m.id}">Hỏi giá</a>
       </div>
-    </article>`).join(""));
+    </article>`;
+  // featured (client R2-05): 4 machines, so the row divides evenly on the 2 / 6 / 12-column grids
+  set("#feat", ["flexo-1-mau-ban-tu-dong", "flexo-2-mau-ban-tu-dong", "flexo-2-mau-350-nilon", "may-nhuom-nen-giay-650"].map(byId).filter(Boolean).map((m) => mcard(m)).join(""));
 
-  // product groups (client R1-12): each opens the products page on that group
-  const tile = (href, pic, name, note) => `<a class="cat" href="${href}"><span class="cat-pic">${pic}</span><span class="cat-body"><b>${esc(name)}</b><span>${esc(note)}</span></span></a>`;
-  set("#cats", D.categories.map((c) => {
-    const ms = D.machines.filter((m) => m.cat === c.id);
-    return tile(`san-pham.html?nhom=${c.id}`, ms[0] ? window.L.img(ms[0].video, "") : "", c.name, `${ms.length} máy · xem máy`);
-  }).join("") + tile(`san-pham.html?nhom=${PARTS_CAT.id}`, img("p-shaft", 925, 1000, ""), PARTS_CAT.name, "Trục phim in, dao gạt mực, băng keo"));
+  // product groups (client R2-02): an index list, one icon style for every row, no mixed photos
+  const groupRows = [...D.categories, { ...PARTS_CAT, icon: "cog", kw: "Trục phim in, dao gạt mực, băng keo dán bản" }].map((c) => {
+    const n = c.id === PARTS_CAT.id ? D.parts.length : D.machines.filter((m) => m.cat === c.id).length;
+    return { ...c, note: c.id === PARTS_CAT.id ? `${n} loại` : n ? `${n} máy` : "Theo yêu cầu" };
+  });
+  set("#cats", groupRows.map((c) => `<a class="gi" href="san-pham.html?nhom=${c.id}"><span class="gi-ic">${ic(c.icon)}</span><span class="gi-t"><b>${esc(c.name)}</b><span>${esc(c.kw)}</span></span><span class="gi-n">${c.note}</span></a>`).join(""));
 
-  // machines photographed at the workshop (names from the client's photo folders)
-  const MACHINES = [
-    ["m1-btd", 920, 1203, "Máy in Flexo 1 màu bán tự động", ["1 màu", "Bán tự động"]],
-    ["m1-350", 985, 1400, "Máy 1 màu bán tự động khổ 350 mm", ["1 màu", "Khổ 350 mm"]],
-    ["m1-nilon", 949, 1400, "Máy in Flexo 1 màu in túi nilon", ["1 màu", "Túi nilon"]],
-    ["m2-btd-b", 855, 1247, "Máy in Flexo 2 màu bán tự động", ["2 màu", "Bán tự động"]],
-    ["m2-350-nilon", 748, 1305, "Máy 2 màu khổ 350 mm in nilon", ["2 màu", "Khổ 350 mm"]],
-    ["m1-350-nilon", 1015, 1184, "Máy 1 màu khổ 350 mm in nilon", ["1 màu", "Khổ 350 mm"]],
-  ];
-  set("#mx", MACHINES.map(([f, w, h, name, c]) => `
-    <article class="m">
-      <div class="m-hex">${img(f, w, h, name)}</div>
-      <h3>${esc(name)}</h3>
-      ${chips(c)}
-      <a class="link" href="#lien-he" data-quote="">Hỏi giá máy này</a>
-    </article>`).join(""));
+  // workshop machines (client R2-06): one connected sheet, every cell opens its machine page; the last cell is the made-to-order offer
+  set("#mx", D.machines.map((m) => `<a class="sh" href="${mLink(m)}"><span class="sh-pic">${photo(m.photos[0], m.name)}</span><span class="sh-name">${esc(m.name)}</span><span class="sh-go">Xem máy</span></a>`).join("")
+    + `<a class="sh sh-cta" href="#lien-he" data-quote=""><b>Cần máy theo sản phẩm riêng?</b><span>Gửi mẫu sản phẩm cần in, công ty chế tạo theo số màu và khổ in bạn cần.</span><span class="sh-go">Gửi yêu cầu</span></a>`);
 
   const vid = (v) => `<div class="vid">${video(v.video, v.title)}<h3>${v.id ? `<a href="may.html?id=${v.id}">${esc(v.title)}</a>` : esc(v.title)}</h3></div>`;
-  const asVid = (m) => ({ video: m.video, title: m.name, id: m.id, cat: m.cat });
-  set("#vids", ["khan-lanh-3-mau", "tui-nilon-800", "mang-ep-mieng-ly"].map(byId).filter(Boolean).map(asVid).map(vid).join(""));
+  set("#vids", D.videos.filter((v) => ["__wu6QOo7-w", "P2dr-ehfIIQ", "mGqMhAmn2Jo"].includes(v.video)).map(vid).join(""));
 
   // buying process: the client asked for it; the steps are a draft until the company confirms them
   set("#steps", [
@@ -142,6 +128,10 @@
     } else set("#post", `<p class="empty">Không tìm thấy bài viết. <a class="link" href="tin-tuc.html">Xem tất cả bài viết</a></p>`);
   }
 
+  // article sidebar (client R2-08): groups and machines, so the column is never empty
+  set("#side-groups", groupRows.map((c) => `<li><a href="san-pham.html?nhom=${c.id}"><span>${esc(c.name)}</span><small>${c.note}</small></a></li>`).join(""));
+  set("#side-machines", D.machines.slice(0, 4).map((m) => `<li><a class="side-m" href="${mLink(m)}"><span class="side-m-pic">${photo(m.photos[0], "")}</span><span>${esc(m.name)}</span></a></li>`).join(""));
+
   // jobs (sample positions until the company sends real ones)
   set("#jobs", D.jobs.map((j) => `
     <article class="job"><div><h3>${esc(j.title)}</h3>${chips([j.type, j.place])}<p>${esc(j.desc)}</p></div>
@@ -150,7 +140,7 @@
   // video page: every machine clip plus the channel's other videos, filtered by group
   const vlist = $("#vlist");
   if (vlist) {
-    const all = [...D.machines.map(asVid), ...D.extraVideos.map((v) => ({ ...v, cat: "khac" }))];
+    const all = [...D.videos, ...D.extraVideos.map((v) => ({ ...v, cat: "khac" }))];
     const groups = [{ id: "", short: "Tất cả" }, ...D.categories.filter((c) => all.some((v) => v.cat === c.id)), { id: "khac", short: "Video khác" }];
     let cur = "";
     const render = () => {
@@ -160,11 +150,6 @@
     $("#v-filter").addEventListener("click", (e) => { const b = e.target.closest("[data-vg]"); if (b) { cur = b.dataset.vg; render(); } });
     render();
   }
-
-  const card = (m) => `
-    <article class="pc">${video(m.video, m.name)}
-      <div class="pc-body"><h3><a href="${mLink(m)}">${esc(m.name)}</a></h3>${chips(spec(m))}
-        <div class="fm-acts"><a class="btn red sm" href="#lien-he" data-quote="${m.id}">Hỏi giá</a>${zaloBtn("line sm", m.id)}</div></div></article>`;
 
   // machine detail page (may.html?id=)
   const md = $("#md");
@@ -179,7 +164,11 @@
       $("#crumbs").insertAdjacentHTML("beforeend", ` › <a href="san-pham.html?nhom=${m.cat}">${esc(cat.name)}</a> › ${esc(m.name)}`);
       md.innerHTML = `
         <div class="md">
-          <div class="md-media">${video(m.video, m.name)}</div>
+          <div class="md-media">
+            <div class="md-pic" id="md-pic">${photo(m.photos[0], m.name, false)}</div>
+            ${m.photos.length > 1 ? `<div class="md-thumbs">${m.photos.map((p, i) => `<button type="button" class="md-th" data-ph="${i}" aria-pressed="${i === 0}" aria-label="Ảnh ${i + 1} của ${m.photos.length}">${photo(p, "")}</button>`).join("")}</div>` : ""}
+            ${m.video ? video(m.video, m.name) : ""}
+          </div>
           <div class="md-info">
             <p class="eyebrow">${esc(cat.name)}</p>
             <h1>${esc(m.name)}</h1>
@@ -192,10 +181,16 @@
         <div class="md-spec">
           <h2 class="h2-sm">Thông số kỹ thuật</h2>
           <table class="spec"><tbody>${[["Mã máy (gợi ý)", m.code], ...specRows(m)].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
-          <p class="note">Thông số mẫu để xem bố cục, chờ công ty gửi số liệu thật.</p>
+          <p class="note">${m.specs ? "Thông số theo bảng của công ty, là số liệu mẫu, có thể khác tùy yêu cầu." : "Thông số mẫu, chờ công ty gửi số liệu thật."}</p>
         </div>`;
       const same = D.machines.filter((x) => x.cat === m.cat && x !== m);
-      set("#related", (same.length ? same : D.machines.filter((x) => x !== m)).slice(0, 3).map(card).join(""));
+      set("#related", (same.length ? same : D.machines.filter((x) => x !== m)).slice(0, 3).map((x) => mcard(x)).join(""));
+      md.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-ph]");
+        if (!b) return;
+        $("#md-pic").innerHTML = photo(m.photos[+b.dataset.ph], m.name, false);
+        $$(".md-th", md).forEach((t) => t.setAttribute("aria-pressed", t === b));
+      });
     }
   }
 
@@ -205,7 +200,7 @@
     const GROUPS = [{ id: "", name: "Tất cả máy in" }, ...D.categories, PARTS_CAT];
     const st = { nhom: qs.get("nhom") || "", colors: 0, width: 0, auto: "", q: "" };
     if (!GROUPS.some((g) => g.id === st.nhom)) st.nhom = "";
-    const chip = (key, val, label) => `<button type="button" class="fchip" data-f="${key}" data-v="${esc(val)}" aria-pressed="${st[key] === val}">${esc(label)}</button>`;
+    const chip = (key, val, label) => `<button type="button" data-f="${key}" data-v="${esc(val)}" aria-pressed="${st[key] === val}">${esc(label)}</button>`;
     // search ignores Vietnamese accents, so "khan uot" finds "khăn ướt"
     const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 
@@ -224,30 +219,41 @@
         return;
       }
       const inGroup = D.machines.filter((m) => !st.nhom || m.cat === st.nhom);
-      const colors = [...new Set(inGroup.map((m) => m.colors))].sort((a, b) => a - b);
-      const widths = [...new Set(inGroup.map((m) => m.width))].sort((a, b) => a - b);
-      const autos = [...new Set(inGroup.map((m) => m.auto))];
+      if (!inGroup.length) { // a group built to order with no machine on the site yet: say so and show its channel clips
+        $("#prod-filters").hidden = true;
+        $("#prod-count").textContent = "Chế tạo theo yêu cầu";
+        const clips = D.videos.filter((v) => v.cat === st.nhom);
+        set("#prod-grid", `<div class="empty made"><h3>Máy làm theo mẫu sản phẩm của bạn</h3><p>Nhóm này chưa có máy mẫu trên website. Gửi mẫu sản phẩm cần in, số màu và khổ in qua Zalo hoặc form báo giá, kỹ thuật tư vấn cấu hình máy phù hợp.</p><div class="fm-acts"><a class="btn red sm" href="#lien-he" data-quote="">Gửi yêu cầu</a>${zaloBtn("line sm")}</div></div>`
+          + (clips.length ? `<h3 class="grid-sub">Video trên kênh của công ty</h3>${clips.map(vid).join("")}` : ""));
+        return;
+      }
+      const vals = (k) => [...new Set(inGroup.map((m) => m[k]).filter(Boolean))];
+      const colors = vals("colors").sort((a, b) => a - b), widths = vals("width").sort((a, b) => a - b), autos = vals("auto");
       if (!colors.includes(st.colors)) st.colors = 0;
       if (!widths.includes(st.width)) st.width = 0;
       if (!autos.includes(st.auto)) st.auto = "";
-      $("#prod-filters").hidden = false;
       set("#f-colors", chip("colors", 0, "Tất cả") + colors.map((c) => chip("colors", c, `${c} màu`)).join(""));
       set("#f-widths", chip("width", 0, "Tất cả") + widths.map((w) => chip("width", w, `${w} mm`)).join(""));
       set("#f-auto", chip("auto", "", "Tất cả") + autos.map((a) => chip("auto", a, a)).join(""));
+      $("#prod-filters").hidden = false;
+      $("#f-reset").hidden = !(st.colors || st.width || st.auto || st.q);
+      $$(".fg", prod).forEach((g) => { g.hidden = g.querySelector(".seg").childElementCount < 3; }); // one value: nothing to choose
       const words = plain(st.q).split(/\s+/).filter(Boolean);
       const list = inGroup.filter((m) => (!st.colors || m.colors === st.colors) && (!st.width || m.width === st.width) && (!st.auto || m.auto === st.auto)
         && words.every((w) => plain(`${m.name} ${m.colors} mau ${m.width} ${m.code}`).includes(w)));
       $("#prod-count").textContent = `${list.length} máy · thông số mẫu, giá liên hệ`;
-      set("#prod-grid", list.length ? list.map(card).join("")
+      set("#prod-grid", list.length ? list.map((m) => mcard(m)).join("")
         : `<p class="empty">Chưa có máy đúng bộ lọc này. Nhắn Zalo để hỏi máy làm theo yêu cầu.</p>`);
     };
     prod.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-g],[data-f]");
+      const b = e.target.closest("[data-g],[data-f],#f-reset");
       if (!b) return;
+      if (b.id === "f-reset") { st.colors = st.width = 0; st.auto = st.q = ""; $("#f-q").value = ""; render(); return; }
       if (b.dataset.g !== undefined) { st.nhom = b.dataset.g; st.colors = st.width = 0; st.auto = ""; }
       else st[b.dataset.f] = b.dataset.f === "auto" ? b.dataset.v : +b.dataset.v;
       render();
     });
+    $(".fsearch-w")?.insertAdjacentHTML("afterbegin", ic("search"));
     $("#f-q").addEventListener("input", (e) => { st.q = e.target.value; render(); });
     render();
   }

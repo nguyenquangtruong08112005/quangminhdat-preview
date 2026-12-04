@@ -58,10 +58,13 @@
           <p class="prod-count" id="prod-count"></p>
         </div>
         <div class="prod-filters" id="prod-filters">
-          <div class="frow"><label class="flbl" for="f-q">Tìm máy</label><input class="fsearch" id="f-q" type="search" placeholder="Tên máy, ví dụ: khăn ướt 2 màu" autocomplete="off"></div>
-          <div class="frow"><span class="flbl">Số màu</span><div class="fchips" id="f-colors"></div></div>
-          <div class="frow"><span class="flbl">Khổ in</span><div class="fchips" id="f-widths"></div></div>
-          <div class="frow"><span class="flbl">Vận hành</span><div class="fchips" id="f-auto"></div></div>
+          <label class="fsearch-w"><input class="fsearch" id="f-q" type="search" placeholder="Tìm theo tên máy, ví dụ: 2 màu nilon" aria-label="Tìm máy" autocomplete="off"></label>
+          <div class="fgroups">
+            <div class="fg"><span class="flbl" id="l-colors">Số màu</span><div class="seg" id="f-colors" role="group" aria-labelledby="l-colors"></div></div>
+            <div class="fg"><span class="flbl" id="l-widths">Khổ in</span><div class="seg" id="f-widths" role="group" aria-labelledby="l-widths"></div></div>
+            <div class="fg"><span class="flbl" id="l-auto">Vận hành</span><div class="seg" id="f-auto" role="group" aria-labelledby="l-auto"></div></div>
+            <button type="button" class="freset" id="f-reset" hidden>Xóa bộ lọc</button>
+          </div>
         </div>
         <div class="prod-grid" id="prod-grid"></div>
       </div>

@@ -14,7 +14,7 @@
   const PRE = { "khan-lanh": "KL", "tui-nilon": "TN", "tui-banh-mi": "BM", "mang-ly": "ML", "giay-vai": "GV" };
   const used = {};
   D.machines.forEach((m) => {
-    const base = `DMC-${PRE[m.cat] || "F"}${m.colors}-${m.width}`;
+    const base = `DMC-${PRE[m.cat] || "F"}${m.colors || ""}${m.width ? "-" + m.width : ""}`;
     used[base] = (used[base] || 0) + 1;
     m.code = used[base] > 1 ? base + String.fromCharCode(64 + used[base]) : base;
   });
@@ -28,14 +28,20 @@
   const video = (id, title, extra = "") =>
     `<button type="button" class="yt" data-yt="${id}" aria-label="Xem video: ${esc(title)}">${img(id, title)}<span class="yt-play" aria-hidden="true">${window.icon("play")}</span>${extra}</button>`;
 
+  // rows with no known value are left out; a machine with rows from the company's spec sheet uses those for size and speed
   const specRows = (m) => [
-    ["Số màu in", `${m.colors} màu`],
+    ["Số màu in", m.colors && `${m.colors} màu`],
     ["Công nghệ", m.tech],
-    ["Khổ in tối đa", `${m.width} mm`],
-    ["Tốc độ in", m.speed],
+    ["Khổ in tối đa", !m.specs && m.width && `${m.width} mm`],
+    ["Tốc độ in", !m.specs && m.speed],
     ["Vận hành", m.auto],
     ["Sản phẩm in", catName(m.cat)],
-  ];
+    ...(m.specs || []),
+  ].filter(([, v]) => v);
+
+  // machine cut-out on white, shifted so the machine body (not the image box) sits in the middle
+  const photo = ([f, w, h, centre = 50], alt = "", lazy = true) =>
+    `<img class="cut" src="assets/img/${f}.webp" width="${w}" height="${h}" alt="${esc(alt)}" style="--dx:${(50 - centre).toFixed(1)}%"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
 
   let toastTimer;
   function toast(msg) {
@@ -177,6 +183,6 @@
   }
   mobileMenu();
 
-  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, toast, machineOptions, bind,
+  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind,
     tel: `tel:${C.phoneRaw}`, zalo: `https://zalo.me/${C.phoneRaw}`, logo: (full = true) => window.damecoLogo(full) };
 })();
