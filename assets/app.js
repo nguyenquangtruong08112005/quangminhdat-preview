@@ -15,6 +15,12 @@
   // ---- shared: header, contact, footer, floating buttons (client: phone only in header, floating buttons, footer)
   set("#logo", window.damecoLogo());
   set("#foot-logo", window.damecoLogo());
+  // company mark in the corner of every product photo (client 04/12): the header logo as one data-URI background (--mark),
+  // with the brand colours written in, so a page of photos doesn't repeat the SVG markup
+  const rootCss = getComputedStyle(document.documentElement);
+  const markSvg = window.damecoLogo().replace(' class="dmc"', ' xmlns="http://www.w3.org/2000/svg"')
+    .replace(/class="lg-r"/g, `fill="${rootCss.getPropertyValue("--lg-red").trim()}"`).replace(/class="lg-b"/g, `fill="${rootCss.getPropertyValue("--lg-blue").trim()}"`);
+  document.documentElement.style.setProperty("--mark", `url("data:image/svg+xml,${encodeURIComponent(markSvg)}")`);
   const tc = $("#top-call");
   tc.href = tel; tc.setAttribute("aria-label", `Gọi ${C.phone}`); tc.innerHTML = `${ic("phone")}<span>${C.phone}</span>`;
   set("#machine-select", machineOptions(qs.get("may") || qs.get("id") || "")); // ?may= from "Hỏi giá" on another page, ?id= on a machine page
@@ -74,7 +80,7 @@
       <div class="mc-pic">${photo(m.photos[0], m.name, lazy)}</div>
       <div class="mc-body">
         <h3><a class="mc-link" href="${mLink(m)}">${esc(m.name)}</a></h3>
-        ${chips(spec(m))}
+        <p class="mc-spec">${spec(m).map(esc).join('<i aria-hidden="true"></i>')}</p>
         <a class="btn red sm mc-quote" href="#lien-he" data-quote="${m.id}">Hỏi giá</a>
       </div>
     </article>`;
@@ -165,8 +171,7 @@
       md.innerHTML = `
         <div class="md">
           <div class="md-media">
-            <div class="md-pic" id="md-pic">${photo(m.photos[0], m.name, false)}</div>
-            ${m.photos.length > 1 ? `<div class="md-thumbs">${m.photos.map((p, i) => `<button type="button" class="md-th" data-ph="${i}" aria-pressed="${i === 0}" aria-label="Ảnh ${i + 1} của ${m.photos.length}">${photo(p, "")}</button>`).join("")}</div>` : ""}
+            <div class="md-gal n${Math.min(m.photos.length, 3)}">${m.photos.map((p, i) => `<button type="button" class="md-ph" data-ph="${i}" aria-label="Phóng to ảnh ${i + 1}/${m.photos.length}">${photo(p, i ? "" : m.name, i > 0)}</button>`).join("")}</div>
             ${m.video ? video(m.video, m.name) : ""}
           </div>
           <div class="md-info">
@@ -185,12 +190,28 @@
         </div>`;
       const same = D.machines.filter((x) => x.cat === m.cat && x !== m);
       set("#related", (same.length ? same : D.machines.filter((x) => x !== m)).slice(0, 3).map((x) => mcard(x)).join(""));
-      md.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-ph]");
-        if (!b) return;
-        $("#md-pic").innerHTML = photo(m.photos[+b.dataset.ph], m.name, false);
-        $$(".md-th", md).forEach((t) => t.setAttribute("aria-pressed", t === b));
+      // every photo is on the page at once; a click opens a large viewer (native <dialog>: Esc closes, focus is kept inside)
+      const n = m.photos.length;
+      md.insertAdjacentHTML("beforeend", `<dialog class="lbx" id="lbx" aria-label="Ảnh ${esc(m.name)}">
+        <figure class="lbx-pic"><img id="lbx-img" alt=""><figcaption id="lbx-n"></figcaption></figure>
+        <button type="button" class="lbx-btn lbx-x" data-lb="x" aria-label="Đóng"></button>
+        ${n > 1 ? `<button type="button" class="lbx-btn lbx-prev" data-lb="-1" aria-label="Ảnh trước"></button><button type="button" class="lbx-btn lbx-next" data-lb="1" aria-label="Ảnh sau"></button>` : ""}
+      </dialog>`);
+      const lbx = $("#lbx");
+      let cur = 0;
+      const show = (i) => {
+        cur = (i + n) % n;
+        const [f, w, h] = m.photos[cur];
+        Object.assign($("#lbx-img"), { src: `assets/img/${f}.webp`, width: w, height: h, alt: `${m.name}, ảnh ${cur + 1}` });
+        $("#lbx-n").textContent = n > 1 ? `${cur + 1} / ${n}` : "";
+      };
+      md.addEventListener("click", (e) => { const b = e.target.closest("[data-ph]"); if (b) { show(+b.dataset.ph); lbx.showModal(); } });
+      lbx.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-lb]");
+        if (e.target === lbx || b?.dataset.lb === "x") lbx.close();
+        else if (b) show(cur + +b.dataset.lb);
       });
+      lbx.addEventListener("keydown", (e) => { if (n > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) show(cur + (e.key === "ArrowRight" ? 1 : -1)); });
     }
   }
 
