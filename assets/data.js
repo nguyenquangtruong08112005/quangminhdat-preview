@@ -34,11 +34,11 @@ window.DAMECO = {
   ],
   // kw: what each group prints, from the client's keyword list (02/12)
   categories: [
-    { id: "khan-lanh", name: "Máy in khăn lạnh – khăn ướt", short: "Khăn lạnh / khăn ướt", icon: "droplet", kw: "Khăn lạnh, khăn ướt, khăn khô" },
-    { id: "tui-nilon", name: "Máy in túi nilon PE, PP", short: "Túi nilon PE / PP", icon: "package", kw: "Túi nilon PE, PP, túi chống ẩm" },
-    { id: "tui-banh-mi", name: "Máy in túi bánh mì – bao đũa", short: "Túi bánh mì, bao đũa", icon: "tag", kw: "Túi bánh mì, bao đũa, bao tăm" },
-    { id: "mang-ly", name: "Máy in màng ép miệng ly", short: "Màng ép miệng ly", icon: "layers", kw: "Màng ép miệng ly trà sữa, màng BOPP, PE, OPP" },
-    { id: "giay-vai", name: "Máy in giấy, vải không dệt", short: "Giấy, vải không dệt", icon: "file", kw: "Túi giấy, vải không dệt, nhuộm nền giấy" },
+    { id: "khan-lanh", name: "Máy in khăn lạnh – khăn ướt", short: "Khăn lạnh / khăn ướt", icon: "wipes", kw: "Khăn lạnh, khăn ướt, khăn khô" },
+    { id: "tui-nilon", name: "Máy in túi nilon PE, PP", short: "Túi nilon PE / PP", icon: "bag", kw: "Túi nilon PE, PP, túi chống ẩm" },
+    { id: "tui-banh-mi", name: "Máy in túi bánh mì – bao đũa", short: "Túi bánh mì, bao đũa", icon: "baguette", kw: "Túi bánh mì, bao đũa, bao tăm" },
+    { id: "mang-ly", name: "Máy in màng ép miệng ly", short: "Màng ép miệng ly", icon: "cup-sealed", kw: "Màng ép miệng ly trà sữa, màng BOPP, PE, OPP" },
+    { id: "giay-vai", name: "Máy in giấy, vải không dệt", short: "Giấy, vải không dệt", icon: "fabric-roll", kw: "Túi giấy, vải không dệt, nhuộm nền giấy" },
   ],
   // Round 2 (client, 03/12): only the machines in the company's Drive folder; old machines without specs are gone.
   // photos: [file, width, height, body centre as % of width] (centre measured so the machine body, not the image, sits in the middle).

@@ -421,7 +421,7 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 .gi{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
 .gi:nth-child(-n+2){border-top:1px solid var(--rule)}
 .gi-ic{display:grid;place-items:center;width:56px;aspect-ratio:1/.866;clip-path:var(--hex-flat);background:var(--navy);color:#fff;transition:background-color .25s}
-.gi-ic svg{width:24px;height:24px}
+.gi-ic svg{width:28px;height:28px;stroke-width:1.6}
 .gi-t{display:grid;gap:2px;min-width:0}
 .gi-t b{font-size:19px;line-height:1.3;color:var(--navy);transition:color .2s}
 .gi-t span{font-size:15px;color:var(--sub)}
@@ -530,10 +530,10 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
   .mc-quote{justify-self:stretch;min-height:44px}
   .cats{grid-template-columns:minmax(0,1fr)}
   .gi:nth-child(2){border-top:0}
-  .gi{grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:16px 2px}
-  .gi-ic{width:48px;grid-row:span 2}
+  .gi{grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;padding:16px 2px}
+  .gi-ic{width:48px}
+  .gi-ic svg{width:24px;height:24px}
   .gi-t b{font-size:17px}
-  .gi-n{grid-column:2;font-size:13.5px}
   .sh{padding:12px 12px 14px}
   .sh-name{font-size:14.5px}
   .sh-go{font-size:13.5px}

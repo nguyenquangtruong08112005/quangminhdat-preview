@@ -88,11 +88,8 @@
   set("#feat", ["flexo-1-mau-ban-tu-dong", "flexo-2-mau-ban-tu-dong", "flexo-2-mau-350-nilon", "may-nhuom-nen-giay-650"].map(byId).filter(Boolean).map((m) => mcard(m)).join(""));
 
   // product groups (client R2-02): an index list, one icon style for every row, no mixed photos
-  const groupRows = [...D.categories, { ...PARTS_CAT, icon: "cog", kw: "Trục phim in, dao gạt mực, băng keo dán bản" }].map((c) => {
-    const n = c.id === PARTS_CAT.id ? D.parts.length : D.machines.filter((m) => m.cat === c.id).length;
-    return { ...c, note: c.id === PARTS_CAT.id ? `${n} loại` : n ? `${n} máy` : "Theo yêu cầu" };
-  });
-  set("#cats", groupRows.map((c) => `<a class="gi" href="san-pham.html?nhom=${c.id}"><span class="gi-ic">${ic(c.icon)}</span><span class="gi-t"><b>${esc(c.name)}</b><span>${esc(c.kw)}</span></span><span class="gi-n">${c.note}</span></a>`).join(""));
+  const groupRows = [...D.categories, { ...PARTS_CAT, icon: "gears", kw: "Trục phim in, dao gạt mực, băng keo dán bản" }];
+  set("#cats", groupRows.map((c) => `<a class="gi" href="san-pham.html?nhom=${c.id}"><span class="gi-ic">${ic(c.icon)}</span><span class="gi-t"><b>${esc(c.name)}</b><span>${esc(c.kw)}</span></span><span class="gi-n" aria-hidden="true"></span></a>`).join(""));
 
   // workshop machines (client R2-06): one connected sheet, every cell opens its machine page; the last cell is the made-to-order offer
   set("#mx", D.machines.map((m) => `<a class="sh" href="${mLink(m)}"><span class="sh-pic">${photo(m.photos[0], m.name)}</span><span class="sh-name">${esc(m.name)}</span><span class="sh-go">Xem máy</span></a>`).join("")
@@ -135,7 +132,7 @@
   }
 
   // article sidebar (client R2-08): groups and machines, so the column is never empty
-  set("#side-groups", groupRows.map((c) => `<li><a href="san-pham.html?nhom=${c.id}"><span>${esc(c.name)}</span><small>${c.note}</small></a></li>`).join(""));
+  set("#side-groups", groupRows.map((c) => `<li><a href="san-pham.html?nhom=${c.id}"><span>${esc(c.name)}</span></a></li>`).join(""));
   set("#side-machines", D.machines.slice(0, 4).map((m) => `<li><a class="side-m" href="${mLink(m)}"><span class="side-m-pic">${photo(m.photos[0], "")}</span><span>${esc(m.name)}</span></a></li>`).join(""));
 
   // jobs (sample positions until the company sends real ones)
