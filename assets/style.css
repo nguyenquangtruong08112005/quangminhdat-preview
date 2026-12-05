@@ -343,6 +343,8 @@ img.lb{transform:scale(1.28)}
 .gal{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
 .gal .ph{border-radius:12px;aspect-ratio:3/4}
 .gal .ph.wide{aspect-ratio:auto}
+.gal .ph.out{aspect-ratio:2/1}
+.gal .ph.out+.ph.out{grid-column:span 2}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .post-pic{display:block;aspect-ratio:16/9;overflow:hidden;background:#111}
 .post-pic img{width:100%;height:100%;object-fit:cover}
