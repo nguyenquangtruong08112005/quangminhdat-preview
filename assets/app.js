@@ -58,12 +58,20 @@
   if ($("#hero-zalo")) $("#hero-zalo").insertAdjacentHTML("afterbegin", ic("message"));
   if ($("#yt-link")) $("#yt-link").href = C.youtube;
 
-  // hero honeycomb: centre cell + a ring of six, all real photos (cut-outs sit on white, scenes fill the cell)
-  const COMB = [
-    ["m2-btd", 1014, 1600, "fit"], ["w-wide", 1800, 810, "fill"], ["p-shaft", 925, 1000, "fit"], ["m1-350-front", 998, 1400, "fit"],
-    ["w-line", 630, 1400, "fill"], ["p-tape", 571, 900, "fit"], ["m2-350-nilon", 748, 1305, "fit"],
-  ];
-  set("#comb", COMB.map(([f, w, h, k], i) => `<span class="hx c${i} ${k}" style="--d:${i}">${img(f, w, h, "", false)}</span>`).join(""));
+  // workshop bento (About + Contact): order = importance; CSS gives the first cell the most space
+  set("#bento", [
+    ["w-wide", 1800, 810, "Xưởng Công ty Quang Minh Đạt với máy tiện CNC và máy in đang lắp ráp"],
+    ["w-front", 1800, 810, "Mặt tiền xưởng với bảng tên Công ty TNHH Cơ điện tử Quang Minh Đạt"],
+    ["w-line", 630, 1400, "Máy in hoàn thiện trong xưởng"],
+    ["w-gate", 1800, 904, "Cổng và nhà xưởng tại Bình Chánh, TP. Hồ Chí Minh"],
+    ["m2-studio", 855, 1249, "Máy in Flexo 2 màu bán tự động"],
+  ].map(([f, w, h, alt]) => `<figure class="ph">${img(f, w, h, alt)}</figure>`).join(""));
+
+  // hero: one large machine cell is the focal point; workshop photo, a part and one fact support it (decorative, aria-hidden)
+  set("#comb", `<span class="hc hc-main" style="--d:0"><span>${img("m2-btd", 1014, 1600, "", false)}</span></span>`
+    + `<span class="hc hc-photo" style="--d:1"><span>${img("w-wide", 1800, 810, "", false)}</span></span>`
+    + `<span class="hc hc-part" style="--d:2"><span>${img("p-shaft", 925, 1000, "", false)}</span></span>`
+    + `<span class="hc hc-fact" style="--d:3"><span><b>1–4</b>màu in</span></span>`);
 
   // about (client R1-02, R1-15): only facts we have, no claims
   set("#about", `<p>${esc(C.fullName)} (thương hiệu DAMECO) thiết kế và chế tạo máy in Flexo cho ngành in ấn bao bì từ năm ${C.founded}, tại xưởng của công ty.</p>

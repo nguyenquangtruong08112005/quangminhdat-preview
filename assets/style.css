@@ -61,23 +61,24 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hero-btns{grid-area:call;margin-top:28px}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 
-/* the honeycomb: a flower of seven flat-top cells, real photos only */
-.comb{grid-area:comb;position:relative;width:100%;aspect-ratio:2.5/2.598;align-self:center}
-.hx{position:absolute;width:40%;height:33.333%;clip-path:var(--hex-flat);background:var(--card);transform:scale(.955);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
-.hx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.hx.fit img{inset:9% 22%;width:56%;height:82%;object-fit:contain}
-.hx:hover img{transform:scale(1.04)}
-.c0{left:30%;top:33.333%}
-.c1{left:30%;top:0}
-.c2{left:60%;top:16.667%}
-.c3{left:60%;top:50%}
-.c4{left:30%;top:66.667%}
-.c5{left:0;top:50%}
-.c6{left:0;top:16.667%}
-.c0{background:var(--yl)}
-.c0.fit img{inset:5% 20%;width:60%;height:90%}
+/* hero cells: one large machine cell is the focal point; a workshop photo, a part and one fact support it.
+   Every cell has a white ring (outer hex white, inner hex inset) so overlapping cells never blend. */
+.comb{grid-area:comb;position:relative;width:100%;aspect-ratio:1/1.02;align-self:center}
+.hc{position:absolute;background:#fff;clip-path:var(--hex-flat);aspect-ratio:1/.866;animation:pop .7s calc(var(--d) * 110ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
+.hc>span{position:absolute;inset:7px;clip-path:inherit;overflow:hidden;background:var(--card)}
+.hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.hc:hover img{transform:scale(1.04)}
+.hc-main{left:24%;top:1%;width:62%;aspect-ratio:.866/1;clip-path:var(--hex-point);z-index:1}
+.hc-main>span{background:var(--yl)}
+.hc-main img{inset:9% 16% 5%;width:68%;height:86%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(21,26,61,.28))}
+.hc-photo{left:0;top:55%;width:47%;z-index:2}
+.hc-part{left:3%;top:13%;width:25%}
+.hc-part img{inset:8% 24%;width:52%;height:84%;object-fit:contain}
+.hc-fact{right:0;top:66%;width:31%;z-index:2}
+.hc-fact>span{display:grid;place-content:center;text-align:center;background:var(--navy);color:#fff;font-size:clamp(12px,1vw,14px);font-weight:700;line-height:1.2}
+.hc-fact b{font:900 clamp(26px,3vw,40px)/1 var(--font);letter-spacing:-.02em}
 
-@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(.955)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 
 /* check-lists with hexagon ticks */
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -118,13 +119,33 @@ h2{font:900 clamp(36px,4.4vw,64px)/1.05 var(--font);text-transform:uppercase;col
 
 /* workshop */
 .xuong{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
-.xuong-photos{position:relative;padding-bottom:80px}
 .ph{margin:0;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .ph:hover img{transform:scale(1.025)}
 .ph.wide{border-radius:12px;aspect-ratio:16/9}
-.hx-ph{position:absolute;right:-12px;bottom:0;width:36%;aspect-ratio:1/.866;clip-path:var(--hex-flat);border:0}
-.hx-ph::before{content:"";position:absolute;inset:0;background:var(--bg-2);z-index:-1}
+/* about block: a tall workshop photo, a yellow machine cell with a white ring across its corner, a navy year badge */
+.xuong-photos{position:relative;padding-bottom:6%}
+.ab-photo{width:70%;aspect-ratio:4/5;border-radius:12px}
+.ab-photo img{object-position:50% 40%}
+.ab-hex,.ab-year{position:absolute;background:#fff;clip-path:var(--hex-point);aspect-ratio:.866/1}
+.ab-hex>span,.ab-year>span{position:absolute;inset:8px;clip-path:inherit}
+.ab-hex{right:0;bottom:0;width:48%}
+.ab-hex>span{background:var(--yl)}
+.ab-hex img{position:absolute;inset:10% 18% 6%;width:64%;height:84%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(21,26,61,.28));transition:transform .5s}
+.ab-hex:hover img{transform:translateY(-4px) scale(1.03)}
+.ab-year{right:9%;top:4%;width:23%}
+.ab-year>span{display:grid;place-content:center;text-align:center;background:var(--navy);color:#fff;font-size:clamp(11px,1vw,13px);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ab-year b{font:900 clamp(22px,2.4vw,34px)/1.05 var(--font);letter-spacing:-.01em}
+/* workshop bento: the main interior shot largest, the signboard front second, three supporting cells */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(110px,13vw,190px)) clamp(150px,18vw,260px);grid-template-areas:"a a a c" "a a a c" "b b d e";gap:16px}
+.bento .ph{border-radius:12px}
+.bento .ph:nth-child(1){grid-area:a}
+.bento .ph:nth-child(2){grid-area:b}
+.bento .ph:nth-child(3){grid-area:c}
+.bento .ph:nth-child(4){grid-area:d}
+.bento .ph:nth-child(5){grid-area:e;background:var(--card)}
+.bento .ph:nth-child(2) img{object-position:60% 45%}
+.bento .ph:nth-child(5) img{object-fit:contain;padding:8% 10%}
 .facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .facts li{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .facts li svg{margin-top:4px;color:var(--red-btn)}
@@ -194,8 +215,8 @@ img.lb{transform:scale(1.28)}
   .chips span{font-size:12.5px;padding:3px 9px}
   .part{grid-template-columns:84px minmax(0,1fr);gap:14px}
   .part-hex{width:84px}
-  .hx-ph{width:44%}
-  .xuong-photos{padding-bottom:64px}
+  .ab-hex>span,.ab-year>span{inset:5px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:200px 150px 130px 130px;grid-template-areas:"a a" "b b" "c d" "c e";gap:10px}
   .vids{grid-template-columns:minmax(0,1fr)}
   .facts .facts-btns .btn{flex:1 1 100%}
 }
@@ -340,11 +361,6 @@ img.lb{transform:scale(1.28)}
 .step{background:var(--card);border-radius:12px;padding:24px;display:grid;gap:10px;align-content:start}
 .sec.tint .step,.sec.tint .why li{background:var(--card)}
 .step-n{display:grid;place-items:center;width:46px;height:52px;clip-path:var(--hex-point);background:var(--navy);color:#fff;font:900 21px var(--font)}
-.gal{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
-.gal .ph{border-radius:12px;aspect-ratio:3/4}
-.gal .ph.wide{aspect-ratio:auto}
-.gal .ph.out{aspect-ratio:2/1}
-.gal .ph.out+.ph.out{grid-column:span 2}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .post-pic{display:block;aspect-ratio:16/9;overflow:hidden;background:#111}
 .post-pic img{width:100%;height:100%;object-fit:cover}
@@ -379,7 +395,7 @@ img.lb{transform:scale(1.28)}
 .vfilter{margin-bottom:28px}
 .vmore{margin-top:32px}
 @media (max-width:1100px){.why,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.md{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .ph.wide{grid-column:1/-1;aspect-ratio:16/9}}
+@media (max-width:900px){.md{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.why,.posts,.steps,.form .row2,.job{grid-template-columns:minmax(0,1fr)}.spec th,.spec td{padding:12px}.flbl{min-width:0;flex-basis:100%}}
 
 /* ---- Round 2 (client feedback 03/12/2026) ---- */
