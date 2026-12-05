@@ -193,9 +193,10 @@ img.lb{transform:scale(1.28)}
   html{scroll-padding-top:78px}
   .top-row{min-height:64px;gap:12px}
   .top-call{margin-left:auto}
-  .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "comb" "list" "call"}
+  .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "list" "call" "comb"} /* text and actions first, photos after */
   .comb{max-width:520px;justify-self:center;margin-top:28px}
   .xuong,.contact{grid-template-columns:minmax(0,1fr)}
+  .xuong-photos{order:1} /* stacked: the heading and copy come first, photos after */
   .mx{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:0}
   .m:nth-child(3n+2){transform:none}
   .m:nth-child(even){transform:translateY(48px)}
@@ -416,6 +417,7 @@ main .rv.in{opacity:1;translate:none}
 .vmore{margin-top:32px}
 @media (max-width:1100px){.why,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.md{grid-template-columns:minmax(0,1fr)}
+  .md{display:flex;flex-direction:column;align-items:stretch;gap:14px}.md-info{display:contents}.md-info>*{order:2}.md-info>.eyebrow,.md-info>h1,.md-info>.chips{order:0}.md-media{order:1;margin-block:6px} /* stacked: name and chips first, then photos, then price and actions */
   /* the flow turns vertical: node left, text right, the track runs down between nodes */
   .steps{grid-template-columns:minmax(0,1fr);gap:28px}
   .step{grid-template-columns:62px minmax(0,1fr);column-gap:18px;row-gap:4px;justify-items:start;text-align:left}
@@ -514,16 +516,23 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 /* company mark in the corner of every product photo (--mark is set in app.js from the header logo) */
 .mc-pic::after,.sh-pic::after,.md-ph::after{content:"";position:absolute;left:10px;top:10px;z-index:1;width:clamp(44px,20%,72px);aspect-ratio:250/133;background:var(--mark) left top/contain no-repeat;pointer-events:none}
 
-/* machine page: every photo on screen at once (1 = one frame, 2 = a pair, 3+ = one large and two stacked) */
-.md-media{display:grid;gap:12px}
-.md-gal{display:grid;gap:12px}
-.md-gal.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.md-gal.n3{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.md-ph{position:relative;aspect-ratio:5/4;padding:0;border:0;border-radius:12px;background:#fff;overflow:hidden;cursor:zoom-in}
-.md-gal.n2 .md-ph{aspect-ratio:4/5}
-.md-gal.n3 .md-ph{aspect-ratio:1/1}
-.md-gal.n3 .md-ph:first-child{grid-row:span 2;aspect-ratio:auto}
-.md-gal.n3 .md-ph:nth-child(n+4){display:none} /* more than 3 photos: the viewer pages through the rest */
+/* machine page: every photo and the video in one swipe carousel (scroll-snap); arrows (lightbox button style) and thumbnails jump between them */
+.car{display:grid;gap:10px;min-width:0}
+.car-stage{position:relative}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;list-style:none;margin:0;padding:0;border-radius:12px;background:#fff}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.car-track>li{flex:0 0 100%;display:grid;align-items:center;aspect-ratio:5/4;scroll-snap-align:start;scroll-snap-stop:always}
+.car-track>.car-v{background:#111}
+.car-track .yt{border-radius:0}
+.md-ph{position:relative;width:100%;height:100%;padding:0;border:0;background:#fff;overflow:hidden;cursor:zoom-in}
+.car-stage .lbx-btn{box-shadow:0 4px 14px rgba(21,26,61,.18)}
+.car-thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.car-th{position:relative;flex:0 0 76px;aspect-ratio:1;padding:0;border:2px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.car-th[aria-current="true"]{border-color:var(--navy)}
+.car-th-v img{width:100%;height:100%;object-fit:cover}
+.car-th-v::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:16px solid #fff;border-block:10px solid transparent;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:no-preference){.car-track{scroll-behavior:smooth}}
 .md-ph:hover img.cut{transform:translate(calc(-50% + var(--dx,0%)),-50%) scale(1.03)}
 .md-ph:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 

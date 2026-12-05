@@ -119,7 +119,7 @@
   .mm-btn.on .mm-bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
   .mm-btn.on .mm-bars i:nth-child(2){opacity:0}
   .mm-btn.on .mm-bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-  .mm-panel:not([hidden]){display:block;border-top:1px solid var(--mm-rule,rgba(0,0,0,.12));padding-block:12px 16px;max-height:calc(100dvh - 70px);overflow-y:auto}
+  .mm-panel:not([hidden]){display:block;position:absolute;top:100%;left:0;right:0;width:auto;margin:0;padding:12px 20px 16px;background:var(--bg,#fff);border-top:1px solid var(--mm-rule,rgba(0,0,0,.12));box-shadow:0 18px 30px rgba(0,0,0,.14);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain} /* overlays the page under the sticky header instead of pushing it down */
   .mm-panel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .mm-panel ul a{display:flex;align-items:center;min-height:52px;padding:0 14px;border:1px solid var(--mm-rule,rgba(0,0,0,.15));border-radius:var(--mm-radius,8px);color:inherit;text-decoration:none;font-size:16px;font-weight:600}
   .mm-panel ul a.is-on{border-color:var(--mm-accent,#1d3fd8);color:var(--mm-accent,#1d3fd8);box-shadow:inset 3px 0 0 var(--mm-accent,#1d3fd8)}

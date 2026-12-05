@@ -173,11 +173,17 @@
       const cat = D.categories.find((c) => c.id === m.cat);
       document.title = `${m.name} – ${C.fullName}`;
       $("#crumbs").insertAdjacentHTML("beforeend", ` › <a href="san-pham.html?nhom=${m.cat}">${esc(cat.name)}</a> › ${esc(m.name)}`);
+      // one carousel for every photo and the video; thumbnails show all angles at a glance
+      const slides = [...m.photos.map((p, i) => `<li><button type="button" class="md-ph" data-ph="${i}" aria-label="Phóng to ảnh ${i + 1}/${m.photos.length}">${photo(p, i ? "" : m.name, i > 0)}</button></li>`), ...(m.video ? [`<li class="car-v">${video(m.video, m.name)}</li>`] : [])];
+      const thumbs = [...m.photos.map((p, i) => `<button type="button" class="car-th" data-go="${i}" aria-label="Xem ảnh ${i + 1}">${photo(p, "", true)}</button>`), ...(m.video ? [`<button type="button" class="car-th car-th-v" data-go="${m.photos.length}" aria-label="Xem video"><img src="https://i.ytimg.com/vi/${m.video}/mqdefault.jpg" alt="" loading="lazy"></button>`] : [])];
       md.innerHTML = `
         <div class="md">
-          <div class="md-media">
-            <div class="md-gal n${Math.min(m.photos.length, 3)}">${m.photos.map((p, i) => `<button type="button" class="md-ph" data-ph="${i}" aria-label="Phóng to ảnh ${i + 1}/${m.photos.length}">${photo(p, i ? "" : m.name, i > 0)}</button>`).join("")}</div>
-            ${m.video ? video(m.video, m.name) : ""}
+          <div class="md-media car">
+            <div class="car-stage">
+              <ul class="car-track" tabindex="0" aria-label="Ảnh và video ${esc(m.name)}">${slides.join("")}</ul>
+              ${slides.length > 1 ? `<button type="button" class="lbx-btn lbx-prev" data-car="-1" aria-label="Ảnh trước"></button><button type="button" class="lbx-btn lbx-next" data-car="1" aria-label="Ảnh sau"></button>` : ""}
+            </div>
+            ${slides.length > 1 ? `<div class="car-thumbs">${thumbs.join("")}</div>` : ""}
           </div>
           <div class="md-info">
             <p class="eyebrow">${esc(cat.name)}</p>
@@ -195,7 +201,17 @@
         </div>`;
       const same = D.machines.filter((x) => x.cat === m.cat && x !== m);
       set("#related", (same.length ? same : D.machines.filter((x) => x !== m)).slice(0, 3).map((x) => mcard(x)).join(""));
-      // every photo is on the page at once; a click opens a large viewer (native <dialog>: Esc closes, focus is kept inside)
+      // carousel: swipe or scroll natively (scroll-snap); arrows and thumbnails jump, and the thumbnail of the slide in view is marked
+      const track = $(".car-track", md), ths = $$(".car-th", md);
+      if (ths.length) {
+        let at = 0;
+        const go = (i) => track.scrollTo({ left: ((i + ths.length) % ths.length) * track.clientWidth });
+        const mark = () => { at = Math.round(track.scrollLeft / track.clientWidth); ths.forEach((t, j) => t.setAttribute("aria-current", j === at)); };
+        track.addEventListener("scroll", mark, { passive: true });
+        mark();
+        md.addEventListener("click", (e) => { const b = e.target.closest("[data-car],[data-go]"); if (b) go(b.dataset.go ? +b.dataset.go : at + +b.dataset.car); });
+      }
+      // a click on a photo opens a large viewer (native <dialog>: Esc closes, focus is kept inside)
       const n = m.photos.length;
       md.insertAdjacentHTML("beforeend", `<dialog class="lbx" id="lbx" aria-label="Ảnh ${esc(m.name)}">
         <figure class="lbx-pic"><img id="lbx-img" alt=""><figcaption id="lbx-n"></figcaption></figure>
@@ -290,7 +306,7 @@
   // The first screen is left to CSS (hero pop, page-head rise), so nothing visible is hidden by script (no flash),
   // and `translate` is used so card hover transforms stay untouched.
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const GRIDS = ".feat,.prod-grid,.cats,.mx,.why,.posts,.vids,.bento,.parts,.idfacts,.md-gal,.post-side";
+    const GRIDS = ".feat,.prod-grid,.cats,.mx,.why,.posts,.vids,.bento,.parts,.idfacts,.post-side";
     const items = [];
     // a wrapper that holds a grid is split down to it (product filter, machine page, article sidebar)
     const walk = (el) => (el.matches(GRIDS) ? items.push(...el.children) : el.querySelector(GRIDS) ? [...el.children].forEach(walk) : items.push(el));
