@@ -323,9 +323,9 @@ main .rv.in{opacity:1;translate:none}
 .pg{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:8px;font:600 15.5px/1.35 var(--font);color:var(--ink);cursor:pointer}
 .pg:hover{background:var(--bg)}
 .pg[aria-pressed="true"]{background:var(--navy);color:#fff}
-.prod-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.prod-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:24px} /* the gap lives here so it stays when the filters are hidden (groups with no sample machine) */
 .prod-count{color:var(--sub);font-size:15px}
-.prod-filters{display:grid;gap:10px;margin:18px 0 24px}
+.prod-filters{display:grid;gap:10px;margin:0 0 24px}
 .frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .flbl{font-weight:700;font-size:14.5px;min-width:64px}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}
