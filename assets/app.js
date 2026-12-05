@@ -106,12 +106,13 @@
   set("#vids", D.videos.filter((v) => ["__wu6QOo7-w", "P2dr-ehfIIQ", "mGqMhAmn2Jo"].includes(v.video)).map(vid).join(""));
 
   // buying process: the client asked for it; the steps are a draft until the company confirms them
+  // shown as one flow: hexagon nodes on a line that fills in when the list scrolls into view
   set("#steps", [
-    ["Gửi mẫu sản phẩm", "Gửi ảnh hoặc mẫu sản phẩm cần in, số màu, khổ in qua Zalo hoặc form báo giá."],
-    ["Tư vấn, báo giá", "Kỹ thuật tư vấn cấu hình máy phù hợp và gửi báo giá."],
-    ["Xem máy chạy thử", "Hẹn lịch đến xưởng xem máy chạy thật với mẫu của bạn."],
-    ["Chế tạo, lắp đặt", "Chế tạo, giao máy, lắp đặt và hướng dẫn công nhân vận hành."],
-  ].map(([t, d], i) => `<li class="step"><span class="step-n">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join(""));
+    ["message", "Gửi mẫu sản phẩm", "Gửi ảnh hoặc mẫu sản phẩm cần in, số màu, khổ in qua Zalo hoặc form báo giá."],
+    ["receipt", "Tư vấn, báo giá", "Kỹ thuật tư vấn cấu hình máy phù hợp và gửi báo giá."],
+    ["play", "Xem máy chạy thử", "Hẹn lịch đến xưởng xem máy chạy thật với mẫu của bạn."],
+    ["factory", "Chế tạo, lắp đặt", "Chế tạo, giao máy, lắp đặt và hướng dẫn công nhân vận hành."],
+  ].map(([i, t, d], n) => `<li class="step" style="--n:${n}"><span class="step-n">${ic(i)}</span><span class="step-k">Bước ${n + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join(""));
 
   // strengths, in the company's words from the requirements meeting (26/11/2026); no numbers sold, no claims beyond that
   set("#why", [
@@ -284,4 +285,28 @@
   }
 
   window.L.bind();
+
+  // scroll-in motion for every page: blocks below the fold rise in once; grid items follow each other.
+  // Only content below the fold is hidden first (no flash), and `translate` is used so card hover transforms stay untouched.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const GRIDS = ".feat,.prod-grid,.cats,.mx,.why,.posts,.vids,.bento,.parts,.idfacts,.md-gal";
+    const items = [];
+    $$("main section:not(.hero) .wrap > *").forEach((el) => (el.matches(GRIDS) ? items.push(...[...el.children].map((c, i) => [c, i])) : items.push([el, 0])));
+    const io = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (e.target.matches(".steps")) return e.target.classList.add("go");
+      const el = e.target;
+      el.classList.add("in");
+      const done = (ev) => { if (ev.target !== el) return; el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
+      el.addEventListener("transitionend", done);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(([el, i]) => {
+      if (el.matches(".steps") || el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add("rv");
+      el.style.setProperty("--i", Math.min(i % 4, 3));
+      io.observe(el);
+    });
+    $$(".steps").forEach((s) => io.observe(s));
+  } else $$(".steps").forEach((s) => s.classList.add("go"));
 })();

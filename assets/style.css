@@ -223,6 +223,9 @@ img.lb{transform:scale(1.28)}
   .vids{grid-template-columns:minmax(0,1fr)}
   .facts .facts-btns .btn{flex:1 1 100%}
 }
+/* scroll-in (app.js adds .rv below the fold, then .in when it enters view); "main" outranks the cards' own transition until app.js removes .rv */
+main .rv{opacity:0;translate:0 28px;transition:opacity .7s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+main .rv.in{opacity:1;translate:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -360,10 +363,18 @@ img.lb{transform:scale(1.28)}
 .why svg{width:30px;height:30px;color:var(--red-btn)}
 .why h3,.step h3{font-size:19px;font-weight:800;color:var(--navy)}
 .why p,.step p{color:var(--sub);font-size:16px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.step{background:var(--card);border-radius:12px;padding:24px;display:grid;gap:10px;align-content:start}
-.sec.tint .step,.sec.tint .why li{background:var(--card)}
-.step-n{display:grid;place-items:center;width:46px;height:52px;clip-path:var(--hex-point);background:var(--navy);color:#fff;font:900 21px var(--font)}
+.sec.tint .why li{background:var(--card)}
+/* buying process: one flow. Hexagon nodes sit on a track; the red line fills node to node when the list enters view (.go) */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.step{position:relative;display:grid;gap:8px;align-content:start;justify-items:center;text-align:center}
+.step:not(:last-child)::before,.step:not(:last-child)::after{content:"";position:absolute;top:34px;left:50%;width:calc(100% + 32px);height:3px;border-radius:3px;background:rgba(41,49,137,.16)}
+.step:not(:last-child)::after{background:var(--red-btn);transform:scaleX(0);transform-origin:left;transition:transform .7s calc(var(--n) * .45s + .35s) cubic-bezier(.65,0,.35,1)}
+.steps.go .step::after{transform:none}
+.step-n{position:relative;z-index:1;display:grid;place-items:center;width:62px;height:70px;margin-bottom:10px;clip-path:var(--hex-point);background:var(--navy);color:#fff;transition:background-color .3s calc(var(--n) * .45s)}
+.step-n svg{width:26px;height:26px}
+.step:last-child .step-n{background:var(--yl);color:var(--navy)}
+.step-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red-d)}
+.step p{max-width:30ch}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .post-pic{display:block;aspect-ratio:16/9;overflow:hidden;background:#111}
 .post-pic img{width:100%;height:100%;object-fit:cover}
@@ -397,9 +408,19 @@ img.lb{transform:scale(1.28)}
 .fsearch:focus{outline:3px solid rgba(41,49,137,.3);outline-offset:1px;border-color:var(--navy)}
 .vfilter{margin-bottom:28px}
 .vmore{margin-top:32px}
-@media (max-width:1100px){.why,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.md{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.why,.posts,.steps,.form .row2,.job{grid-template-columns:minmax(0,1fr)}.spec th,.spec td{padding:12px}.flbl{min-width:0;flex-basis:100%}}
+@media (max-width:1100px){.why,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.md{grid-template-columns:minmax(0,1fr)}
+  /* the flow turns vertical: node left, text right, the track runs down between nodes */
+  .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+  .step{grid-template-columns:62px minmax(0,1fr);column-gap:18px;row-gap:4px;justify-items:start;text-align:left}
+  .step-n{grid-row:1/span 2;margin:0}
+  .step-k{align-self:end}
+  .step h3{align-self:start}
+  .step p{grid-column:2}
+  .step:not(:last-child)::before,.step:not(:last-child)::after{top:36px;left:30px;width:3px;height:calc(100% + 28px)}
+  .step:not(:last-child)::after{transform:scaleY(0);transform-origin:top}
+  .step p{max-width:none}}
+@media (max-width:640px){.why,.posts,.form .row2,.job{grid-template-columns:minmax(0,1fr)}.spec th,.spec td{padding:12px}.flbl{min-width:0;flex-basis:100%}}
 
 /* ---- Round 2 (client feedback 03/12/2026) ---- */
 /* R2-04 hero: .checks{margin:0} above cancelled the list's top margin, so the lede sat on the checklist */
