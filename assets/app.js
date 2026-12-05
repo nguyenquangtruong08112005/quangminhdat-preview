@@ -67,17 +67,16 @@
     ["m2-studio", 855, 1249, "Máy in Flexo 2 màu bán tự động"],
   ].map(([f, w, h, alt]) => `<figure class="ph">${img(f, w, h, alt)}</figure>`).join(""));
 
-  // hero: one large machine cell is the focal point; workshop photo, a part and one fact support it (decorative, aria-hidden)
-  set("#comb", `<span class="hc hc-main" style="--d:0"><span>${img("m2-btd", 1014, 1600, "", false)}</span></span>`
-    + `<span class="hc hc-photo" style="--d:1"><span>${img("w-wide", 1800, 810, "", false)}</span></span>`
-    + `<span class="hc hc-part" style="--d:2"><span>${img("p-shaft", 925, 1000, "", false)}</span></span>`
-    + `<span class="hc hc-fact" style="--d:3"><span><b>1–4</b>màu in</span></span>`);
+  // hero: photos only. One large machine cell is the focal point; two workshop photos (inside, outside) next, two small cells last (decorative, aria-hidden)
+  set("#comb", [["main", "m2-btd", 1014, 1600], ["inside", "w-wide", 1800, 810], ["outside", "w-front", 1800, 810], ["part", "p-shaft", 925, 1000], ["line", "w-line", 630, 1400]]
+    .map(([k, f, w, h], i) => `<span class="hc hc-${k}" style="--d:${i}"><span>${img(f, w, h, "", false)}</span></span>`).join(""));
 
   // about (client R1-02, R1-15): only facts we have, no claims
   set("#about", `<p>${esc(C.fullName)} (thương hiệu DAMECO) thiết kế và chế tạo máy in Flexo cho ngành in ấn bao bì từ năm ${C.founded}, tại xưởng của công ty.</p>
     <p>Thế mạnh của công ty là máy in Flexo khăn lạnh, khăn ướt. Mỗi máy làm theo sản phẩm của khách: số màu, khổ in và bộ phận đi kèm. Công ty bán cả linh kiện, phụ tùng cho máy in.</p>`);
   // about facts (client R2-03): three facts of the same kind, the company's identity, in one format
-  set("#about-facts", [["file", "Mã số thuế", C.taxCode], ["calendar", "Thành lập", `Năm ${C.founded}`], ["factory", "Xưởng sản xuất", "Bình Chánh, TP. Hồ Chí Minh"]]
+  set("#ab-years", new Date().getFullYear() - C.founded + 1); // counts the founding year as year one
+  set("#about-facts",[["file", "Mã số thuế", C.taxCode], ["calendar", "Thành lập", `Năm ${C.founded}`], ["factory", "Xưởng sản xuất", "Bình Chánh, TP. Hồ Chí Minh"]]
     .map(([i, k, v]) => `<li>${ic(i)}<span><small>${k}</small>${esc(v)}</span></li>`).join(""));
 
   const byId = (id) => D.machines.find((m) => m.id === id);

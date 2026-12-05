@@ -71,12 +71,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hc-main{left:24%;top:1%;width:62%;aspect-ratio:.866/1;clip-path:var(--hex-point);z-index:1}
 .hc-main>span{background:var(--yl)}
 .hc-main img{inset:9% 16% 5%;width:68%;height:86%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(21,26,61,.28))}
-.hc-photo{left:0;top:55%;width:47%;z-index:2}
-.hc-part{left:3%;top:13%;width:25%}
+.hc-inside{left:0;top:54%;width:46%;z-index:2}
+.hc-outside{right:0;top:61%;width:42%;z-index:2}
+.hc-outside img{object-position:62% 45%}
+.hc-part{left:3%;top:13%;width:24%}
 .hc-part img{inset:8% 24%;width:52%;height:84%;object-fit:contain}
-.hc-fact{right:0;top:66%;width:31%;z-index:2}
-.hc-fact>span{display:grid;place-content:center;text-align:center;background:var(--navy);color:#fff;font-size:clamp(12px,1vw,14px);font-weight:700;line-height:1.2}
-.hc-fact b{font:900 clamp(26px,3vw,40px)/1 var(--font);letter-spacing:-.02em}
+.hc-line{right:0;top:3%;width:25%;z-index:2}
+.hc-line img{object-position:50% 30%}
 
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 
@@ -134,8 +135,8 @@ h2{font:900 clamp(36px,4.4vw,64px)/1.05 var(--font);text-transform:uppercase;col
 .ab-hex img{position:absolute;inset:10% 18% 6%;width:64%;height:84%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(21,26,61,.28));transition:transform .5s}
 .ab-hex:hover img{transform:translateY(-4px) scale(1.03)}
 .ab-year{right:9%;top:4%;width:23%}
-.ab-year>span{display:grid;place-content:center;text-align:center;background:var(--navy);color:#fff;font-size:clamp(11px,1vw,13px);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.ab-year b{font:900 clamp(22px,2.4vw,34px)/1.05 var(--font);letter-spacing:-.01em}
+.ab-year>span{display:grid;place-content:center;text-align:center;background:var(--navy);color:#fff;font-size:clamp(11px,1vw,13.5px);font-weight:700;line-height:1.2;padding:0 16%}
+.ab-year b{font:900 clamp(28px,3vw,44px)/1 var(--font);letter-spacing:-.02em}
 /* workshop bento: the main interior shot largest, the signboard front second, three supporting cells */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(110px,13vw,190px)) clamp(150px,18vw,260px);grid-template-areas:"a a a c" "a a a c" "b b d e";gap:16px}
 .bento .ph{border-radius:12px}
@@ -216,6 +217,8 @@ img.lb{transform:scale(1.28)}
   .part{grid-template-columns:84px minmax(0,1fr);gap:14px}
   .part-hex{width:84px}
   .ab-hex>span,.ab-year>span{inset:5px}
+  .ab-year{width:28%;right:6%}
+  .ab-year>span{padding:0 10%;font-size:11px}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:200px 150px 130px 130px;grid-template-areas:"a a" "b b" "c d" "c e";gap:10px}
   .vids{grid-template-columns:minmax(0,1fr)}
   .facts .facts-btns .btn{flex:1 1 100%}
