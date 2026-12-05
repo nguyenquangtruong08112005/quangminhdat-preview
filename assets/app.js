@@ -286,25 +286,31 @@
 
   window.L.bind();
 
-  // scroll-in motion for every page: blocks below the fold rise in once; grid items follow each other.
-  // Only content below the fold is hidden first (no flash), and `translate` is used so card hover transforms stay untouched.
+  // scroll-in motion for every page: blocks below the fold rise in once; cards that enter together follow each other.
+  // The first screen is left to CSS (hero pop, page-head rise), so nothing visible is hidden by script (no flash),
+  // and `translate` is used so card hover transforms stay untouched.
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const GRIDS = ".feat,.prod-grid,.cats,.mx,.why,.posts,.vids,.bento,.parts,.idfacts,.md-gal";
+    const GRIDS = ".feat,.prod-grid,.cats,.mx,.why,.posts,.vids,.bento,.parts,.idfacts,.md-gal,.post-side";
     const items = [];
-    $$("main section:not(.hero) .wrap > *").forEach((el) => (el.matches(GRIDS) ? items.push(...[...el.children].map((c, i) => [c, i])) : items.push([el, 0])));
-    const io = new IntersectionObserver((list) => list.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      if (e.target.matches(".steps")) return e.target.classList.add("go");
-      const el = e.target;
-      el.classList.add("in");
-      const done = (ev) => { if (ev.target !== el) return; el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
-      el.addEventListener("transitionend", done);
-    }), { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(([el, i]) => {
+    // a wrapper that holds a grid is split down to it (product filter, machine page, article sidebar)
+    const walk = (el) => (el.matches(GRIDS) ? items.push(...el.children) : el.querySelector(GRIDS) ? [...el.children].forEach(walk) : items.push(el));
+    $$("main section:not(.hero) .wrap > *").forEach(walk);
+    const io = new IntersectionObserver((list) => {
+      let k = 0;
+      list.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        io.unobserve(el);
+        if (el.matches(".steps")) return el.classList.add("go");
+        el.style.setProperty("--i", Math.min(k++, 5));
+        el.classList.add("in");
+        const done = (ev) => { if (ev.target !== el) return; el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
+        el.addEventListener("transitionend", done);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach((el) => {
       if (el.matches(".steps") || el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add("rv");
-      el.style.setProperty("--i", Math.min(i % 4, 3));
       io.observe(el);
     });
     $$(".steps").forEach((s) => io.observe(s));
