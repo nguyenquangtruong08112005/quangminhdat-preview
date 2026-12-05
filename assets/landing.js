@@ -10,14 +10,6 @@
   const LETTERBOX = new Set(["siLbgOfpt1I", "x_SBAmoq2ro", "PXKbq3YgRm8", "HXao0EEIjkw", "P2dr-ehfIIQ", "-m8XE3yv6IE",
     "OroVUAWEVgw", "g6PSZqQLUqA", "mGqMhAmn2Jo", "WLXIO_UuB7o", "uRwdKGs2Lbc", "s5TPIlN188I", "VXmNPtMBR2k", "WWNcTV877OE"]);
 
-  // suggested model codes: DMC-<product><colours>-<width>, e.g. DMC-KL3-300
-  const PRE = { "khan-lanh": "KL", "tui-nilon": "TN", "tui-banh-mi": "BM", "mang-ly": "ML", "giay-vai": "GV" };
-  const used = {};
-  D.machines.forEach((m) => {
-    const base = `DMC-${PRE[m.cat] || "F"}${m.colors || ""}${m.width ? "-" + m.width : ""}`;
-    used[base] = (used[base] || 0) + 1;
-    m.code = used[base] > 1 ? base + String.fromCharCode(64 + used[base]) : base;
-  });
   const cats = D.categories.map((c) => ({ ...c, count: D.machines.filter((m) => m.cat === c.id).length }));
   const catName = (id) => (cats.find((c) => c.id === id) || {}).short || "";
 
@@ -55,7 +47,7 @@
   const machineOptions = (sel = "") =>
     `<option value="">Chưa chọn, cần tư vấn</option>` +
     cats.map((c) => `<optgroup label="${esc(c.short)}">${D.machines.filter((m) => m.cat === c.id)
-      .map((m) => `<option value="${m.id}"${m.id === sel ? " selected" : ""}>${esc(m.name)} (${m.code})</option>`).join("")}</optgroup>`).join("") +
+      .map((m) => `<option value="${m.id}"${m.id === sel ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</optgroup>`).join("") +
     `<option value="phu-tung">Phụ tùng, vật tư</option>`;
 
   function bind() {
@@ -82,7 +74,7 @@
       const z = e.target.closest("[data-zalo]");
       if (z) {
         const m = D.machines.find((x) => x.id === z.dataset.zalo);
-        const msg = m ? `Chào Quang Minh Đạt, tôi quan tâm ${m.name} (${m.code}). Nhờ tư vấn và báo giá giúp tôi.` : "Chào Quang Minh Đạt, tôi cần tư vấn máy in Flexo.";
+        const msg = m ? `Chào Quang Minh Đạt, tôi quan tâm ${m.name}. Nhờ tư vấn giúp tôi.` : "Chào Quang Minh Đạt, tôi cần tư vấn máy in Flexo.";
         navigator.clipboard?.writeText(msg).then(() => toast("Đã chép sẵn tin nhắn, dán vào Zalo để gửi."), () => {});
       }
       const soon = e.target.closest("[data-soon]");
