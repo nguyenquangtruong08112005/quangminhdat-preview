@@ -74,8 +74,8 @@
       const z = e.target.closest("[data-zalo]");
       if (z) {
         const m = D.machines.find((x) => x.id === z.dataset.zalo);
-        const msg = m ? `Chào Quang Minh Đạt, tôi quan tâm ${m.name}. Nhờ tư vấn giúp tôi.` : "Chào Quang Minh Đạt, tôi cần tư vấn máy in Flexo.";
-        navigator.clipboard?.writeText(msg).then(() => toast("Đã chép sẵn tin nhắn, dán vào Zalo để gửi."), () => {});
+        const msg = m ? `Chào Quang Minh Đạt, tôi quan tâm ${m.name}. Nhờ tư vấn giúp tôi.` : "Xin chào Quang Minh Đạt, tôi cần được tư vấn máy in Flexo.";
+        navigator.clipboard?.writeText(msg).then(() => toast("Tin nhắn đã được chép sẵn, quý khách vui lòng dán vào Zalo để gửi."), () => {});
       }
       const soon = e.target.closest("[data-soon]");
       if (soon) { e.preventDefault(); toast(soon.dataset.soon || "Trang này sẽ làm sau khi chọn phương án."); }

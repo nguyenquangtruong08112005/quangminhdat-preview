@@ -45,7 +45,7 @@
     <div class="wrap">
       <p class="crumbs"><a href="./">Trang chủ</a> › Sản phẩm</p>
       <h1>Sản phẩm</h1>
-      <p class="sub">Máy in Flexo và linh kiện, phụ tùng do Công Ty TNHH Cơ Điện Tử Quang Minh Đạt chế tạo và cung cấp. Chọn nhóm sản phẩm, rồi lọc theo số màu và khổ in.</p>
+      <p class="sub">Máy in Flexo và linh kiện, phụ tùng do Công Ty TNHH Cơ Điện Tử Quang Minh Đạt chế tạo và cung cấp. Quý khách có thể chọn nhóm sản phẩm, sau đó lọc theo số màu hoặc khổ in.</p>
     </div>
   </section>
 
@@ -56,14 +56,9 @@
         <div class="prod-top">
           <h2 id="prod-title" class="h2-sm">Tất cả máy in</h2>
         </div>
-        <div class="prod-filters" id="prod-filters">
-          <label class="fsearch-w"><input class="fsearch" id="f-q" type="search" placeholder="Tìm theo tên máy, ví dụ: 2 màu nilon" aria-label="Tìm máy" autocomplete="off"></label>
-          <div class="fgroups">
-            <div class="fg"><span class="flbl" id="l-colors">Số màu</span><div class="seg" id="f-colors" role="group" aria-labelledby="l-colors"></div></div>
-            <div class="fg"><span class="flbl" id="l-widths">Khổ in</span><div class="seg" id="f-widths" role="group" aria-labelledby="l-widths"></div></div>
-            <div class="fg"><span class="flbl" id="l-auto">Vận hành</span><div class="seg" id="f-auto" role="group" aria-labelledby="l-auto"></div></div>
-            <button type="button" class="freset" id="f-reset" hidden>Xóa bộ lọc</button>
-          </div>
+        <div class="prod-filters" id="prod-filters" role="group" aria-label="Lọc máy theo số màu và khổ in">
+          <div class="fchips" id="f-chips"></div>
+          <button type="button" class="freset" id="f-reset" hidden>Xóa bộ lọc</button>
         </div>
         <div class="prod-grid" id="prod-grid"></div>
       </div>
@@ -88,9 +83,9 @@
           <label>Số màu cần in<select name="colors"><option value="">Chưa rõ</option><option>1 màu</option><option>2 màu</option><option>3 màu</option><option>4 màu</option></select></label>
         </div>
         <label>Máy quan tâm<select name="machine" id="machine-select"></select></label>
-        <label>Cần in gì, khổ bao nhiêu, sản lượng mỗi ngày<textarea name="note" rows="3"></textarea></label>
+        <label>Ví dụ: sản phẩm cần in, khổ in, sản lượng mỗi ngày<textarea name="note" rows="3"></textarea></label>
         <button class="btn red" type="submit">Gửi yêu cầu tư vấn</button>
-        <p class="consent">Thông tin chỉ dùng để tư vấn và báo giá. Xem <a href="chinh-sach-bao-mat.html">chính sách bảo mật</a>.</p>
+        <p class="consent">Thông tin của quý khách chỉ được dùng để tư vấn và báo giá. Xem <a href="chinh-sach-bao-mat.html">chính sách bảo mật</a>.</p>
       </form>
     </div>
   </section>

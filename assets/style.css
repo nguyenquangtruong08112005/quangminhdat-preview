@@ -7,7 +7,7 @@
   --font:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
   --hex-flat:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
   --hex-point:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
-  --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M13 0 26 7.5v15L13 30 0 22.5v-15z' fill='%23FFC20E'/%3E%3Cpath d='M7.5 15.5l4 4 7-8' fill='none' stroke='%23293189' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M13 0 26 7.5v15L13 30 0 22.5v-15z' fill='%23293189'/%3E%3Cpath d='M7.5 15.5l4 4 7-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --comb-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23293189' stroke-opacity='.13' stroke-width='2'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23293189' stroke-opacity='.08' stroke-width='2'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -66,13 +66,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* hero: the client's studio shots on a pointy-top hex lattice, three uneven rows (client C2-6a, C2-26; user 06/12),
    padded at build time to the cell's shape; app.js places them and fills free lattice points with small hexes */
-.comb{grid-area:comb;position:relative;width:calc(100% + 64px);aspect-ratio:2.5/2.887;align-self:center} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
+.comb{grid-area:comb;position:relative;width:min(100% + 64px,(100svh - 150px) * .866);aspect-ratio:2.5/2.887;align-self:center;justify-self:center} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
 .hc,.hx{position:absolute;aspect-ratio:.866/1;clip-path:var(--hex-point);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
 .hc{background:#cdcdcd}
 .hc>span{position:absolute;inset:0;overflow:hidden}
 .hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hc:hover img{transform:scale(1.04)}
-.hx-w{background:var(--card)} .hx-g{background:var(--rule)} .hx-n{background:var(--navy)} .hx-r{background:var(--red)}
+.hx-w{background:var(--card)} .hx-g{background:var(--rule)}
 .hc-5 img{mix-blend-mode:multiply;scale:-1 1} /* the roller points down toward the buttons */ /* the roller was shot on white: multiply puts it on the machines' grey */
 
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
@@ -174,6 +174,11 @@ img.lb{transform:scale(1.28)}
   .top-call{width:48px;padding:0}
   .top-call>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+@media (min-width:901px){
+  .hero{padding-block:clamp(16px,2vw,32px) clamp(24px,2.5vw,40px)} /* user 06/12: the whole hero fits one screen */
+  .hero h1{font-size:min(clamp(34px,4.2vw,62px),6svh)}
+}
+@media (min-width:901px) and (max-width:1279px){.hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}} /* narrower screens: the text needs half the row */
 @media (max-width:1100px){
   .nav{gap:14px}
   .top-row{gap:20px}
@@ -254,11 +259,10 @@ main .rv.in{opacity:1;translate:none}
 .fab a:hover{transform:translateY(-2px)}
 .fab a{width:52px}
 .fab svg{width:22px;height:22px}
-.fab-zalo{background:#0068ff;font-size:13px}
-.fab-fb{background:#1877f2}
+.fab-zalo,.fab-fb,.fab-yt{background:var(--card);color:var(--navy);box-shadow:0 6px 18px rgba(21,26,61,.16),inset 0 0 0 1.5px var(--rule)} /* user 06/12: calmer first screen, only the call button is red */
+.fab-zalo{font-size:13px}
 .fab-call{background:var(--red-btn);animation:ring 2s infinite}
-.fab-yt{background:#e62117}
-.fab-yt svg{fill:#fff;stroke:none;margin-left:3px}
+.fab-yt svg{fill:currentColor;stroke:none;margin-left:3px}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(215,20,26,.5)}70%{box-shadow:0 0 0 14px rgba(215,20,26,0)}100%{box-shadow:0 0 0 0 rgba(215,20,26,0)}}
 .dock{display:none}
 @media (max-width:900px){
@@ -267,7 +271,7 @@ main .rv.in{opacity:1;translate:none}
   .dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid rgba(0,0,0,.1);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
   .dock a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;font-weight:700;font-size:15px;color:#fff;text-decoration:none}
   .dock svg{width:18px;height:18px}
-  .d-call{background:var(--red-btn)}.d-zalo{background:#0068ff}.d-quote{background:#1b2230}
+  .d-call{background:var(--red-btn)}.d-zalo{background:var(--navy)}.d-quote{background:var(--card);color:var(--navy)!important;box-shadow:inset 0 0 0 1.5px var(--navy)}
   body{padding-bottom:66px}
 }
 @media (max-width:560px){.foot-cols{grid-template-columns:minmax(0,1fr)}.foot-map{height:230px}}
@@ -315,8 +319,6 @@ main .rv.in{opacity:1;translate:none}
 .pg[aria-pressed="true"]{background:var(--navy);color:#fff}
 .prod-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:24px} /* the gap lives here so it stays when the filters are hidden (groups with no sample machine) */
 .prod-filters{display:grid;gap:10px;margin:0 0 24px}
-.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.flbl{font-weight:700;font-size:14.5px;min-width:64px}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}
 .fchip{min-height:40px;padding:0 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--card);font:600 14.5px var(--font);color:var(--navy);cursor:pointer}
 .fchip:hover{border-color:var(--navy)}
@@ -376,6 +378,15 @@ main .rv.in{opacity:1;translate:none}
 .post-pic img{width:100%;height:100%;object-fit:cover}
 .post-date{font-size:14px;font-weight:600;color:var(--sub)}
 .page-head .post-date{margin-top:12px}
+.xlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:0;padding:0;list-style:none}
+.xl{display:grid;align-content:start;gap:8px;height:100%;padding:20px 22px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.xl:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.xl-src{font-size:14px;font-weight:600;color:var(--sub)}
+.xl b{font-size:17.5px;line-height:1.4}
+.xl b::after{content:"↗";margin-left:6px;color:var(--red-btn)}
+.xl:hover b{text-decoration:underline;text-underline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){.xlinks{grid-template-columns:minmax(0,1fr)}}
 .prose{max-width:72ch;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:17.5px}
 .prose a{overflow-wrap:anywhere}
 .prose h2{font:800 clamp(22px,2.2vw,28px)/1.25 var(--font);color:var(--navy);margin-top:12px}
@@ -400,8 +411,6 @@ main .rv.in{opacity:1;translate:none}
 .spec th{width:42%;font-weight:600;color:var(--sub)}
 .spec td{font-weight:700}
 .spec tr:last-child>*{border-bottom:0}
-.fsearch{flex:1 1 240px;min-width:0;min-height:44px;border:1.5px solid var(--rule);border-radius:999px;background:var(--card);padding:0 18px;font:400 15.5px var(--font);color:var(--ink)}
-.fsearch:focus{outline:3px solid rgba(41,49,137,.3);outline-offset:1px;border-color:var(--navy)}
 .vfilter{margin-bottom:28px}
 .vmore{margin-top:32px}
 @media (max-width:1100px){.why,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -417,7 +426,7 @@ main .rv.in{opacity:1;translate:none}
   .step:not(:last-child)::before,.step:not(:last-child)::after{top:36px;left:30px;width:3px;height:calc(100% + 28px)}
   .step:not(:last-child)::after{transform:scaleY(0);transform-origin:top}
   .step p{max-width:none}}
-@media (max-width:640px){.why,.posts,.form .row2,.job{grid-template-columns:minmax(0,1fr)}.spec th,.spec td{padding:12px}.flbl{min-width:0;flex-basis:100%}}
+@media (max-width:640px){.why,.posts,.form .row2,.job{grid-template-columns:minmax(0,1fr)}.spec th,.spec td{padding:12px}}
 
 /* ---- Round 2 (client feedback 03/12/2026) ---- */
 /* R2-04 hero: .checks{margin:0} above cancelled the list's top margin, so the lede sat on the checklist */
@@ -478,20 +487,23 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 .sh-cta .sh-go{color:var(--yl)}
 .sh-cta:hover{background:var(--navy-d)}
 
-/* R2-07 products filters: one panel, search first, segmented choices */
-.prod-filters{background:var(--card);border-radius:12px;padding:16px;gap:14px}
-.fsearch-w{position:relative;display:block}
-.fsearch-w svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--sub);pointer-events:none}
-.fsearch-w .fsearch{width:100%;min-height:48px;padding-left:46px;border-color:transparent;border-radius:10px;background:var(--bg)}
-.fgroups{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px}
-.fg{display:grid;gap:6px;min-width:0;max-width:100%}
-.fg .flbl{min-width:0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
-.seg{display:flex;gap:2px;max-width:100%;padding:3px;border-radius:10px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
-.seg button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:transparent;font:600 14.5px var(--font);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
-.seg button:hover{background:rgba(41,49,137,.08)}
-.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.freset{margin-left:auto;min-height:40px;padding:0 4px;border:0;background:none;font:700 14.5px var(--font);color:var(--red-btn);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.prod-filters[hidden],.fg[hidden],.freset[hidden]{display:none}
+/* products filters (user 06/12): one row of toggle chips, no search; phones get short, sticky group chips */
+.prod-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.fsep{width:1px;align-self:stretch;margin:6px 4px;background:var(--rule)}
+.freset{min-height:40px;padding:0 4px;border:0;background:none;font:700 14.5px var(--font);color:var(--red-btn);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.prod-filters[hidden],.freset[hidden]{display:none}
+#f-chips .fchip[aria-pressed="true"]::after{content:"×";margin-left:8px;font-size:17px;line-height:0} /* a second tap clears it */
+.pg-s{display:none}
+@media (max-width:900px){
+  .prod-groups{position:sticky;top:64px;z-index:5;margin:0 -20px;padding:10px 20px;gap:8px;border-radius:0;background:var(--bg);box-shadow:0 1px 0 var(--rule)}
+  .pg{min-height:40px;padding:0 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--card);font-size:14.5px}
+  .pg[aria-pressed="true"]{border-color:var(--navy)}
+  .pg-l{display:none} .pg-s{display:inline}
+  .prod-top{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} /* the pressed chip already names the group */
+  .prod-filters{flex-wrap:nowrap;margin:0 -20px 16px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+  .prod-filters .fchips{flex:none;flex-wrap:nowrap} /* no shrinking, or the chips spill under the reset link */
+  .fchip,.freset{flex:none}
+}
 .empty.made{display:grid;gap:12px;justify-items:start}
 .empty.made h3{font-size:20px;line-height:1.3;color:var(--navy)}
 .grid-sub{grid-column:1/-1;margin-top:12px;font-size:18px;font-weight:800}
@@ -578,8 +590,6 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
   .sh-go{font-size:13.5px}
   .sh-cta b{font-size:17px}
   .sh-cta span:not(.sh-go){font-size:13.5px}
-  .prod-filters{padding:12px}
-  .seg button{min-height:44px;padding:0 12px}
 }
 
 /* FAQ (client C2-14): heading column on the left stays in view, an exclusive accordion on the right */
