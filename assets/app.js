@@ -107,7 +107,7 @@
     + `<a class="sh sh-cta" href="#lien-he" data-quote=""><b>Quý khách cần máy theo sản phẩm riêng?</b><span>Quý khách vui lòng gửi mẫu sản phẩm cần in, công ty sẽ chế tạo máy theo số màu và khổ in quý khách cần.</span><span class="sh-go">Gửi yêu cầu</span></a>`);
 
   const vid = (v) => `<div class="vid">${video(v.video, v.title)}<h3>${v.id ? `<a href="may.html?id=${v.id}">${esc(v.title)}</a>` : esc(v.title)}</h3></div>`;
-  set("#vids", D.videos.filter((v) => ["__wu6QOo7-w", "P2dr-ehfIIQ", "mGqMhAmn2Jo"].includes(v.video)).map(vid).join(""));
+  set("#vids", D.videos.slice(0, 3).map(vid).join("")); // the first three: current machines, linked to their pages
 
   // buying process: the client asked for it; the steps are a draft until the company confirms them
   // shown as one flow: hexagon nodes on a line that fills in when the list scrolls into view
@@ -174,11 +174,11 @@
     <article class="job"><div><h3>${esc(j.title)}</h3>${chips([j.type, j.place])}<p>${esc(j.desc)}</p></div>
       <div class="fm-acts"><a class="btn red sm" href="${zalo}" target="_blank" rel="noopener">Ứng tuyển qua Zalo</a><a class="btn line sm" href="mailto:${C.email}?subject=${encodeURIComponent("Ứng tuyển: " + j.title)}">Gửi email</a></div></article>`).join(""));
 
-  // video page: every machine clip plus the channel's other videos, filtered by group
+  // video page: clips of the machines made now, filtered by group (user 07/12: other machines' clips left out)
   const vlist = $("#vlist");
   if (vlist) {
-    const all = [...D.videos, ...D.extraVideos.map((v) => ({ ...v, cat: "khac" }))];
-    const groups = [{ id: "", short: "Tất cả" }, ...D.categories.filter((c) => all.some((v) => v.cat === c.id)), { id: "khac", short: "Video khác" }];
+    const all = D.videos;
+    const groups = [{ id: "", short: "Tất cả" }, ...D.categories.filter((c) => all.some((v) => v.cat === c.id))];
     let cur = "";
     const render = () => {
       set("#v-filter", groups.map((g) => `<button type="button" class="fchip" data-vg="${g.id}" aria-pressed="${g.id === cur}">${esc(g.short)}</button>`).join(""));
@@ -288,7 +288,7 @@
       const inGroup = D.machines.filter((m) => !st.nhom || m.cat === st.nhom);
       if (!inGroup.length) { // a group built to order with no machine on the site yet: say so and show its channel clips
         $("#prod-filters").hidden = true;
-        const clips = D.videos.filter((v) => v.cat === st.nhom);
+        const clips = [...D.videos, ...D.otherVideos].filter((v) => v.cat === st.nhom);
         set("#prod-grid", `<div class="empty made"><h3>Máy làm theo mẫu sản phẩm của quý khách</h3><p>Nhóm này hiện chưa có máy mẫu trên website. Quý khách vui lòng gửi mẫu sản phẩm cần in, số màu và khổ in qua Zalo hoặc form báo giá, bộ phận kỹ thuật sẽ tư vấn cấu hình máy phù hợp.</p><div class="fm-acts"><a class="btn red sm" href="#lien-he" data-quote="">Gửi yêu cầu</a>${zaloBtn("line sm")}</div></div>`
           + (clips.length ? `<h3 class="grid-sub">Video trên kênh của công ty</h3>${clips.map(vid).join("")}` : ""));
         return;

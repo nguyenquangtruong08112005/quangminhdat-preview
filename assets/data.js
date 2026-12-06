@@ -63,16 +63,16 @@ window.DAMECO = {
   // specs: rows from the company's spec sheet; folder-to-sheet match is "probably" (docs/materials-inventory.md §2), so the page keeps the "thông số mẫu" label.
   // null = not known yet; the page leaves that field out.
   machines: [
-    { id: "flexo-1-mau-ban-tu-dong", name: "Máy in Flexo 1 màu bán tự động", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 170, speed: "0–50 m/phút",
+    { id: "flexo-1-mau-ban-tu-dong", video: "uRwdKGs2Lbc", name: "Máy in Flexo 1 màu bán tự động", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 170, speed: "0–50 m/phút",
       photos: [["m1-btd", 920, 1203, 59.5]], specs: [["Tốc độ tối đa", "50 m/phút"], ["Khổ in tối đa", "170 mm"], ["Kiểu in", "In hình, chữ; không in được dạng tram hoặc nền"]] },
-    { id: "flexo-2-mau-ban-tu-dong", name: "Máy in Flexo 2 màu bán tự động", cat: "khan-lanh", colors: 2, tech: "Flexo", auto: "Bán tự động", width: 170, speed: "0–50 m/phút",
+    { id: "flexo-2-mau-ban-tu-dong", video: "uRwdKGs2Lbc", name: "Máy in Flexo 2 màu bán tự động", cat: "khan-lanh", colors: 2, tech: "Flexo", auto: "Bán tự động", width: 170, speed: "0–50 m/phút",
       photos: [["m2-btd-b", 855, 1247, 58.3], ["m2-btd", 1014, 1600, 54.1], ["m2-studio-b", 886, 1400, 54.1]], specs: [["Chức năng", "In Flexo 1 màu hoặc 2 màu"], ["Tốc độ tối đa", "50 m/phút"], ["Khổ in tối đa", "170 mm"], ["Kiểu in", "In hình, chữ; không in được dạng tram hoặc nền"]] },
     // group not confirmed: the folder name gives no product; khăn lạnh is the company's main line
     { id: "flexo-1-mau-kho-350", name: "Máy in Flexo 1 màu bán tự động khổ 350 mm", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 350, speed: null,
       photos: [["m1-350", 985, 1400, 54.5], ["m1-350-front", 998, 1400, 52.6]] },
-    { id: "flexo-1-mau-tui-nilon", name: "Máy in Flexo 1 màu in túi nilon", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Bán tự động", width: null, speed: null,
+    { id: "flexo-1-mau-tui-nilon", video: "nG3b7SPdodk", name: "Máy in Flexo 1 màu in túi nilon", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Bán tự động", width: null, speed: null,
       photos: [["m1-nilon", 949, 1400, 53.8]] },
-    { id: "flexo-1-mau-350-nilon", name: "Máy in Flexo 1 màu khổ 350 mm in túi nilon", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 350, speed: null,
+    { id: "flexo-1-mau-350-nilon", video: "wSydUGxZWQU", name: "Máy in Flexo 1 màu khổ 350 mm in túi nilon", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 350, speed: null,
       photos: [["m1-350-nilon", 1015, 1184, 59.1]] },
     { id: "flexo-2-mau-350-nilon", name: "Máy in Flexo 2 màu khổ 350 mm in túi nilon", cat: "tui-nilon", colors: 2, tech: "Flexo", auto: null, width: 350, speed: null,
       photos: [["m2-350-nilon", 748, 1305, 51.5], ["m2-350-side", 1055, 1128, 53.2]] },
@@ -80,28 +80,27 @@ window.DAMECO = {
     { id: "may-nhuom-nen-giay-650", name: "Máy nhuộm nền giấy khổ 650 mm", cat: "giay-vai", colors: null, tech: "Nhuộm nền bằng mực nước", auto: null, width: 650, speed: null, video: "Dz1vb2VGdlU", tag: "Nhuộm nền",
       photos: [["dye-650", 1268, 760, 49.2]] },
   ],
-  // clips on the company's YouTube channel, tagged by group (the machines in them are older models)
+  // channel clips of the machine types the company makes now (the 7 Drive folders: 1–2 colour Flexo for khăn lạnh/ướt and túi nilon,
+  // the nhuộm nền machine), checked against the channel feed 07/12/2026. Matched by title only; id = the title names that exact machine.
+  // Order: machine-linked clips first, then newest first.
   videos: [
-    { video: "__wu6QOo7-w", title: "Máy in khăn lạnh 3 màu", cat: "khan-lanh" },
-    { video: "WWNcTV877OE", title: "Máy in khăn ướt 2 màu 2025", cat: "khan-lanh" },
+    { video: "wSydUGxZWQU", title: "Máy in Flexo 1 màu khổ 350 mm in túi nilon", cat: "tui-nilon", id: "flexo-1-mau-350-nilon" },
+    { video: "nG3b7SPdodk", title: "Máy in Flexo 1 màu in túi nilon", cat: "tui-nilon", id: "flexo-1-mau-tui-nilon" },
+    { video: "uRwdKGs2Lbc", title: "Máy in Flexo 1 màu và 2 màu bán tự động", cat: "khan-lanh", id: "flexo-2-mau-ban-tu-dong" },
+    { video: "Dz1vb2VGdlU", title: "Nhuộm nền decal, giấy bằng mực nước", cat: "giay-vai", id: "may-nhuom-nen-giay-650" },
+    { video: "fX8Qp_qdNQk", title: "Máy in Flexo 2 màu in màng PE, PP, giấy", cat: "tui-nilon" },
+    { video: "P2dr-ehfIIQ", title: "Máy in Flexo 1 màu túi nilon khổ 800 mm", cat: "tui-nilon" },
+    { video: "jO0wVInxreo", title: "Máy in khăn lạnh 2 màu", cat: "khan-lanh" },
+    { video: "Df3gt2rChbw", title: "Máy in Flexo 2 màu in khăn lạnh", cat: "khan-lanh" },
+    { video: "WWNcTV877OE", title: "Máy in khăn ướt 2 màu", cat: "khan-lanh" },
+    { video: "-m8XE3yv6IE", title: "Máy in Flexo túi PE, PP 2 màu khổ 500 mm", cat: "tui-nilon" },
     { video: "x_SBAmoq2ro", title: "Máy in Flexo 1 màu khăn lạnh tự động", cat: "khan-lanh" },
-    { video: "PXKbq3YgRm8", title: "Máy in Flexo + trục đồng khăn lạnh (2 trong 1)", cat: "khan-lanh" },
-    { video: "HXao0EEIjkw", title: "Máy in Flexo 2 màu kết hợp trục đồng (5 chức năng)", cat: "khan-lanh" },
-    { video: "P2dr-ehfIIQ", title: "Máy in Flexo 1 màu túi nilon khổ 800mm", cat: "tui-nilon" },
-    { video: "-m8XE3yv6IE", title: "Máy in Flexo túi PE, PP 2 màu khổ 500mm", cat: "tui-nilon" },
-    { video: "OroVUAWEVgw", title: "Máy in Flexo túi nilon in lật mặt", cat: "tui-nilon" },
-    { video: "g6PSZqQLUqA", title: "Máy in Flexo 3 màu khổ 400×700", cat: "tui-nilon" },
+    { video: "PcAxmCDHRiQ", title: "Máy in Flexo 2 màu in khăn lạnh, giấy, vải, túi nilon", cat: "khan-lanh" },
+  ],
+  // older models, shown only on product groups with no current machine (túi bánh mì, màng ly), as proof of work
+  otherVideos: [
     { video: "K6Akm9JhRN0", title: "Máy in túi bánh mì, bao đũa, bao tăm", cat: "tui-banh-mi" },
     { video: "mGqMhAmn2Jo", title: "Máy in màng ép miệng ly trà sữa 1 màu", cat: "mang-ly" },
     { video: "WLXIO_UuB7o", title: "Máy in Flexo 1 màu bám hình tự động", cat: "mang-ly" },
-    { video: "fXVvqJlfAjE", title: "Máy in Flexo 4 màu", cat: "giay-vai" },
-    { video: "tFnQgWaKpas", title: "Máy in Flexo 2 màu khổ 400mm", cat: "giay-vai" },
-    { video: "uRwdKGs2Lbc", title: "Máy in Flexo 1 màu và 2 màu bán tự động", cat: "giay-vai" },
-  ],
-  extraVideos: [
-    { video: "s5TPIlN188I", title: "Bộ đôi máy in Flexo khăn ướt xuất sang thị trường Trung Quốc" },
-    { video: "VXmNPtMBR2k", title: "Máy in Flexo túi PE, PP, giấy mới nhất 2024" },
-    { video: "PcAxmCDHRiQ", title: "Máy in Flexo 2 màu: in khăn lạnh, giấy, vải, túi nilon" },
-    { video: "Dz1vb2VGdlU", title: "Nhuộm nền decal, giấy bằng mực nước trên máy in Flexo" },
   ],
 };
