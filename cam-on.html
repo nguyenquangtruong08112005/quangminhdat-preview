@@ -41,22 +41,45 @@
 </header>
 
 <main id="main">
-  <section class="page-head">
-    <div class="wrap">
-      
-      <h1>Chúng tôi đã nhận được yêu cầu</h1>
-      <p class="sub">Cảm ơn quý khách đã liên hệ Công Ty TNHH Cơ Điện Tử Quang Minh Đạt. Bộ phận kỹ thuật sẽ gọi lại cho quý khách trong giờ làm việc.</p>
+  <section class="done" aria-labelledby="done-title">
+    <div class="wrap done-in">
+      <div class="done-txt">
+        <h1 id="done-title">Chúng tôi đã nhận được yêu cầu</h1>
+        <p class="sub">Cảm ơn quý khách đã liên hệ Công Ty TNHH Cơ Điện Tử Quang Minh Đạt. Bộ phận kỹ thuật sẽ gọi lại cho quý khách trong giờ làm việc.</p>
+        <ul class="done-facts">
+          <li><i data-i="clock"></i><span>Giờ làm việc: <b id="done-hours"></b></span></li>
+          <li id="done-may" hidden><i data-i="printer"></i><span>Máy quý khách quan tâm: <a class="link" id="done-may-link"></a></span></li>
+        </ul>
+        <p class="note">Bản demo: trên web thật, yêu cầu được gửi về email công ty và lưu trong trang quản trị.</p>
+      </div>
+      <div class="done-comb" id="done-comb" aria-hidden="true"></div>
     </div>
   </section>
 
-  <section class="sec prod-sec" aria-label="Bước tiếp theo">
+  <section class="sec" aria-labelledby="next-title">
     <div class="wrap">
-      <div class="btns">
-        <a class="btn red" href="san-pham.html">Xem thêm các dòng máy</a>
-        <a class="btn line" data-zalo="" target="_blank" rel="noopener">Nhắn Zalo</a>
-        <a class="btn line" href="./">Về trang chủ</a>
+      <div class="sec-head"><h2 id="next-title">Các bước tiếp theo</h2></div>
+      <ol class="steps next" id="next-steps"></ol>
+    </div>
+  </section>
+
+  <section class="wait" aria-labelledby="wait-title">
+    <div class="wrap wait-in">
+      <div>
+        <h2 id="wait-title">Trong lúc chờ, quý khách có thể gửi trước ảnh mẫu</h2>
+        <p>Ảnh sản phẩm cần in, file logo hoặc khổ in mong muốn giúp bộ phận kỹ thuật chuẩn bị trước, để cuộc gọi tư vấn nhanh và sát nhu cầu hơn.</p>
       </div>
-      <p class="note">Bản demo: trên web thật, yêu cầu được gửi về email công ty và lưu trong trang quản trị.</p>
+      <a class="btn red" data-zalo="" target="_blank" rel="noopener"><i data-i="message"></i>Gửi ảnh qua Zalo</a>
+    </div>
+  </section>
+
+  <section class="sec tint" aria-labelledby="m-title">
+    <div class="wrap">
+      <div class="sec-head row">
+        <h2 id="m-title">Máy in của công ty</h2>
+        <a class="more" href="san-pham.html">Xem tất cả sản phẩm</a>
+      </div>
+      <div class="feat" id="feat"></div>
     </div>
   </section>
 </main>

@@ -621,4 +621,33 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 @media (max-width:900px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 @media (prefers-reduced-motion:reduce){.faq details::details-content,.faq-x{transition:none}}
 
+/* thank-you page (user 07/12): confirmation with a small honeycomb, next steps, one Zalo action, machines */
+.done{padding-block:clamp(28px,4vw,56px);background:var(--comb-bg) right -28px top/56px 100px,var(--bg)}
+.done-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4vw,64px)}
+.done-txt{display:grid;gap:18px;justify-items:start}
+.done h1{font:900 clamp(34px,4vw,58px)/1.06 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em}
+.done-txt .sub{max-width:52ch;margin:0}
+.done-txt .note{margin:0}
+.done-facts{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:16px}
+.done-facts li{display:flex;align-items:flex-start;gap:10px}
+.done-facts svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--navy)}
+.done-facts b{font-variant-numeric:tabular-nums}
+.done-comb{position:relative;width:min(100%,520px);aspect-ratio:3/2.887;justify-self:center}
+.dc-main{display:grid;place-items:center;background:var(--navy)}
+.dc-main svg{width:46%;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:tick .55s .75s cubic-bezier(.3,0,.2,1) forwards}
+.hx-r{background:var(--red-btn)}
+@keyframes tick{to{stroke-dashoffset:0}}
+.steps.next{grid-template-columns:repeat(3,minmax(0,1fr))}
+.next .step:last-child .step-n{background:var(--navy)}
+.next .step:first-child .step-n{background:var(--red-btn)}
+.next .step:not(:first-child)::after{display:none} /* only the finished step's line turns red */
+.wait{padding-block:clamp(40px,5vw,64px);background:var(--navy);color:#dfe2f6}
+.wait-in{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap}
+.wait-in>div{display:grid;gap:12px;max-width:62ch}
+.wait h2{color:#fff;font-size:clamp(24px,2.6vw,34px)}
+.wait .btn{flex:none}
+.wait .btn svg{width:20px;height:20px}
+@media (max-width:900px){.done-in{grid-template-columns:minmax(0,1fr)}.done-comb{grid-row:1;width:min(78%,320px)}}
+@media (max-width:640px){.steps.next{grid-template-columns:minmax(0,1fr)}.wait .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.dc-main svg{animation:none;stroke-dashoffset:0}}
 .dmc .lg-r{fill:var(--lg-red)} .dmc .lg-b{fill:var(--lg-blue)}

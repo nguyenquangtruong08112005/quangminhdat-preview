@@ -96,7 +96,7 @@
       </div>
     </article>`;
   // featured (client C2-11a + R2-05): one machine per group the client named (khăn ướt, nilon, nhuộm nền) plus one of ours, 4 for the grid
-  set("#feat", ["flexo-2-mau-ban-tu-dong", "flexo-1-mau-tui-nilon", "may-nhuom-nen-giay-650", "flexo-1-mau-ban-tu-dong"].map(byId).filter(Boolean).map((m) => mcard(m)).join(""));
+  set("#feat", [...new Set([qs.get("may"), "flexo-2-mau-ban-tu-dong", "flexo-1-mau-tui-nilon", "may-nhuom-nen-giay-650", "flexo-1-mau-ban-tu-dong"])].map(byId).filter(Boolean).slice(0, 4).map((m) => mcard(m)).join("")); // the thank-you page puts the machine asked about first
 
   // product groups (client R2-02): an index list, one icon style for every row, no mixed photos
   const groupRows = [...D.categories, { ...PARTS_CAT, icon: "gears", kw: "Trục phim in, dao gạt mực, băng keo dán bản" }];
@@ -131,6 +131,23 @@
   // FAQ (client C2-14): the draft answers use only what the company has told us; the note stays until it confirms them
   set("#faq", D.faq.map(([q, a], i) => `<li><details name="faq"${i ? "" : " open"}><summary>${esc(q)}<span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>${esc(a)}</p></div></details></li>`).join(""));
   if ($("#faq-zalo")) $("#faq-zalo").href = zalo;
+
+  // thank-you page (user 07/12): a small honeycomb on the hero lattice, the navy cell ticks; the next steps with step 1 done
+  if ($("#done-comb")) {
+    const W = 3, H = 2.887, pos = (x, y, w) => `left:${(x + 1.5 - w / 2) / W * 100}%;top:${(y + 1.443 - w * .577) / H * 100}%;width:${w / W * 100}%`;
+    const cells = [[0, 0, .97, "main"], [.5, -.866, .97, "s-m2"], [-.5, .866, .97, "s-shaft"], [1, 0, .97, "g"], [-1, 0, .6, "w"], [-.5, -.866, .45, "r"], [.5, .866, .6, "w"], [1.25, -.433, .3, "g"]];
+    set("#done-comb", cells.map(([x, y, w, k], i) => k === "main" ? `<span class="hc dc-main" style="${pos(x, y, w)};--d:0"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>`
+      : k.startsWith("s-") ? `<span class="hc" style="${pos(x, y, w)};--d:${i}"><span>${img(k, 953, 1100, "", false)}</span></span>`
+      : `<span class="hx hx-${k}" style="${pos(x, y, w)};--d:${i}"></span>`).join(""));
+    set("#done-hours", esc(C.hours));
+    const asked = byId(qs.get("may"));
+    if (asked) { $("#done-may").hidden = false; $("#done-may-link").href = mLink(asked); $("#done-may-link").textContent = asked.name; }
+    set("#next-steps", [
+      ["check", "Đã nhận yêu cầu", "Yêu cầu tư vấn của quý khách đã được gửi đến công ty."],
+      ["phone", "Kỹ thuật gọi lại", "Bộ phận kỹ thuật gọi lại trong giờ làm việc để hỏi thêm về sản phẩm cần in, số màu và khổ in."],
+      ["receipt", "Tư vấn, báo giá", "Công ty tư vấn cấu hình máy phù hợp và gửi báo giá đến quý khách."],
+    ].map(([i, t, d], n) => `<li class="step" style="--n:${n}"><span class="step-n">${ic(i)}</span><span class="step-k">${n ? "Bước " + (n + 1) : "Đã xong"}</span><h3>${t}</h3><p>${d}</p></li>`).join(""));
+  }
 
   // news (sample posts until the company writes real ones)
   const curPost = D.posts.find((p) => p.id === qs.get("id"));
