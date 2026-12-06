@@ -55,7 +55,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* hero */
 .hero{padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,88px);background:var(--comb-bg) right -28px top/56px 100px,var(--bg)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head comb" "list comb" "call comb";column-gap:clamp(28px,5vw,72px);align-items:start}
+.hero-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:". comb" "head comb" "list comb" "call comb" ". comb";grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(24px,3vw,48px);align-items:start} /* text centred beside the taller photo cluster */
 .hero-head{grid-area:head;padding-top:clamp(8px,2vw,32px)}
 .hero h1{font:900 clamp(34px,4.2vw,62px)/1.06 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 .hl{display:inline-block;color:var(--red)}
@@ -66,7 +66,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* hero: the client's studio shots on a pointy-top hex lattice, three uneven rows (client C2-6a, C2-26; user 06/12),
    padded at build time to the cell's shape; app.js places them and fills free lattice points with small hexes */
-.comb{grid-area:comb;position:relative;width:100%;aspect-ratio:2.5/2.887;align-self:center}
+.comb{grid-area:comb;position:relative;width:calc(100% + 64px);aspect-ratio:2.5/2.887;align-self:center} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
 .hc,.hx{position:absolute;aspect-ratio:.866/1;clip-path:var(--hex-point);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
 .hc{background:#cdcdcd}
 .hc>span{position:absolute;inset:0;overflow:hidden}
@@ -183,8 +183,8 @@ img.lb{transform:scale(1.28)}
   html{scroll-padding-top:78px}
   .top-row{min-height:64px;gap:12px}
   .top-call{margin-left:auto}
-  .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "list" "call" "comb"} /* text and actions first, photos after */
-  .comb{max-width:520px;justify-self:center;margin-top:28px}
+  .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "list" "call" "comb";grid-template-rows:none} /* text and actions first, photos after */
+  .comb{width:min(100% + 40px,640px);justify-self:center;margin-top:28px} /* edge to edge on phones */
   .xuong,.contact{grid-template-columns:minmax(0,1fr)}
   .xuong-photos{order:1} /* stacked: the heading and copy come first, photos after */
   .mx{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:0}
