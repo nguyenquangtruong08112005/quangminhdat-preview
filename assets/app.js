@@ -22,7 +22,7 @@
     .replace(/class="lg-r"/g, `fill="${rootCss.getPropertyValue("--lg-red").trim()}"`).replace(/class="lg-b"/g, `fill="${rootCss.getPropertyValue("--lg-blue").trim()}"`);
   document.documentElement.style.setProperty("--mark", `url("data:image/svg+xml,${encodeURIComponent(markSvg)}")`);
   const tc = $("#top-call");
-  tc.href = tel; tc.setAttribute("aria-label", `Gọi ${C.phone}`); tc.innerHTML = `${ic("phone")}<span>Hotline: ${C.phone}</span>`;
+  tc.href = tel; tc.setAttribute("aria-label", `Gọi ${C.phone}`); tc.innerHTML = `${ic("phone")}<span><b class="tc-l">Hotline: </b>${C.phone}</span>`;
   set("#machine-select", machineOptions(qs.get("may") || qs.get("id") || "")); // ?may= from "Hỏi giá" on another page, ?id= on a machine page
   $$("a[data-zalo]:not([href])").forEach((a) => { a.href = zalo; });
 
@@ -58,9 +58,23 @@
   if ($("#hero-zalo")) $("#hero-zalo").insertAdjacentHTML("afterbegin", ic("message"));
   if ($("#yt-link")) $("#yt-link").href = C.youtube;
 
-  // hero (client C2-6a, C2-26): five studio shots in an even honeycomb; the 2-colour machine sits in the middle of the top row
-  set("#comb", [["s-m1-roll", 952, 1100], ["s-m2", 953, 1100], ["s-m1-paper", 952, 1100], ["s-dye", 953, 1100], ["s-shaft", 953, 1100]]
-    .map(([f, w, h], i) => `<span class="hc hc-${i + 1}" style="--d:${i}"><span>${img(f, w, h, "", false)}</span></span>`).join(""));
+  // hero (client C2-6a, C2-26; user 06/12): five studio shots on a pointy-top hex lattice (step 1, rows .866 apart) in an
+  // uneven 2-2-1 cluster; small hexes fill the free points next to it on the same lattice at a third of the step
+  {
+    const W = 2.5, H = 2.887, Y = .866, pos = (x, y, w) => `left:${(x - w / 2) / W * 100}%;top:${(y - w * .577) / H * 100}%;width:${w / W * 100}%`;
+    const shots = [["s-m1-roll", 952], ["s-m2", 953], ["s-m1-paper", 952], ["s-dye", 953], ["s-shaft", 953]];
+    const cells = [[0, 0], [0, 1], [1, 0], [1, 1], [2, 1]].map(([r, c]) => [c + (r % 2) / 2 + .5, r * Y + .577]);
+    let html = cells.map(([x, y], i) => `<span class="hc hc-${i + 1}" style="${pos(x, y, .97)};--d:${i}"><span>${img(shots[i][0], shots[i][1], 1100, "", false)}</span></span>`).join("");
+    const mix = "gwgnogwgrgnwo", s = .3; let n = 0; // one colour per free point, in lattice order: w white, g grey, n navy, r red, o empty
+    for (let j = 0; j <= 10; j++) for (let i = -2; i <= 8; i++) {
+      const x = .5 + i / 3 + (j % 2) / 6, y = .577 + j * Y / 3;
+      const d = Math.min(...cells.map(([cx, cy]) => Math.hypot(cx - x, cy - y))), free = d > .6 && d < 1.1; // .577 touches a photo's tip, .667 clears; hug the cluster
+      if (!free || x < s / 2 || x > W - s / 2 || y < s * .577 || y > H - s * .577) continue;
+      const k = mix[n++] || "g";
+      if (k !== "o") html += `<span class="hx hx-${k}" style="${pos(x, y, s - .03)};--d:${5 + (i + j) % 5}"></span>`;
+    }
+    set("#comb", html);
+  }
 
   // about (client C2-10b–d, 05/12): the company's own wording
   set("#about", `<p><strong>${esc(C.fullName.toUpperCase())} (DAMECO)</strong> được thành lập với định hướng: cung cấp các giải pháp công nghệ, thiết bị và chế tạo máy để đáp ứng yêu cầu phát triển của ngành cơ khí trong nước, đồng thời từng bước nâng cao công nghệ chế tạo máy tại Việt Nam, thay thế các sản phẩm nhập ngoại và xuất khẩu đi các nước.</p>

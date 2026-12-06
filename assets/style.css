@@ -50,7 +50,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .logo svg,.foot-logo svg{display:block;height:auto}
 .foot-logo svg{width:100%}
 .nav{display:flex;gap:24px;margin-left:auto}
-.nav a{font-weight:600;font-size:15px;text-decoration:none;padding:6px 0;background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.nav a{white-space:nowrap;font-weight:600;font-size:15px;text-decoration:none;padding:6px 0;background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-repeat;transition:background-size .25s}
 .nav a:hover,.nav a.is-on{background-size:100% 2px}
 
 /* hero */
@@ -64,19 +64,15 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hero-btns{grid-area:call;margin-top:28px}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 
-/* hero: five cells of one size in an even honeycomb, three over two (client C2-6a, C2-26), the client's studio shots,
-   padded at build time to the cell's shape. Pointy-top hexes W wide, H = 1.1547W, gap g on every edge:
-   columns step W + g, the second row sits (W + g)/2 across and 0.75H + 0.866g down (W = 100, g = 4: box 308 × 205.5) */
-.comb{grid-area:comb;position:relative;width:100%;aspect-ratio:308/205.54;align-self:center}
-.hc{position:absolute;width:32.47%;height:56.18%;clip-path:var(--hex-point);background:#cdcdcd;animation:pop .7s calc(var(--d) * 110ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
+/* hero: the client's studio shots on a pointy-top hex lattice, three uneven rows (client C2-6a, C2-26; user 06/12),
+   padded at build time to the cell's shape; app.js places them and fills free lattice points with small hexes */
+.comb{grid-area:comb;position:relative;width:100%;aspect-ratio:2.5/2.887;align-self:center}
+.hc,.hx{position:absolute;aspect-ratio:.866/1;clip-path:var(--hex-point);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
+.hc{background:#cdcdcd}
 .hc>span{position:absolute;inset:0;overflow:hidden}
 .hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hc:hover img{transform:scale(1.04)}
-.hc-1{left:0;top:0}
-.hc-2{left:33.77%;top:0}
-.hc-3{left:67.53%;top:0}
-.hc-4{left:16.88%;top:43.82%}
-.hc-5{left:50.65%;top:43.82%}
+.hx-w{background:var(--card)} .hx-g{background:var(--rule)} .hx-n{background:var(--navy)} .hx-r{background:var(--red)}
 .hc-5 img{mix-blend-mode:multiply} /* the roller was shot on white: multiply puts it on the machines' grey */
 
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
@@ -170,8 +166,17 @@ img.lb{transform:scale(1.28)}
 #toast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;transition:.3s;pointer-events:none;max-width:calc(100% - 32px)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+.tc-l{font-weight:inherit}
+.top-call{flex:none;white-space:nowrap} /* never squeeze the number onto two lines */
+@media (max-width:1279px){.tc-l{display:none}} /* user 06/12: the number alone is enough on smaller screens */
+@media (min-width:901px) and (max-width:1279px){.logo-name{display:none}} /* client C2-3a: the name sits beside the logo only where the full menu leaves room */
+@media (max-width:720px){
+  .top-call{width:48px;padding:0}
+  .top-call>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 @media (max-width:1100px){
-  .nav{gap:16px}
+  .nav{gap:14px}
+  .top-row{gap:20px}
   .mx{column-gap:24px}
 }
 @media (max-width:900px){
@@ -195,10 +200,9 @@ img.lb{transform:scale(1.28)}
   body{font-size:16.5px}
   .logo{gap:8px;flex:0 1 auto;min-width:0}
   .logo svg{width:84px}
-  @media (max-width:359px){.logo svg{width:70px}}
+  @media (max-width:359px){.logo-name{display:none}} /* C2-3a: no room for the name beside the logo */
   .logo-name{font-size:9.5px;letter-spacing:.02em;padding-left:8px}
-  .top-call{width:48px;padding:0}
-  .top-call span,.mm-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .mm-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .mm-btn{margin-left:0;padding:0 13px}
   .checks li{font-size:16.5px}
   .mx{gap:16px 14px}
