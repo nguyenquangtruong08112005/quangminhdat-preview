@@ -73,7 +73,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hc:hover img{transform:scale(1.04)}
 .hx-w{background:var(--card)} .hx-g{background:var(--rule)} .hx-n{background:var(--navy)} .hx-r{background:var(--red)}
-.hc-5 img{mix-blend-mode:multiply} /* the roller was shot on white: multiply puts it on the machines' grey */
+.hc-5 img{mix-blend-mode:multiply;scale:-1 1} /* the roller points down toward the buttons */ /* the roller was shot on white: multiply puts it on the machines' grey */
 
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 
