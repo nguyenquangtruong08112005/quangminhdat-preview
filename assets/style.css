@@ -1,8 +1,8 @@
 /* Option 8 · "Tổ ong": the client's S9 banner style, done with restraint. Light grey ground, official navy #293189,
-   red #ED1F24 for actions, one warm accent (yellow) only for the phone. Be Vietnam Pro 900 uppercase headings. */
+   red #ED1F24 for actions, no yellow in the UI (user 07/12: it is not a brand colour); pale yellow only marks draft notes. Be Vietnam Pro 900 uppercase headings. */
 :root{
   --bg:#edf1fb; --bg-2:#e0e7f8; --card:#fff; --ink:#151a3d; --sub:#4f5571; --rule:#cdd6ee; /* greys tinted toward the header blue (user 06/12, option B) */
-  --navy:#293189; --navy-d:#1d2366; --red:#ed1f24; --red-btn:#d7141a; --red-d:#b30f14; --yl:#ffc20e;
+  --navy:#293189; --navy-d:#1d2366; --red:#ed1f24; --red-btn:#d7141a; --red-d:#b30f14;
   --lg-red:#ed1f24; --lg-blue:#293189;
   --font:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
   --hex-flat:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
@@ -37,8 +37,6 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .link{color:var(--navy);font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:color .2s,background-size .3s}
 .link:hover{color:var(--red-btn);background-size:100% 2.5px}
-.link.light{color:var(--yl)}
-.link.light:hover{color:#fff}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-btn);margin-bottom:12px}
 
 /* header */
@@ -371,7 +369,7 @@ main .rv.in{opacity:1;translate:none}
 .steps.go .step::after{transform:none}
 .step-n{position:relative;z-index:1;display:grid;place-items:center;width:62px;height:70px;margin-bottom:10px;clip-path:var(--hex-point);background:var(--navy);color:#fff;transition:background-color .3s calc(var(--n) * .45s)}
 .step-n svg{width:26px;height:26px}
-.step:last-child .step-n{background:var(--yl);color:var(--navy)}
+.step:last-child .step-n{background:var(--red-btn)}
 .step-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red-d)}
 .step p{max-width:30ch}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -455,6 +453,10 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 .mc-spec i{width:4px;height:4px;border-radius:50%;background:var(--rule)}
 .mc-more{justify-self:start;margin-top:auto;font-size:14.5px;font-weight:700;color:var(--navy);background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .25s,color .25s}
 .mc:hover .mc-more{background-size:100% 2px;color:var(--red-btn)}
+/* cards in one row share their row tracks (user 07/12), so titles, spec lines and links line up whatever the text length */
+.mc,.posts .post{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.mc-body,.posts .pc-body{grid-row:2/span 3;grid-template-rows:subgrid}
+.mc-more{align-self:end} .mc-spec{align-self:start}
 
 /* the 4 corner buttons are 70px wide: keep page content clear of them wherever they show */
 @media (min-width:901px){.wrap{width:min(100% - 176px,1240px)}}
@@ -480,12 +482,12 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 .sh-pic{position:relative;display:block;aspect-ratio:1/1}
 .sh-name{font-weight:800;font-size:17px;line-height:1.3;color:var(--navy)}
 .sh-go{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:var(--red-btn)}
-.sh:hover{background:#fff8dc}
+.sh:hover{background:var(--bg)}
 .sh:hover img.cut{transform:translate(calc(-50% + var(--dx,0%)),-50%) scale(1.03)}
 .sh-cta{align-content:center;gap:14px;background:var(--navy);color:#fff}
 .sh-cta b{font-size:clamp(20px,1.8vw,24px);font-weight:900;line-height:1.2;text-transform:uppercase}
 .sh-cta span:not(.sh-go){color:#cfd3f0;font-size:15.5px}
-.sh-cta .sh-go{color:var(--yl)}
+.sh-cta .sh-go{color:#fff}
 .sh-cta:hover{background:var(--navy-d)}
 
 /* products filters (user 06/12): one row of toggle chips, no search; phones get short, sticky group chips */
