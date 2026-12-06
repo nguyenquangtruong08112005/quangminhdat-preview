@@ -1,7 +1,7 @@
 /* Option 8 · "Tổ ong": the client's S9 banner style, done with restraint. Light grey ground, official navy #293189,
    red #ED1F24 for actions, one warm accent (yellow) only for the phone. Be Vietnam Pro 900 uppercase headings. */
 :root{
-  --bg:#eceef3; --bg-2:#e1e4ec; --card:#fff; --ink:#151a3d; --sub:#4f5571; --rule:#d3d7e2;
+  --bg:#edf1fb; --bg-2:#e0e7f8; --card:#fff; --ink:#151a3d; --sub:#4f5571; --rule:#cdd6ee; /* greys tinted toward the header blue (user 06/12, option B) */
   --navy:#293189; --navy-d:#1d2366; --red:#ed1f24; --red-btn:#d7141a; --red-d:#b30f14; --yl:#ffc20e;
   --lg-red:#ed1f24; --lg-blue:#293189;
   --font:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
@@ -259,7 +259,8 @@ main .rv.in{opacity:1;translate:none}
 .fab a:hover{transform:translateY(-2px)}
 .fab a{width:52px}
 .fab svg{width:22px;height:22px}
-.fab-zalo,.fab-fb,.fab-yt{background:var(--card);color:var(--navy);box-shadow:0 6px 18px rgba(21,26,61,.16),inset 0 0 0 1.5px var(--rule)} /* user 06/12: calmer first screen, only the call button is red */
+.fab .fab-zalo,.fab .fab-fb,.fab .fab-yt{background:var(--card);box-shadow:0 6px 18px rgba(21,26,61,.16),inset 0 0 0 1.5px var(--rule)} /* user 06/12: white buttons, icons keep their brand colour */
+.fab .fab-zalo{color:#0068ff}.fab .fab-fb{color:#1877f2}.fab .fab-yt{color:#f00} /* .fab a sets white, so these need the .fab prefix */
 .fab-zalo{font-size:13px}
 .fab-call{background:var(--red-btn);animation:ring 2s infinite}
 .fab-yt svg{fill:currentColor;stroke:none;margin-left:3px}
