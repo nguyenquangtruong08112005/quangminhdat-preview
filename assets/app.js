@@ -27,7 +27,7 @@
   $$("a[data-zalo]:not([href])").forEach((a) => { a.href = zalo; });
 
   const q = encodeURIComponent(C.address);
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  const mapUrl = C.mapLink; // client R3-17: the company's own Maps listing
   set("#contact-facts", [
     `<li class="facts-name">${ic("phone")}<span>Hotline: <a href="${tel}">${C.phone}</a></span></li>`, // client C2-15: the name is now the heading
     `<li>${ic("pin")}<span>${esc(C.address)}</span><a class="link" href="${mapUrl}" target="_blank" rel="noopener">Chỉ đường</a></li>`,
@@ -42,7 +42,7 @@
     <ul><li>${ic("clock")}<span>${esc(C.hours)}</span></li><li>${ic("message")}<a href="${zalo}" target="_blank" rel="noopener" data-zalo="">Nhắn Zalo để được tư vấn</a></li></ul>`);
   set("#foot-name", esc(C.fullName));
   set("#foot-contact", `<li>${ic("pin")}<span>${esc(C.address)}</span></li><li>${ic("phone")}<a href="${tel}">${C.phone}</a></li>`);
-  set("#foot-map", `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&output=embed"></iframe><a class="foot-dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">${ic("map")}Chỉ đường đến xưởng</a>`);
+  set("#foot-map", `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(C.mapPlace)}&ftid=${C.mapFtid}&output=embed"></iframe><a class="foot-dir" target="_blank" rel="noopener" href="${mapUrl}">${ic("map")}Chỉ đường đến xưởng</a>`);
   set("#foot-bottom", `© ${new Date().getFullYear()} ${esc(C.fullName)} · Bản demo giao diện, số liệu mẫu. · <a href="tuyen-dung.html">Tuyển dụng</a> · <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>`);
   set("#pp-email", `<a href="mailto:${C.email}">${esc(C.email)}</a>`);
   // corner buttons (client R1-14): Zalo, Facebook, phone, YouTube; phones get the bottom bar instead
@@ -79,8 +79,8 @@
 
   // about (client C2-10b–d, 05/12): the company's own wording
   set("#about", `<p><strong>${esc(C.fullName.toUpperCase())} (DAMECO)</strong> được thành lập với định hướng: cung cấp các giải pháp công nghệ, thiết bị và chế tạo máy để đáp ứng yêu cầu phát triển của ngành cơ khí trong nước, đồng thời từng bước nâng cao công nghệ chế tạo máy tại Việt Nam, thay thế các sản phẩm nhập ngoại và xuất khẩu đi các nước.</p>
-    <p>Thế mạnh của công ty là máy in Flexo khăn lạnh, khăn ướt. Có thể đáp ứng theo nhu cầu mẫu cần in hoặc số lượng theo nhu cầu của khách hàng: số màu, khổ in và bộ phận đi kèm.</p>
-    <p>Ngoài ra, chúng tôi sản xuất phụ tùng ngành in ấn theo yêu cầu, cung cấp các linh kiện, phụ tùng thay thế cho sản phẩm.</p>`);
+    <p>Thế mạnh của công ty là máy in Flexo, trục đồng từ 1 đến 4 màu (khăn ướt, túi bánh mì, túi chống ẩm…). Có thể đáp ứng chế tạo máy móc theo yêu cầu in ấn của khách hàng về số màu in, khổ in và các bộ phận đi kèm.</p>
+    <p>Ngoài ra, chúng tôi còn cung cấp linh kiện, phụ tùng máy móc thay thế trong ngành in ấn.</p>`);
 
   const byId = (id) => D.machines.find((m) => m.id === id);
   const part = (id) => D.parts.find((p) => p.id === id);
@@ -97,11 +97,13 @@
       </div>
     </article>`;
   // featured (client C2-11a + R2-05): one machine per group the client named (khăn ướt, nilon, nhuộm nền) plus one of ours, 4 for the grid
-  set("#feat", [...new Set([qs.get("may"), "flexo-2-mau-ban-tu-dong", "flexo-1-mau-tui-nilon", "may-nhuom-nen-giay-650", "flexo-1-mau-ban-tu-dong"])].map(byId).filter(Boolean).slice(0, 4).map((m) => mcard(m)).join("")); // the thank-you page puts the machine asked about first
+  const breadCard = `<article class="mc"><div class="mc-pic mc-clip">${window.L.img("K6Akm9JhRN0", "")}</div><div class="mc-body"><h3><a class="mc-link" href="san-pham.html?nhom=tui-banh-mi">Máy in túi bánh mì, bao đũa</a></h3><p class="mc-spec">Túi bánh mì<i aria-hidden="true"></i>Bao đũa<i aria-hidden="true"></i>Bao tăm</p><span class="mc-more" aria-hidden="true">Xem chi tiết</span></div></article>`;
+  const feat = [...new Set([qs.get("may"), "flexo-2-mau-ban-tu-dong", "flexo-1-mau-350-nilon", "may-nhuom-nen-giay-650"])].map(byId).filter(Boolean);
+  set("#feat", feat.slice(0, 3).map((m) => mcard(m)).join("") + (feat.length > 3 ? mcard(feat[3]) : breadCard)); // the thank-you page puts the machine asked about first
 
   // product groups (client R2-02): an index list, one icon style for every row, no mixed photos
-  const groupRows = [...D.categories, { ...PARTS_CAT, icon: "gears", kw: "Trục phim in, dao gạt mực, băng keo dán bản" }];
-  set("#cats", groupRows.map((c) => `<a class="gi" href="san-pham.html?nhom=${c.id}"><span class="gi-ic">${ic(c.icon)}</span><span class="gi-t"><b>${esc(c.name)}</b><span>${esc(c.kw)}</span></span><span class="gi-n" aria-hidden="true"></span></a>`).join(""));
+  const groupRows = [...D.categories, { ...PARTS_CAT, icon: "gears", kw: "Trục phim in, dao gạt mực, băng keo dán bản…" }];
+  set("#cats", groupRows.map((c) => `<a class="gi" href="san-pham.html?nhom=${c.id}"><span class="gi-ic">${ic(c.icon)}</span><span class="gi-t"><b>${esc(c.name)}</b></span><span class="gi-n" aria-hidden="true"></span></a>`).join(""));
 
   // workshop machines (client R2-06): one connected sheet, every cell opens its machine page; the last cell is the made-to-order offer
   set("#mx", D.machines.map((m) => `<a class="sh" href="${mLink(m)}"><span class="sh-pic">${photo(m.photos[0], m.name)}</span><span class="sh-name">${esc(m.name)}</span><span class="sh-go">Xem máy</span></a>`).join("")
@@ -113,10 +115,11 @@
   // buying process: the client asked for it; the steps are a draft until the company confirms them
   // shown as one flow: hexagon nodes on a line that fills in when the list scrolls into view
   set("#steps", [
-    ["message", "Gửi mẫu sản phẩm", "Quý khách gửi ảnh hoặc mẫu sản phẩm cần in, số màu và khổ in qua Zalo hoặc form báo giá."],
+    ["message", "Gửi mẫu sản phẩm", "Quý khách gửi ảnh hoặc mẫu sản phẩm cần in, số màu và khổ in qua Zalo, hoặc gửi trực tiếp sản phẩm mẫu đến công ty."],
     ["receipt", "Tư vấn, báo giá", "Bộ phận kỹ thuật tư vấn cấu hình máy phù hợp và gửi báo giá đến quý khách."],
     ["play", "Tư vấn và sắp xếp lịch xem máy", "Hỗ trợ khách hàng xem máy vận hành tùy theo tiến độ sản xuất và bàn giao."],
-    ["factory", "Chế tạo, lắp đặt", "Chế tạo, giao máy, lắp đặt và hướng dẫn công nhân vận hành."],
+    ["ruler", "Thiết kế bản vẽ kỹ thuật", "Bộ phận kỹ thuật thiết kế bản vẽ theo mẫu sản phẩm của quý khách, sau đó chế tạo, lắp đặt và chạy thử máy."],
+    ["check", "Bàn giao, hướng dẫn vận hành", "Bàn giao máy, hướng dẫn vận hành, sử dụng máy và nghiệm thu sản phẩm cùng quý khách."],
   ].map(([i, t, d], n) => `<li class="step" style="--n:${n}"><span class="step-n">${ic(i)}</span><span class="step-k">Bước ${n + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join(""));
 
   // why choose us: the company's words (meeting 26/11, client C2-17b–d 05/12); no numbers sold, no claims beyond that

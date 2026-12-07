@@ -12,6 +12,8 @@ window.DAMECO = {
     founded: 2020,
     taxCode: "0316103146",
     address: "167 Hương lộ 11, Ấp 27, Xã Bình Chánh, TP. Hồ Chí Minh",
+    mapLink: "https://maps.app.goo.gl/BKVVk3R9g1Hog8ACA",
+    mapPlace: "CTY TNHH CƠ ĐIỆN TỬ QUANG MINH ĐẠT, Bình Chánh, Hồ Chí Minh", mapFtid: "0x317533bccb4b737f:0x3466a9064d9b3acc",
     youtube: "https://www.youtube.com/@ctydameco696",
     facebook: "https://www.facebook.com/dai.dotrong.54",
   },
@@ -53,10 +55,10 @@ window.DAMECO = {
   // kw: what each group prints, from the client's keyword list (02/12)
   categories: [
     { id: "khan-lanh", name: "Máy in khăn lạnh – khăn ướt", short: "Khăn lạnh / khăn ướt", icon: "wipes", kw: "Khăn lạnh, khăn ướt, khăn khô" },
-    { id: "tui-nilon", name: "Máy in túi nilon PE, PP", short: "Túi nilon PE / PP", icon: "bag", kw: "Túi nilon PE, PP, túi chống ẩm" },
+    { id: "tui-nilon", name: "Máy in túi nilon PE, PP, PVC", short: "Túi nilon PE / PP / PVC", icon: "bag", kw: "Túi nilon PE, PP, PVC" },
     { id: "tui-banh-mi", name: "Máy in túi bánh mì – bao đũa", short: "Túi bánh mì, bao đũa", icon: "baguette", kw: "Túi bánh mì, bao đũa, bao tăm" },
-    { id: "mang-ly", name: "Máy in màng ép miệng ly", short: "Màng ép miệng ly", icon: "cup-sealed", kw: "Màng ép miệng ly trà sữa, màng BOPP, PE, OPP" },
-    { id: "giay-vai", name: "Máy in giấy, vải không dệt", short: "Giấy, vải không dệt", icon: "fabric-roll", kw: "Túi giấy, túi vải không dệt" },
+    { id: "mang-ly", name: "Máy in màng ép miệng ly", short: "Màng ép miệng ly", icon: "cup-sealed", kw: "Màng ép miệng ly trà sữa" },
+    { id: "giay-vai", name: "Máy in giấy, vải không dệt", short: "Giấy, vải không dệt", icon: "fabric-roll", kw: "Túi giấy, vải không dệt, túi chống ẩm, nhuộm nền giấy" },
   ],
   // Round 2 (client, 03/12): only the machines in the company's Drive folder; old machines without specs are gone.
   // photos: [file, width, height, body centre as % of width] (centre measured so the machine body, not the image, sits in the middle).
@@ -70,7 +72,7 @@ window.DAMECO = {
     // group not confirmed: the folder name gives no product; khăn lạnh is the company's main line
     { id: "flexo-1-mau-kho-350", name: "Máy in Flexo 1 màu bán tự động khổ 350 mm", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 350, speed: null,
       photos: [["m1-350", 985, 1400, 54.5], ["m1-350-front", 998, 1400, 52.6]] },
-    { id: "flexo-1-mau-tui-nilon", video: "nG3b7SPdodk", name: "Máy in Flexo 1 màu in túi nilon", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Bán tự động", width: null, speed: null,
+    { id: "flexo-1-mau-tui-nilon", hidden: true, video: "nG3b7SPdodk", name: "Máy in Flexo 1 màu in túi nilon", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Bán tự động", width: null, speed: null,
       photos: [["m1-nilon", 949, 1400, 53.8]] },
     { id: "flexo-1-mau-350-nilon", video: "wSydUGxZWQU", name: "Máy in Flexo 1 màu khổ 350 mm in túi nilon", cat: "tui-nilon", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 350, speed: null,
       photos: [["m1-350-nilon", 1015, 1184, 59.1]] },
@@ -83,19 +85,13 @@ window.DAMECO = {
   // channel clips of the machine types the company makes now (the 7 Drive folders: 1–2 colour Flexo for khăn lạnh/ướt and túi nilon,
   // the nhuộm nền machine), checked against the channel feed 07/12/2026. Matched by title only; id = the title names that exact machine.
   // Order: machine-linked clips first, then newest first.
-  videos: [
+  videos: [ // R3-14 (07/12): one clip per machine type, no repeats of the 2-colour machines
     { video: "wSydUGxZWQU", title: "Máy in Flexo 1 màu khổ 350 mm in túi nilon", cat: "tui-nilon", id: "flexo-1-mau-350-nilon" },
-    { video: "nG3b7SPdodk", title: "Máy in Flexo 1 màu in túi nilon", cat: "tui-nilon", id: "flexo-1-mau-tui-nilon" },
     { video: "uRwdKGs2Lbc", title: "Máy in Flexo 1 màu và 2 màu bán tự động", cat: "khan-lanh", id: "flexo-2-mau-ban-tu-dong" },
     { video: "Dz1vb2VGdlU", title: "Nhuộm nền decal, giấy bằng mực nước", cat: "giay-vai", id: "may-nhuom-nen-giay-650" },
-    { video: "fX8Qp_qdNQk", title: "Máy in Flexo 2 màu in màng PE, PP, giấy", cat: "tui-nilon" },
-    { video: "P2dr-ehfIIQ", title: "Máy in Flexo 1 màu túi nilon khổ 800 mm", cat: "tui-nilon" },
-    { video: "jO0wVInxreo", title: "Máy in khăn lạnh 2 màu", cat: "khan-lanh" },
     { video: "Df3gt2rChbw", title: "Máy in Flexo 2 màu in khăn lạnh", cat: "khan-lanh" },
-    { video: "WWNcTV877OE", title: "Máy in khăn ướt 2 màu", cat: "khan-lanh" },
-    { video: "-m8XE3yv6IE", title: "Máy in Flexo túi PE, PP 2 màu khổ 500 mm", cat: "tui-nilon" },
+    { video: "fX8Qp_qdNQk", title: "Máy in Flexo 2 màu in màng PE, PP, giấy", cat: "tui-nilon" },
     { video: "x_SBAmoq2ro", title: "Máy in Flexo 1 màu khăn lạnh tự động", cat: "khan-lanh" },
-    { video: "PcAxmCDHRiQ", title: "Máy in Flexo 2 màu in khăn lạnh, giấy, vải, túi nilon", cat: "khan-lanh" },
   ],
   // older models, shown only on product groups with no current machine (túi bánh mì, màng ly), as proof of work
   otherVideos: [

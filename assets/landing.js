@@ -2,6 +2,7 @@
 // Needs assets/data.js (window.DAMECO) and assets/icons.js (icon, damecoLogo) loaded first.
 (function () {
   const D = window.DAMECO, C = D.company;
+  D.machines = D.machines.filter((m) => !m.hidden); // client R3-15: a machine can be hidden without deleting its data
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
