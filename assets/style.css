@@ -64,14 +64,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* hero: the client's studio shots on a pointy-top hex lattice, three uneven rows (client C2-6a, C2-26; user 06/12),
    padded at build time to the cell's shape; app.js places them and fills free lattice points with small hexes */
-.comb{grid-area:comb;position:relative;width:min(100% + 64px,(100svh - 150px) * .866);aspect-ratio:2.5/2.887;align-self:center;justify-self:center} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
+.comb{grid-area:comb;position:relative;width:min(100% + 64px,(100svh - 150px) * 1.039);aspect-ratio:3/2.887;align-self:center;justify-self:center} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
 .hc,.hx{position:absolute;aspect-ratio:.866/1;clip-path:var(--hex-point);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
 .hc{background:#cdcdcd}
 .hc>span{position:absolute;inset:0;overflow:hidden}
 .hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hc:hover img{transform:scale(1.04)}
 .hx-w{background:var(--card)} .hx-g{background:var(--rule)}
-.hc-5 img{mix-blend-mode:multiply;scale:-1 1} /* the roller points down toward the buttons */ /* the roller was shot on white: multiply puts it on the machines' grey */
 
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 
@@ -84,9 +83,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* sections */
 .sec{padding-block:clamp(64px,8vw,112px)}
 .sec.tint{background:var(--bg-2)}
-.sec-head{max-width:780px;margin-bottom:clamp(32px,4vw,56px)}
+.sec-head{max-width:none;margin-bottom:clamp(32px,4vw,56px)}
 .sec-head.row{max-width:none;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-h2{font:900 clamp(36px,4.4vw,64px)/1.05 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em}
+h2{font:900 clamp(24px,2.4vw,34px)/1.15 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em}
 .sub{font-size:18px;color:var(--sub);max-width:58ch;margin-top:16px}
 
 /* machines: pointy-top cells for portrait machines; the middle column sits half a step lower, like a comb */
@@ -113,19 +112,14 @@ h2{font:900 clamp(36px,4.4vw,64px)/1.05 var(--font);text-transform:uppercase;col
 .part p{color:var(--sub);font-size:16px;margin:6px 0 12px}
 
 /* workshop */
-.xuong{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.xuong{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
 .ph{margin:0;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .ph:hover img{transform:scale(1.025)}
 .ph.wide{border-radius:12px;aspect-ratio:16/9}
 /* about block: a tall workshop photo with one machine on white across its corner (client C2-10, C2-25); the ring is the section colour */
-.xuong-photos{position:relative;padding-bottom:6%}
-.ab-photo{width:70%;aspect-ratio:4/5;border-radius:12px}
-.ab-photo img{object-position:50% 40%}
-.ab-inset{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:4/5;margin:0;background:#fff;border:8px solid var(--bg-2);border-radius:20px;display:grid;place-items:center;overflow:hidden}
-.sec:not(.tint) .ab-inset{border-color:var(--bg)}
-.ab-inset img{width:74%;height:86%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(21,26,61,.22));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.ab-inset:hover img{transform:translateY(-4px) scale(1.03)}
+.ab-photo{aspect-ratio:3/4;border-radius:12px;margin:0}
+.about strong{font-size:1.1em;font-weight:800;color:inherit}
 .facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .facts li{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .facts li svg{margin-top:4px;color:var(--red-btn)}
@@ -213,7 +207,7 @@ img.lb{transform:scale(1.28)}
   .chips span{font-size:12.5px;padding:3px 9px}
   .part{grid-template-columns:84px minmax(0,1fr);gap:14px}
   .part-hex{width:84px}
-  .ab-inset{border-width:5px;border-radius:16px}
+  
   .vids{grid-template-columns:minmax(0,1fr)}
   .facts .facts-btns .btn{flex:1 1 100%}
 }
@@ -283,7 +277,8 @@ main .rv.in{opacity:1;translate:none}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
 .nav .dd-menu a{padding:10px 12px;border-radius:8px;background:none;font-weight:600}
 .nav .dd-menu a:hover{background:var(--bg);color:var(--navy)}
-.h2-sm{font-size:clamp(28px,3vw,42px)}
+.h2-sm{font-size:clamp(20px,1.7vw,24px)}
+.sec-head>p{max-width:62ch}
 .about{display:grid;gap:14px;margin-top:18px;color:var(--sub);font-size:17.5px;max-width:60ch}
 .facts .facts-name{font-weight:800;color:var(--navy)}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -307,7 +302,7 @@ main .rv.in{opacity:1;translate:none}
 .cat-body b{font-size:17.5px;line-height:1.3;color:var(--navy)}
 .cat-body span{font-size:14.5px;color:var(--sub)}
 .page-head{padding-block:clamp(32px,4vw,56px) 8px;background:var(--comb-bg) right -28px top/56px 100px,var(--bg)}
-.page-head h1{font:900 clamp(40px,5vw,72px)/1.02 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em}
+.page-head h1{font:900 clamp(28px,2.8vw,40px)/1.1 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em}
 .crumbs{font-size:14.5px;color:var(--sub);margin-bottom:10px}
 .crumbs a{color:var(--navy);font-weight:600}
 .prod-sec{padding-top:clamp(28px,3vw,40px)}
@@ -353,7 +348,7 @@ main .rv.in{opacity:1;translate:none}
 .consent{font-size:14px;color:var(--sub)}
 .consent a{color:var(--navy);font-weight:600}
 .page-head .sub{margin-top:12px}
-.page-head h1.long{font-size:clamp(30px,3.6vw,50px);line-height:1.12;text-transform:none;letter-spacing:-.01em;max-width:26ch}
+.page-head h1.long{font-size:clamp(24px,2.4vw,34px);line-height:1.12;text-transform:none;letter-spacing:-.01em;max-width:26ch}
 .md-head{padding-bottom:0}
 .why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .why li{background:var(--card);border-radius:12px;padding:24px;display:grid;gap:8px;align-content:start}
@@ -399,7 +394,7 @@ main .rv.in{opacity:1;translate:none}
 .md{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .md-info{display:grid;gap:14px}
 .md-info .eyebrow{margin-bottom:0}
-.md-info h1{font:900 clamp(30px,3.4vw,46px)/1.08 var(--font);color:var(--navy);text-transform:uppercase;letter-spacing:-.01em}
+.md-info h1{font:900 clamp(24px,2.4vw,34px)/1.15 var(--font);color:var(--navy);text-transform:uppercase;letter-spacing:-.01em}
 .md-info .chips{justify-content:flex-start}
 .md-lead{color:var(--sub)}
 .md-price{font-size:20px;font-weight:600}
@@ -596,9 +591,10 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 }
 
 /* FAQ (client C2-14): heading column on the left stays in view, an exclusive accordion on the right */
-.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
 .faq-head{position:sticky;top:100px}
 .faq-head .sec-head{margin-bottom:24px}
+.faq-head h2{font-size:clamp(24px,2.1vw,30px)} /* R3-06: one line beside the questions */
 .faq-ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;font-weight:600;color:var(--sub)}
 .faq{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .faq details{background:transparent;border:1px solid var(--rule);border-radius:12px;transition:background-color .3s,border-color .3s}
@@ -625,7 +621,7 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 .done{padding-block:clamp(28px,4vw,56px);background:var(--comb-bg) right -28px top/56px 100px,var(--bg)}
 .done-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4vw,64px)}
 .done-txt{display:grid;gap:18px;justify-items:start}
-.done h1{font:900 clamp(34px,4vw,58px)/1.06 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em}
+.done h1{font:900 clamp(28px,3vw,40px)/1.1 var(--font);text-transform:uppercase;color:var(--navy);letter-spacing:-.02em}
 .done-txt .sub{max-width:52ch;margin:0}
 .done-txt .note{margin:0}
 .done-facts{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:16px}

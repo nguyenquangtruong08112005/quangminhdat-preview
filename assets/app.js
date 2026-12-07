@@ -58,20 +58,21 @@
   if ($("#hero-zalo")) $("#hero-zalo").insertAdjacentHTML("afterbegin", ic("message"));
   if ($("#yt-link")) $("#yt-link").href = C.youtube;
 
-  // hero (client C2-6a, C2-26; user 06/12): five studio shots on a pointy-top hex lattice (step 1, rows .866 apart) in an
-  // uneven 2-2-1 cluster, mirrored (user 06/12) so it ends bottom left, next to the buttons; small hexes fill the free points next to it on the same lattice at a third of the step
+  // hero (client C2-6a, C2-26, R3-01): seven studio shots in an even flower on a pointy-top hex lattice (step 1, rows .866 apart),
+  // mirrored so it reads right to left; R3-01 kept the top two and the dyeing machine and filled the other four with the client's new shots.
+  // Small hexes fill the free points next to it on the same lattice at a third of the step.
   {
-    const W = 2.5, H = 2.887, Y = .866, pos = (x, y, w) => `left:${(W - x - w / 2) / W * 100}%;top:${(y - w * .577) / H * 100}%;width:${w / W * 100}%`;
-    const shots = [["s-m1-roll", 952], ["s-m2", 953], ["s-m1-paper", 952], ["s-dye", 953], ["s-shaft", 953]];
-    const cells = [[0, 0], [0, 1], [1, 0], [1, 1], [2, 1]].map(([r, c]) => [c + (r % 2) / 2 + .5, r * Y + .577]);
-    let html = cells.map(([x, y], i) => `<span class="hc hc-${i + 1}" style="${pos(x, y, .97)};--d:${i}"><span>${img(shots[i][0], shots[i][1], 1100, "", false)}</span></span>`).join("");
-    const mix = "gwgwogwgwgwgw", s = .3; let n = 0; // one tone per free point, in lattice order: w white, g grey, o empty (user 06/12: neutrals only, a calmer first screen)
-    for (let j = 0; j <= 10; j++) for (let i = -2; i <= 8; i++) {
+    const W = 3, H = 2.887, Y = .866, pos = (x, y, w) => `left:${(W - x - w / 2) / W * 100}%;top:${(y - w * .577) / H * 100}%;width:${w / W * 100}%`;
+    const shots = [["s-m1-roll", 952, 1100], ["s-m2", 953, 1100], ["s-dye", 953, 1100], ["s-r3-a", 378, 694], ["s-r3-b", 459, 662], ["s-r3-c", 426, 585], ["s-r3-d", 343, 787]];
+    const cells = [[0, 0], [0, 1], [1, 1], [1, 0], [1, -1], [2, 1], [2, 0]].map(([r, c]) => [c + (r % 2) / 2 + 1, r * Y + .577]); // [1,0] is the centre
+    let html = cells.map(([x, y], i) => `<span class="hc" style="${pos(x, y, .97)};--d:${i}"><span>${img(shots[i][0], shots[i][1], shots[i][2], "", false)}</span></span>`).join("");
+    const mix = "gwgwogwgwgwgwgw", s = .3; let n = 0; // one tone per free point, in lattice order: w white, g grey, o empty (user 06/12: neutrals only, a calmer first screen)
+    for (let j = 0; j <= 10; j++) for (let i = -2; i <= 10; i++) {
       const x = .5 + i / 3 + (j % 2) / 6, y = .577 + j * Y / 3;
       const d = Math.min(...cells.map(([cx, cy]) => Math.hypot(cx - x, cy - y))), free = d > .6 && d < 1.1; // .577 touches a photo's tip, .667 clears; hug the cluster
       if (!free || x < s / 2 || x > W - s / 2 || y < s * .577 || y > H - s * .577) continue;
       const k = mix[n++] || "g";
-      if (k !== "o") html += `<span class="hx hx-${k}" style="${pos(x, y, s - .03)};--d:${5 + (i + j) % 5}"></span>`;
+      if (k !== "o") html += `<span class="hx hx-${k}" style="${pos(x, y, s - .03)};--d:${7 + (i + j) % 5}"></span>`;
     }
     set("#comb", html);
   }

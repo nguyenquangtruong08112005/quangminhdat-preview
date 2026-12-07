@@ -56,7 +56,7 @@ window.DAMECO = {
     { id: "tui-nilon", name: "Máy in túi nilon PE, PP", short: "Túi nilon PE / PP", icon: "bag", kw: "Túi nilon PE, PP, túi chống ẩm" },
     { id: "tui-banh-mi", name: "Máy in túi bánh mì – bao đũa", short: "Túi bánh mì, bao đũa", icon: "baguette", kw: "Túi bánh mì, bao đũa, bao tăm" },
     { id: "mang-ly", name: "Máy in màng ép miệng ly", short: "Màng ép miệng ly", icon: "cup-sealed", kw: "Màng ép miệng ly trà sữa, màng BOPP, PE, OPP" },
-    { id: "giay-vai", name: "Máy in giấy, vải không dệt", short: "Giấy, vải không dệt", icon: "fabric-roll", kw: "Túi giấy, vải không dệt, nhuộm nền giấy" },
+    { id: "giay-vai", name: "Máy in giấy, vải không dệt", short: "Giấy, vải không dệt", icon: "fabric-roll", kw: "Túi giấy, túi vải không dệt" },
   ],
   // Round 2 (client, 03/12): only the machines in the company's Drive folder; old machines without specs are gone.
   // photos: [file, width, height, body centre as % of width] (centre measured so the machine body, not the image, sits in the middle).
