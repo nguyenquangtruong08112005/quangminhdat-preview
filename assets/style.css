@@ -153,7 +153,7 @@ img.lb{transform:scale(1.28)}
 
 /* footer */
 .foot{background:var(--ink);color:#c9cbd6;padding:40px 0}
-.foot-logo{width:150px;flex:none;display:grid;place-items:center;aspect-ratio:1;padding:14px;background:#fff;border:2px solid var(--red)} /* R4-02: the full-colour logo on a white square with a red frame, sharp corners (client 10/12) */
+.foot-logo{width:150px;flex:none;padding:10px 12px;background:#fff;border:2px solid var(--red)} /* R4-02: the full-colour logo on a white rectangle with a red frame, sharp corners (client 10/12) */
 #toast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;transition:.3s;pointer-events:none;max-width:calc(100% - 32px)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
