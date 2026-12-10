@@ -66,9 +66,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
    padded at build time to the cell's shape; app.js places them and fills free lattice points with small hexes */
 .comb{grid-area:comb;position:relative;width:min(100% + 64px,(100svh - 150px) * 1.039);aspect-ratio:3/2.887;align-self:center;justify-self:center} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
 .hc,.hx{position:absolute;aspect-ratio:.866/1;clip-path:var(--hex-point);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
-.hc{background:#cdcdcd}
-.hc>span{position:absolute;inset:0;overflow:hidden}
-.hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hc{background:linear-gradient(#c3c3c3,#b9b9b9)} /* R4-01: the photos' studio grey, so the whole machine shows inside the cell */
+.hc>span{position:absolute;inset:9% 5%;overflow:hidden}
+.hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hc:hover img{transform:scale(1.04)}
 .hx-w{background:var(--card)} .hx-g{background:var(--rule)}
 
@@ -119,7 +119,7 @@ h2{font:900 clamp(24px,2.4vw,34px)/1.15 var(--font);text-transform:uppercase;col
 .ph.wide{border-radius:12px;aspect-ratio:16/9}
 /* about block: a tall workshop photo with one machine on white across its corner (client C2-10, C2-25); the ring is the section colour */
 .ab-photo{aspect-ratio:3/4;border-radius:12px;margin:0}
-.about strong{font-size:1.1em;font-weight:800;color:inherit}
+.about strong{font-size:1.1em;font-weight:800;color:var(--navy)} /* R4-03 */
 .facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .facts li{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .facts li svg{margin-top:4px;color:var(--red-btn)}
@@ -153,8 +153,8 @@ img.lb{transform:scale(1.28)}
 .form .btn{width:100%}
 
 /* footer */
-.foot{background:var(--ink);color:#c9cbd6;padding:40px 0;--lg-blue:#ffffff}
-.foot-logo{width:130px;flex:none}
+.foot{background:var(--ink);color:#c9cbd6;padding:40px 0}
+.foot-logo{width:150px;flex:none;padding:10px 12px;background:#fff;border:2px solid var(--red);border-radius:12px} /* R4-02: the full-colour logo on white with a red frame, not the reversed one */
 #toast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;transition:.3s;pointer-events:none;max-width:calc(100% - 32px)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
