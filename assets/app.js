@@ -6,7 +6,8 @@
   const mLink = (m) => `may.html?id=${m.id}`;
   const ic = (n) => window.icon(n);
   const IMG = "assets/img/";
-  const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
+  const fit = (tag, [w, l, t]) => tag.replace("<img ", `<img class="fit" style="width:${w}%;left:${l}%;top:${t}%" `); // hero cells: place a photo by its measured machine outline
+const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
   const zaloBtn = (cls = "line", id = "") => `<a class="btn ${cls}" href="${zalo}" target="_blank" rel="noopener" data-zalo="${id}">${ic("message")}Nhắn Zalo</a>`;
   const chips = (list) => `<p class="chips">${list.filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join("")}</p>`;
   const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
@@ -63,9 +64,11 @@
   // Small hexes fill the free points next to it on the same lattice at a third of the step.
   {
     const W = 3, H = 2.887, Y = .866, pos = (x, y, w) => `left:${(W - x - w / 2) / W * 100}%;top:${(y - w * .577) / H * 100}%;width:${w / W * 100}%`;
-    const shots = [["s-m1-roll", 952, 1100], ["s-m2", 953, 1100], ["s-dye", 953, 1100], ["s-r3-a", 378, 694], ["s-r3-b", 459, 662], ["s-r3-c", 426, 585], ["s-r3-d", 343, 787]];
+    // R4-01 (redo 10/12): each photo is scaled and moved so its machine just touches the hex walls, centred; [width, left, top] in % of the cell,
+    // measured once from the machine outline against the studio grey (redo the numbers if a photo changes)
+    const shots = [["s-m1-roll", 952, 1100, [82.3, 12.8, 10.2]], ["s-m2", 953, 1100, [101.7, -7.5, -.6]], ["s-dye", 953, 1100, [99.1, .5, 1.6]], ["s-r3-a", 378, 694, [71, 13, -6.5]], ["s-r3-b", 459, 662, [73, 14.8, 6.2]], ["s-r3-c", 426, 585, [92, 2, -5.6]], ["s-r3-d", 343, 787, [73.7, 14.8, -30.1]]];
     const cells = [[0, 0], [0, 1], [1, 1], [1, 0], [1, -1], [2, 1], [2, 0]].map(([r, c]) => [c + (r % 2) / 2 + 1, r * Y + .577]); // [1,0] is the centre
-    let html = cells.map(([x, y], i) => `<span class="hc" style="${pos(x, y, .97)};--d:${i}"><span>${img(shots[i][0], shots[i][1], shots[i][2], "", false)}</span></span>`).join("");
+    let html = cells.map(([x, y], i) => `<span class="hc" style="${pos(x, y, .97)};--d:${i}"><span>${fit(img(shots[i][0], shots[i][1], shots[i][2], "", false), shots[i][3])}</span></span>`).join("");
     const mix = "gwgwogwgwgwgwgw", s = .3; let n = 0; // one tone per free point, in lattice order: w white, g grey, o empty (user 06/12: neutrals only, a calmer first screen)
     for (let j = 0; j <= 10; j++) for (let i = -2; i <= 10; i++) {
       const x = .5 + i / 3 + (j % 2) / 6, y = .577 + j * Y / 3;
@@ -77,8 +80,8 @@
     set("#comb", html);
   }
 
-  // about (client C2-10b–d, 05/12): the company's own wording
-  set("#about", `<p><strong>${esc(C.fullName.toUpperCase())} (DAMECO)</strong> được thành lập với định hướng: cung cấp các giải pháp công nghệ, thiết bị và chế tạo máy để đáp ứng yêu cầu phát triển của ngành cơ khí trong nước, đồng thời từng bước nâng cao công nghệ chế tạo máy tại Việt Nam, thay thế các sản phẩm nhập ngoại và xuất khẩu đi các nước.</p>
+  // about (client C2-10b–d, 05/12): the company's own wording; R4-03: the name sits in the heading above, so the text opens with "Công ty"
+  set("#about", `<p>Công ty được thành lập với định hướng: cung cấp các giải pháp công nghệ, thiết bị và chế tạo máy để đáp ứng yêu cầu phát triển của ngành cơ khí trong nước, đồng thời từng bước nâng cao công nghệ chế tạo máy tại Việt Nam, thay thế các sản phẩm nhập ngoại và xuất khẩu đi các nước.</p>
     <p>Thế mạnh của công ty là máy in Flexo, trục đồng từ 1 đến 4 màu (khăn ướt, túi bánh mì, túi chống ẩm…). Có thể đáp ứng chế tạo máy móc theo yêu cầu in ấn của khách hàng về số màu in, khổ in và các bộ phận đi kèm.</p>
     <p>Ngoài ra, chúng tôi còn cung cấp linh kiện, phụ tùng máy móc thay thế trong ngành in ấn.</p>`);
 
@@ -141,7 +144,7 @@
     const W = 3, H = 2.887, pos = (x, y, w) => `left:${(x + 1.5 - w / 2) / W * 100}%;top:${(y + 1.443 - w * .577) / H * 100}%;width:${w / W * 100}%`;
     const cells = [[0, 0, .97, "main"], [.5, -.866, .97, "s-m2"], [-.5, .866, .97, "s-shaft"], [1, 0, .97, "g"], [-1, 0, .6, "w"], [-.5, -.866, .45, "r"], [.5, .866, .6, "w"], [1.25, -.433, .3, "g"]];
     set("#done-comb", cells.map(([x, y, w, k], i) => k === "main" ? `<span class="hc dc-main" style="${pos(x, y, w)};--d:0"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>`
-      : k.startsWith("s-") ? `<span class="hc" style="${pos(x, y, w)};--d:${i}"><span>${img(k, 953, 1100, "", false)}</span></span>`
+      : k.startsWith("s-") ? `<span class="hc" style="${pos(x, y, w)};--d:${i}"><span>${k === "s-m2" ? fit(img(k, 953, 1100, "", false), [101.7, -7.5, -.6]) : img(k, 953, 1100, "", false)}</span></span>`
       : `<span class="hx hx-${k}" style="${pos(x, y, w)};--d:${i}"></span>`).join(""));
     set("#done-hours", esc(C.hours));
     const asked = byId(qs.get("may"));
