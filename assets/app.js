@@ -215,7 +215,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
           <div class="md-media car">
             <div class="car-stage">
               <ul class="car-track" tabindex="0" aria-label="Ảnh và video ${esc(m.name)}">${slides.join("")}</ul>
-              ${slides.length > 1 ? `<button type="button" class="lbx-btn lbx-prev" data-car="-1" aria-label="Ảnh trước"></button><button type="button" class="lbx-btn lbx-next" data-car="1" aria-label="Ảnh sau"></button>` : ""}
+              ${slides.length > 1 ? `<button type="button" class="lbx-btn lbx-prev" data-car="-1" aria-label="Ảnh trước"></button><button type="button" class="lbx-btn lbx-next" data-car="1" aria-label="Ảnh sau"></button><button type="button" class="car-play" id="car-play" aria-pressed="false" aria-label="Tạm dừng tự động chuyển ảnh"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg></button>` : ""}
             </div>
             ${slides.length > 1 ? `<div class="car-thumbs">${thumbs.join("")}</div>` : ""}
           </div>
@@ -237,15 +237,76 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
       if (isPart) $("#cung-nhom h2").textContent = "Phụ tùng khác";
       const same = pool.filter((x) => x.cat === m.cat && x !== m);
       set("#related", (same.length ? same : pool.filter((x) => x !== m)).slice(0, 3).map((x) => mcard(x)).join(""));
-      // carousel: swipe or scroll natively (scroll-snap); arrows and thumbnails jump, and the thumbnail of the slide in view is marked
-      const track = $(".car-track", md), ths = $$(".car-th", md);
+      // carousel: swipe or scroll natively (scroll-snap) + mouse drag on desktop + 4 s autoplay with pause/resume rules (plan §3, WCAG 2.2.2)
+      const car = $(".car", md), track = $(".car-track", md), ths = $$(".car-th", md), playBtn = $("#car-play", md);
       if (ths.length) {
-        let at = 0;
+        let at = 0, autoTimer = 0, idleTimer = 0, hovered = false, focused = false, userPaused = false, dragging = false, dragged = false, startX = 0, startLeft = 0;
+        const rmq = matchMedia("(prefers-reduced-motion: reduce)");
+        const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>';
+        const ICON_PLAY  = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.4 13.4 8l-9.2 5.6Z"/></svg>';
         const go = (i) => track.scrollTo({ left: ((i + ths.length) % ths.length) * track.clientWidth });
-        const mark = () => { at = Math.round(track.scrollLeft / track.clientWidth); ths.forEach((t, j) => t.setAttribute("aria-current", j === at)); };
+        const mark = () => { at = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); ths.forEach((t, j) => t.setAttribute("aria-current", j === at)); };
+        const canRun = () => !rmq.matches && !userPaused && !hovered && !focused && !dragging && !document.hidden && !$("#lbx")?.open && !$(".yt-frame", track);
+        const stop = () => { clearInterval(autoTimer); autoTimer = 0; };
+        const sync = () => {
+          stop();
+          if (canRun() && !idleTimer) autoTimer = setInterval(() => { if (canRun()) go(at + 1); else stop(); }, 4000);
+        };
+        const pauseIdle = () => {
+          stop();
+          clearTimeout(idleTimer);
+          idleTimer = setTimeout(() => { idleTimer = 0; sync(); }, 8000);
+        };
+        const setUserPaused = (v) => {
+          userPaused = v;
+          if (playBtn) {
+            playBtn.setAttribute("aria-pressed", String(v));
+            playBtn.setAttribute("aria-label", v ? "Tiếp tục tự động chuyển ảnh" : "Tạm dừng tự động chuyển ảnh");
+            playBtn.innerHTML = v ? ICON_PLAY : ICON_PAUSE;
+          }
+          clearTimeout(idleTimer); idleTimer = 0;
+          sync();
+        };
+        track.classList.add("can-drag");
         track.addEventListener("scroll", mark, { passive: true });
+        track.addEventListener("touchstart", pauseIdle, { passive: true });
+        track.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > 4) pauseIdle(); }, { passive: true });
+        track.addEventListener("pointerdown", (e) => {
+          if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("iframe")) return;
+          dragging = true; dragged = false; startX = e.clientX; startLeft = track.scrollLeft;
+          track.classList.add("is-drag"); stop();
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 8) dragged = true;
+          track.scrollLeft = startLeft - dx;
+        });
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          track.classList.remove("is-drag");
+          if (dragged) { go(Math.round(track.scrollLeft / Math.max(track.clientWidth, 1))); pauseIdle(); setTimeout(() => { dragged = false; }, 0); }
+          else sync();
+        };
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
+        track.addEventListener("click", (e) => { if (dragged) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+        car.addEventListener("mouseenter", () => { hovered = true; stop(); });
+        car.addEventListener("mouseleave", () => { hovered = false; sync(); });
+        car.addEventListener("focusin", () => { focused = true; stop(); });
+        car.addEventListener("focusout", (e) => { if (!car.contains(e.relatedTarget)) { focused = false; sync(); } });
+        document.addEventListener("visibilitychange", () => (document.hidden ? stop() : sync()));
+        rmq.addEventListener?.("change", sync);
+        md.addEventListener("click", (e) => {
+          if (e.target.closest("#car-play")) { setUserPaused(!userPaused); return; }
+          if (e.target.closest("[data-yt]")) { stop(); return; }
+          const b = e.target.closest("[data-car],[data-go]");
+          if (b) { go(b.dataset.go ? +b.dataset.go : at + +b.dataset.car); pauseIdle(); }
+        });
+        car.addEventListener("dameco:sync", sync);
         mark();
-        md.addEventListener("click", (e) => { const b = e.target.closest("[data-car],[data-go]"); if (b) go(b.dataset.go ? +b.dataset.go : at + +b.dataset.car); });
+        sync();
       }
       // a click on a photo opens a large viewer (native <dialog>: Esc closes, focus is kept inside)
       const n = m.photos.length;
@@ -255,6 +316,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
         ${n > 1 ? `<button type="button" class="lbx-btn lbx-prev" data-lb="-1" aria-label="Ảnh trước"></button><button type="button" class="lbx-btn lbx-next" data-lb="1" aria-label="Ảnh sau"></button>` : ""}
       </dialog>`);
       const lbx = $("#lbx");
+      lbx.addEventListener("close", () => car?.dispatchEvent(new Event("dameco:sync")));
       let cur = 0;
       const show = (i) => {
         cur = (i + n) % n;
