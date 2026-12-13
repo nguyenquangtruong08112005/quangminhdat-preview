@@ -29,9 +29,17 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
 
   const q = encodeURIComponent(C.address);
   const mapUrl = C.mapLink; // client R3-17: the company's own Maps listing
+  if ($("#contact-facts") && document.body.classList.contains("pg-contact")) {
+    $("#contact-facts").insertAdjacentHTML("beforebegin", `<div class="m-quick-contact vp-mobile">
+      <a href="${tel}">${ic("phone")}<span>Gọi điện</span></a>
+      <a href="${zalo}" target="_blank" rel="noopener" data-zalo="">${ic("message")}<span>Nhắn Zalo</span></a>
+      <a href="${mapUrl}" target="_blank" rel="noopener" aria-label="Chỉ đường đến xưởng" title="Chỉ đường">${ic("map")}<span>Chỉ đường</span></a>
+      <a href="mailto:${C.email}">${ic("mail")}<span>Email</span></a>
+    </div>`);
+  }
   set("#contact-facts", [
     `<li class="facts-name">${ic("phone")}<span>Hotline: <a href="${tel}">${C.phone}</a></span></li>`, // client C2-15: the name is now the heading
-    `<li>${ic("pin")}<span>${esc(C.address)}</span><a class="link" href="${mapUrl}" target="_blank" rel="noopener">Chỉ đường</a></li>`,
+    `<li>${ic("pin")}<span>${esc(C.address)}</span><a class="dir-ic" href="${mapUrl}" target="_blank" rel="noopener" aria-label="Chỉ đường đến xưởng" title="Chỉ đường">${ic("map")}<span class="dir-lbl">Chỉ đường</span></a></li>`,
     `<li>${ic("clock")}<span>Giờ làm việc: ${esc(C.hours)}</span></li>`,
     `<li>${ic("mail")}<a class="link" href="mailto:${C.email}">${esc(C.email)}</a></li>`,
     `<li class="facts-btns">${zaloBtn()}</li>`,
@@ -42,8 +50,11 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
   set("#foot-care", `<a class="care-box" href="mailto:${C.email}">${ic("mail")}<span><small>Gửi email cho công ty</small>${esc(C.email)}</span></a>
     <ul><li>${ic("clock")}<span>${esc(C.hours)}</span></li><li>${ic("message")}<a href="${zalo}" target="_blank" rel="noopener" data-zalo="">Nhắn Zalo để được tư vấn</a></li></ul>`);
   set("#foot-name", esc(C.fullName));
-  set("#foot-contact", `<li>${ic("pin")}<span>${esc(C.address)}</span></li><li>${ic("phone")}<a href="${tel}">${C.phone}</a></li>`);
-  set("#foot-map", `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(C.mapPlace)}&ftid=${C.mapFtid}&output=embed"></iframe><a class="foot-dir" target="_blank" rel="noopener" href="${mapUrl}">${ic("map")}Chỉ đường đến xưởng</a>`);
+  set("#foot-contact", `<li>${ic("pin")}<span>${esc(C.address)}</span><a class="dir-ic vp-mobile" target="_blank" rel="noopener" href="${mapUrl}" aria-label="Chỉ đường đến xưởng" title="Chỉ đường">${ic("map")}</a></li><li>${ic("phone")}<a href="${tel}">${C.phone}</a></li>`);
+  if ($("#foot-map")) {
+    $("#foot-map").insertAdjacentHTML("beforebegin", `<button type="button" class="m-map-btn vp-mobile" aria-expanded="false">${ic("map")}<span>Xem bản đồ xưởng</span></button>`);
+    $("#foot-map").innerHTML = `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(C.mapPlace)}&ftid=${C.mapFtid}&output=embed"></iframe><a class="foot-dir" target="_blank" rel="noopener" href="${mapUrl}" aria-label="Chỉ đường đến xưởng">${ic("map")}<span class="dir-lbl">Chỉ đường đến xưởng</span></a>`;
+  }
   set("#foot-bottom", `© ${new Date().getFullYear()} ${esc(C.fullName)} · Bản demo giao diện, số liệu mẫu. · <a href="tuyen-dung.html">Tuyển dụng</a> · <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>`);
   set("#pp-email", `<a href="mailto:${C.email}">${esc(C.email)}</a>`);
   // corner buttons (client R1-14): Zalo, Facebook, phone, YouTube; phones get the bottom bar instead
@@ -80,10 +91,16 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     set("#comb", html);
   }
 
-  // about (client C2-10b–d, 05/12): the company's own wording; R4-03: the name sits in the heading above, so the text opens with "Công ty"
-  set("#about", `<p>Công ty được thành lập với định hướng: cung cấp các giải pháp công nghệ, thiết bị và chế tạo máy để đáp ứng yêu cầu phát triển của ngành cơ khí trong nước, đồng thời từng bước nâng cao công nghệ chế tạo máy tại Việt Nam, thay thế các sản phẩm nhập ngoại và xuất khẩu đi các nước.</p>
-    <p>Thế mạnh của công ty là máy in Flexo, trục đồng từ 1 đến 4 màu (khăn ướt, túi bánh mì, túi chống ẩm…). Có thể đáp ứng chế tạo máy móc theo yêu cầu in ấn của khách hàng về số màu in, khổ in và các bộ phận đi kèm.</p>
-    <p>Ngoài ra, chúng tôi còn cung cấp linh kiện, phụ tùng máy móc thay thế trong ngành in ấn.</p>`);
+  // about (client C2-10b–d, 05/12): full 3 paragraphs on desktop, concise version on mobile (matches wp-admin toggle)
+  if ($("#about")) {
+    const aboutDesktop = `<p>Công ty được thành lập với định hướng: cung cấp các giải pháp công nghệ, thiết bị và chế tạo máy để đáp ứng yêu cầu phát triển của ngành cơ khí trong nước, đồng thời từng bước nâng cao công nghệ chế tạo máy tại Việt Nam, thay thế các sản phẩm nhập ngoại và xuất khẩu đi các nước.</p>
+      <p>Thế mạnh của công ty là máy in Flexo, trục đồng từ 1 đến 4 màu (khăn ướt, túi bánh mì, túi chống ẩm…). Có thể đáp ứng chế tạo máy móc theo yêu cầu in ấn của khách hàng về số màu in, khổ in và các bộ phận đi kèm.</p>
+      <p>Ngoài ra, chúng tôi còn cung cấp linh kiện, phụ tùng máy móc thay thế trong ngành in ấn.</p>`;
+    const aboutMobile = `<p>Thành lập từ năm 2020 tại Bình Chánh (TP.HCM), DAMECO chuyên thiết kế, chế tạo máy in Flexo và trục đồng 1–4 màu theo mẫu sản phẩm của xưởng (khăn ướt, nilon, túi giấy…), đồng thời cung cấp đầy đủ phụ tùng thay thế trong nước.</p>`;
+    $("#about").classList.remove("about");
+    $("#about").innerHTML = `<div class="about vp-desktop">${aboutDesktop}</div><div class="about vp-mobile">${aboutMobile}</div>`
+      + (document.body.classList.contains("home") ? `<a class="m-more-link vp-mobile" href="gioi-thieu.html">Xem giới thiệu đầy đủ →</a>` : "");
+  }
 
   const byId = (id) => D.machines.find((m) => m.id === id);
   const part = (id) => D.parts.find((p) => p.id === id);
@@ -104,13 +121,16 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
   const feat = [...new Set([qs.get("may"), "flexo-2-mau-ban-tu-dong", "flexo-1-mau-350-nilon", "may-nhuom-nen-giay-650"])].map(byId).filter(Boolean);
   set("#feat", feat.slice(0, 3).map((m) => mcard(m)).join("") + (feat.length > 3 ? mcard(feat[3]) : breadCard)); // the thank-you page puts the machine asked about first
 
-  // product groups (client R2-02): an index list, one icon style for every row, no mixed photos
+  // product groups (client R2-02): an index list on desktop, 2x3 icon tiles on mobile
   const groupRows = [...D.categories, { ...PARTS_CAT, icon: "gears", kw: "Trục phim in, dao gạt mực, băng keo dán bản…" }];
-  set("#cats", groupRows.map((c) => `<a class="gi" href="san-pham.html?nhom=${c.id}"><span class="gi-ic">${ic(c.icon)}</span><span class="gi-t"><b>${esc(c.name)}</b></span><span class="gi-n" aria-hidden="true"></span></a>`).join(""));
+  set("#cats", groupRows.map((c) => `<a class="gi" href="san-pham.html?nhom=${c.id}"><span class="gi-ic">${ic(c.icon)}</span><span class="gi-t"><b>${esc(c.name)}</b><b class="gi-s" aria-hidden="true">${esc(c.short)}</b></span><span class="gi-n" aria-hidden="true"></span></a>`).join(""));
 
-  // workshop machines (client R2-06): one connected sheet, every cell opens its machine page; the last cell is the made-to-order offer
-  set("#mx", D.machines.map((m) => `<a class="sh" href="${mLink(m)}"><span class="sh-pic">${photo(m.photos[0], m.name)}</span><span class="sh-name">${esc(m.name)}</span><span class="sh-go">Xem máy</span></a>`).join("")
-    + `<a class="sh sh-cta" href="#lien-he" data-quote=""><b>Quý khách cần máy theo sản phẩm riêng?</b><span>Quý khách vui lòng gửi mẫu sản phẩm cần in, công ty sẽ chế tạo máy theo số màu và khổ in quý khách cần.</span><span class="sh-go">Gửi yêu cầu</span></a>`);
+  // workshop machines (client R2-06): one connected sheet on desktop; mobile keeps the custom-build CTA + link to /san-pham/
+  if ($("#mx")) {
+    set("#mx", D.machines.map((m) => `<a class="sh" href="${mLink(m)}"><span class="sh-pic">${photo(m.photos[0], m.name)}</span><span class="sh-name">${esc(m.name)}</span><span class="sh-go">Xem máy</span></a>`).join("")
+      + `<a class="sh sh-cta" href="#lien-he" data-quote=""><b>Quý khách cần máy theo sản phẩm riêng?</b><span>Quý khách vui lòng gửi mẫu sản phẩm cần in, công ty sẽ chế tạo máy theo số màu và khổ in quý khách cần.</span><span class="sh-go">Gửi yêu cầu</span></a>`);
+    $("#mx").insertAdjacentHTML("afterend", `<a class="m-all-btn vp-mobile" href="san-pham.html">Xem tất cả ${D.machines.length} dòng máy →</a>`);
+  }
 
   const vid = (v) => `<div class="vid">${video(v.video, v.title)}<h3>${v.id ? `<a href="may.html?id=${v.id}">${esc(v.title)}</a>` : esc(v.title)}</h3></div>`;
   set("#vids", D.videos.slice(0, 3).map(vid).join("")); // the first three: current machines, linked to their pages
@@ -345,7 +365,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
 
     const render = () => {
       const g = GROUPS.find((x) => x.id === st.nhom);
-      set("#prod-groups", GROUPS.map((x) => `<button type="button" class="pg" data-g="${x.id}" aria-pressed="${x.id === st.nhom}"><span class="pg-l">${esc(x.name)}</span><span class="pg-s" aria-hidden="true">${esc(x.short || "Tất cả")}</span></button>`).join(""));
+      set("#prod-groups", GROUPS.map((x) => `<button type="button" class="pg" data-g="${x.id}" aria-pressed="${x.id === st.nhom}"><span class="pg-ic" aria-hidden="true">${ic(x.id ? x.icon : "grid")}</span><span class="pg-l">${esc(x.name)}</span><span class="pg-s" aria-hidden="true">${esc(x.short || "Tất cả")}</span></button>`).join(""));
       $("#prod-title").textContent = g.name;
       history.replaceState(null, "", st.nhom ? `?nhom=${st.nhom}` : location.pathname);
 
@@ -387,6 +407,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
   }
 
   window.L.bind();
+  window.L.initMobileUX?.();
 
   // scroll-in motion for every page: blocks below the fold rise in once; cards that enter together follow each other.
   // The first screen is left to CSS (hero pop, page-head rise), so nothing visible is hidden by script (no flash),

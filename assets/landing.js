@@ -233,6 +233,99 @@
   }
   initCombTilt();
 
-  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind, initCombTilt,
+  // Streamlined mobile quote form, collapsible process steps, FAQ show-more, and footer map toggle
+  function initMobileUX() {
+    const form = $("#quote-form");
+    if (form && !form.dataset.mInit) {
+      form.dataset.mInit = "1";
+      const colorsSel = form.querySelector('select[name="colors"]');
+      const colorsLbl = colorsSel?.closest("label");
+      const provLbl = form.querySelector('input[name="province"]')?.closest("label");
+      const machSel = form.querySelector('select[name="machine"]');
+      const machLbl = machSel?.closest("label");
+      const noteLbl = form.querySelector('textarea[name="note"]')?.closest("label");
+      if (colorsLbl) colorsLbl.classList.add("m-colors-lbl");
+      [provLbl, machLbl, noteLbl].forEach((l) => l && l.classList.add("m-opt-field"));
+
+      if (colorsSel) {
+        const opts = [...colorsSel.options].map((o) => ({ val: o.value, label: o.textContent.trim() }));
+        const chipsBox = document.createElement("div");
+        chipsBox.className = "m-color-chips vp-mobile";
+        chipsBox.innerHTML = `<span class="m-chip-lbl">Số màu cần in</span><div class="m-chips-row">${opts.map((o) => `<button type="button" class="m-cchip" data-cval="${esc(o.val)}" aria-pressed="${colorsSel.value === o.val}">${esc(o.label)}</button>`).join("")}</div>`;
+        const anchor = colorsLbl.closest(".row2") || colorsLbl;
+        anchor.insertAdjacentElement("afterend", chipsBox);
+        const syncChips = () => $$(".m-cchip", chipsBox).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cval === colorsSel.value)));
+        chipsBox.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-cval]");
+          if (!b) return;
+          colorsSel.value = b.dataset.cval;
+          syncChips();
+        });
+        colorsSel.addEventListener("change", syncChips);
+
+        if (provLbl || machLbl || noteLbl) {
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "m-form-toggle vp-mobile";
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.textContent = "+ Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)";
+          chipsBox.insertAdjacentElement("afterend", toggle);
+          const setOpen = (open) => {
+            form.classList.toggle("is-extra-open", open);
+            toggle.setAttribute("aria-expanded", String(open));
+            toggle.textContent = open ? "− Ẩn thông tin bổ sung" : "+ Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)";
+          };
+          toggle.addEventListener("click", () => setOpen(!form.classList.contains("is-extra-open")));
+          if (machSel?.value) setOpen(true);
+          document.addEventListener("click", (e) => {
+            const q = e.target.closest("[data-quote]");
+            if (q && q.dataset.quote) setOpen(true);
+          });
+        }
+      }
+    }
+
+    $$("#quy-trinh .steps").forEach((list) => {
+      const steps = $$(".step", list);
+      if (steps[0] && !$(".step.is-open", list)) steps[0].classList.add("is-open");
+      if (list.dataset.mInit) return;
+      list.dataset.mInit = "1";
+      list.addEventListener("click", (e) => {
+        if (!matchMedia("(max-width: 900px)").matches) return;
+        const st = e.target.closest(".step");
+        if (!st) return;
+        st.classList.toggle("is-open");
+      });
+    });
+
+    const faq = $("#cau-hoi .faq");
+    if (faq && faq.children.length > 4 && !faq.dataset.mInit) {
+      faq.dataset.mInit = "1";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m-faq-more vp-mobile";
+      btn.textContent = `Xem thêm ${faq.children.length - 4} câu hỏi`;
+      faq.insertAdjacentElement("afterend", btn);
+      btn.addEventListener("click", () => { faq.classList.add("is-all"); btn.remove(); });
+    }
+
+    if (!document.body.dataset.mMapInit) {
+      document.body.dataset.mMapInit = "1";
+      document.addEventListener("click", (e) => {
+        const mb = e.target.closest(".m-map-btn");
+        if (!mb) return;
+        const map = mb.nextElementSibling;
+        if (!map || !map.classList.contains("foot-map")) return;
+        const open = !map.classList.contains("is-open");
+        map.classList.toggle("is-open", open);
+        mb.setAttribute("aria-expanded", String(open));
+        const lbl = $("span", mb);
+        if (lbl) lbl.textContent = open ? "Thu gọn bản đồ" : "Xem bản đồ xưởng";
+      });
+    }
+  }
+  initMobileUX();
+
+  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind, initCombTilt, initMobileUX,
     tel: `tel:${C.phoneRaw}`, zalo: `https://zalo.me/${C.phoneRaw}`, logo: (full = true) => window.damecoLogo(full) };
 })();
