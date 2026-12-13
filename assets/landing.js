@@ -309,31 +309,49 @@
       btn.addEventListener("click", () => { faq.classList.add("is-all"); btn.remove(); });
     }
 
-    // Live indicator dots for mobile horizontal snap-carousels (.feat, .home #may .mx, .home #vids)
+    // Live center-synced indicator dots for mobile horizontal snap-carousels (.feat, .home #may .mx, .home #vids)
+    const reducedM = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $$(".home .feat, .home #may .mx, .home #vids").forEach((track) => {
       const items = [...track.children].filter((el) => !el.hidden);
       if (items.length < 2 || track.dataset.mDotsInit) return;
       track.dataset.mDotsInit = "1";
       const dots = document.createElement("div");
       dots.className = "m-dots vp-mobile";
-      dots.setAttribute("aria-hidden", "true");
-      dots.innerHTML = items.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ""}></i>`).join("");
+      dots.innerHTML = items.map((_, i) => `<button type="button"${i === 0 ? ' class="is-on"' : ""} aria-label="Xem mục ${i + 1}"></button>`).join("");
       track.insertAdjacentElement("afterend", dots);
       const pills = [...dots.children];
       const sync = () => {
-        const sl = track.scrollLeft;
-        const maxSl = track.scrollWidth - track.clientWidth;
-        let idx = 0;
-        if (maxSl > 8 && sl >= maxSl - 12) idx = pills.length - 1;
-        else if (sl > 12) {
-          let best = Infinity;
-          items.forEach((el, i) => {
-            const d = Math.abs(el.offsetLeft - sl - 20);
-            if (d < best) { best = d; idx = i; }
-          });
-        }
-        pills.forEach((p, i) => p.classList.toggle("is-on", i === idx));
+        const viewCenter = track.scrollLeft + track.clientWidth / 2;
+        let idx = 0, best = Infinity;
+        items.forEach((el, i) => {
+          const center = el.offsetLeft + el.offsetWidth / 2;
+          const d = Math.abs(center - viewCenter);
+          if (d < best) { best = d; idx = i; }
+        });
+        items.forEach((el, i) => el.classList.toggle("is-center", i === idx));
+        pills.forEach((p, i) => {
+          p.classList.toggle("is-on", i === idx);
+          p.setAttribute("aria-pressed", String(i === idx));
+        });
       };
+      let dotTimer = 0, onEnd = null;
+      dots.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        const i = pills.indexOf(b);
+        if (i < 0) return;
+        const el = items[i];
+        const targetLeft = Math.max(0, el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2);
+        if (reducedM) { track.scrollLeft = targetLeft; sync(); return; }
+        clearTimeout(dotTimer);
+        if (onEnd) track.removeEventListener("scrollend", onEnd);
+        track.style.scrollSnapType = "none";
+        const restore = () => { clearTimeout(dotTimer); onEnd = null; track.style.scrollSnapType = ""; sync(); };
+        onEnd = restore;
+        track.addEventListener("scrollend", restore, { once: true });
+        dotTimer = setTimeout(restore, 850);
+        track.scrollTo({ left: targetLeft, behavior: "smooth" });
+      });
+      sync();
       let raf = 0;
       track.addEventListener("scroll", () => {
         if (raf) return;
@@ -357,11 +375,12 @@
     }
   }
 
-  // Site-wide micro-interactions: scroll progress bar, topbar elevation, subtle parallax, back-to-top button, and click ripples
+  // Site-wide micro-interactions: scroll progress bar, topbar elevation, parallax, back-to-top, steps flow, consent pop, and ripples
   function initEffects() {
     if (document.body.dataset.fxInit) return;
     document.body.dataset.fxInit = "1";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) document.documentElement.classList.add("has-fx");
 
     let prog = $("#scroll-prog");
     if (!prog) {
@@ -394,6 +413,9 @@
       if (!reduced) document.documentElement.style.setProperty("--sy", `${Math.min(y, 600)}px`);
       topbar?.classList.toggle("is-scrolled", y > 12);
       topBtn.classList.toggle("is-on", y > 360);
+      $$(".steps:not(.go)").forEach((s) => {
+        if (s.getBoundingClientRect().top < window.innerHeight - 20) s.classList.add("go");
+      });
     };
     let sRaf = 0;
     window.addEventListener("scroll", () => {
@@ -403,7 +425,7 @@
     updateScroll();
 
     if (!reduced) {
-      const RIP_SEL = ".btn,.dock a,.mm-btn,.pg,.fchip,.m-cchip,.m-quick-contact a,.m-faq-more,.m-form-toggle,.m-map-btn,.m-all-btn,.dir-ic,.to-top,.sh";
+      const RIP_SEL = ".btn,.dock a,.mm-btn,.pg,.fchip,.m-cchip,.m-quick-contact a,.m-faq-more,.m-form-toggle,.m-map-btn,.m-all-btn,.dir-ic,.to-top";
       document.addEventListener("pointerdown", (e) => {
         if (e.button > 0) return;
         const target = e.target.closest(RIP_SEL);
@@ -421,6 +443,31 @@
         rip.addEventListener("animationend", drop, { once: true });
         setTimeout(drop, 600);
       });
+    }
+
+    document.addEventListener("change", (e) => {
+      const cb = e.target;
+      if (cb?.matches('.form .chk input[type="checkbox"]')) cb.closest(".chk")?.classList.toggle("is-checked", cb.checked);
+    });
+    $$('.form .chk input[type="checkbox"]').forEach((cb) => cb.closest(".chk")?.classList.toggle("is-checked", cb.checked));
+
+    const stepsList = $$(".steps:not(.go)");
+    if (stepsList.length) {
+      if (reduced || !("IntersectionObserver" in window)) {
+        stepsList.forEach((s) => s.classList.add("go"));
+      } else {
+        const sio = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting && en.boundingClientRect.top >= innerHeight) return;
+            en.target.classList.add("go");
+            sio.unobserve(en.target);
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+        stepsList.forEach((s) => {
+          if (s.getBoundingClientRect().top < innerHeight - 20) s.classList.add("go");
+          else sio.observe(s);
+        });
+      }
     }
   }
 
