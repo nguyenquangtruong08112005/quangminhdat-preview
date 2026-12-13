@@ -55,7 +55,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     $("#foot-map").insertAdjacentHTML("beforebegin", `<button type="button" class="m-map-btn vp-mobile" aria-expanded="false">${ic("map")}<span>Xem bản đồ xưởng</span></button>`);
     $("#foot-map").innerHTML = `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(C.mapPlace)}&ftid=${C.mapFtid}&output=embed"></iframe><a class="foot-dir" target="_blank" rel="noopener" href="${mapUrl}" aria-label="Chỉ đường đến xưởng">${ic("map")}<span class="dir-lbl">Chỉ đường đến xưởng</span></a>`;
   }
-  set("#foot-bottom", `© ${new Date().getFullYear()} ${esc(C.fullName)} · Bản demo giao diện, số liệu mẫu. · <a href="tuyen-dung.html">Tuyển dụng</a> · <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>`);
+  set("#foot-bottom", `<span>© ${new Date().getFullYear()} ${esc(C.fullName)}</span><span>Bản demo giao diện, số liệu mẫu.</span><a href="tuyen-dung.html">Tuyển dụng</a><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>`);
   set("#pp-email", `<a href="mailto:${C.email}">${esc(C.email)}</a>`);
   // corner buttons (client R1-14): Zalo, Facebook, phone, YouTube; phones get the bottom bar instead
   set("#fab", [
@@ -118,12 +118,12 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
       <div class="mc-pic">${photo(m.photos[0], m.name, lazy)}</div>
       <div class="mc-body">
         <h3><a class="mc-link" href="${mLink(m)}">${esc(m.name)}</a></h3>
-        <p class="mc-spec">${spec(m).map(esc).join('<i aria-hidden="true"></i>')}</p>
+        <p class="mc-spec">${spec(m).map((s) => `<span>${esc(s)}</span>`).join("")}</p>
         <span class="mc-more" aria-hidden="true">${m.cat === PARTS_CAT.id ? "Tìm hiểu thêm" : "Xem chi tiết"}</span>
       </div>
     </article>`;
   // featured (client C2-11a + R2-05): one machine per group the client named (khăn ướt, nilon, nhuộm nền) plus one of ours, 4 for the grid
-  const breadCard = `<article class="mc"><div class="mc-pic mc-clip">${window.L.img("K6Akm9JhRN0", "")}</div><div class="mc-body"><h3><a class="mc-link" href="san-pham.html?nhom=tui-banh-mi">Máy in túi bánh mì, bao đũa</a></h3><p class="mc-spec">Túi bánh mì<i aria-hidden="true"></i>Bao đũa<i aria-hidden="true"></i>Bao tăm</p><span class="mc-more" aria-hidden="true">Xem chi tiết</span></div></article>`;
+  const breadCard = `<article class="mc"><div class="mc-pic mc-clip">${window.L.img("K6Akm9JhRN0", "")}</div><div class="mc-body"><h3><a class="mc-link" href="san-pham.html?nhom=tui-banh-mi">Máy in túi bánh mì, bao đũa</a></h3><p class="mc-spec"><span>Túi bánh mì</span><span>Bao đũa</span><span>Bao tăm</span></p><span class="mc-more" aria-hidden="true">Xem chi tiết</span></div></article>`;
   const feat = [...new Set([qs.get("may"), "flexo-2-mau-ban-tu-dong", "flexo-1-mau-350-nilon", "may-nhuom-nen-giay-650"])].map(byId).filter(Boolean);
   set("#feat", feat.slice(0, 3).map((m) => mcard(m)).join("") + (feat.length > 3 ? mcard(feat[3]) : breadCard)); // the thank-you page puts the machine asked about first
 
@@ -188,7 +188,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
   if (postsEl) postsEl.innerHTML = D.posts.filter((p) => p !== curPost).slice(0, +postsEl.dataset.limit || 12).map((p) => `
     <article class="pc post"><a class="post-pic" href="bai-viet.html?id=${p.id}" tabindex="-1" aria-hidden="true">${window.L.img(p.video, "")}</a>
       <div class="pc-body"><p class="post-date">${p.date}</p><h3><a href="bai-viet.html?id=${p.id}">${esc(p.title)}</a></h3><p>${esc(p.excerpt)}</p></div></article>`).join("");
-  set("#xlinks", (D.links || []).map((x) => `<li><a class="xl" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="xl-src">${esc(x.source)} · ${x.date}</span><b>${esc(x.title)}<span class="vh"> (mở trong thẻ mới)</span></b></a></li>`).join(""));
+  set("#xlinks", (D.links || []).map((x) => `<li><a class="xl" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="xl-src"><span class="xl-org">${esc(x.source)}</span><span class="xl-dt">${x.date}</span></span><b>${esc(x.title)}<span class="vh"> (mở trong thẻ mới)</span></b></a></li>`).join(""));
   if ($("#post")) {
     if (curPost) {
       document.title = `${curPost.title} – ${C.fullName}`;
@@ -252,7 +252,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
             <h1>${esc(m.name)}</h1>
             ${chips(spec(m))}
             <p class="md-lead">${isPart ? esc(m.long) : `Máy do ${esc(C.fullName)} thiết kế và chế tạo tại xưởng. Số màu, khổ in và bộ phận đi kèm được làm theo sản phẩm của quý khách.`}</p>
-            <p class="md-price">Giá: <b>Liên hệ</b> · Hotline <a href="${tel}">${C.phone}</a></p>
+            <p class="md-price"><span>Giá: <b>Liên hệ</b></span><span class="md-hotline">Hotline <a href="${tel}">${C.phone}</a></span></p>
             <div class="fm-acts"><a class="btn red" href="#lien-he" data-quote="${isPart ? "phu-tung" : m.id}">${isPart ? "Nhận tư vấn" : "Nhận tư vấn máy này"}</a>${zaloBtn("line", m.id)}</div>
           </div>
         </div>

@@ -26,7 +26,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type=
 :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:2px solid transparent;border-radius:12px;font:700 16.5px/1 var(--font);text-decoration:none;cursor:pointer;transition:transform .18s,background-color .18s,box-shadow .18s,color .18s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 22px;border:2px solid transparent;border-radius:12px;font:700 16.5px/1.25 var(--font);text-align:center;text-decoration:none;cursor:pointer;transition:transform .18s,background-color .18s,box-shadow .18s,color .18s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(21,26,61,.6)}
 .btn:active{transform:translateY(0) scale(.98);box-shadow:none}
 .btn.red{background:var(--red-btn);color:#fff}
@@ -36,7 +36,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .btn.line{border-color:var(--navy);color:var(--navy)}
 .btn.line:hover,.btn.line-navy:hover{background:var(--navy);color:#fff}
 .btn.line-navy{border-color:var(--navy);color:var(--navy)}
-.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .link{color:var(--navy);font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:color .2s,background-size .3s}
 .link:hover{color:var(--red-btn);background-size:100% 2.5px}
@@ -112,7 +112,7 @@ h2{font:900 clamp(24px,2.4vw,34px)/1.15 var(--font);text-transform:uppercase;col
 .m:hover .m-hex img{transform:translateY(-4px) scale(1.03)}
 .m h3{font-size:19px;font-weight:800;line-height:1.3;color:var(--ink);max-width:24ch;margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.chips span{background:var(--card);border-radius:999px;padding:4px 12px;font-weight:600;font-size:13.5px;color:var(--navy)}
+.chips span{background:var(--card);border-radius:999px;padding:4px 12px;font-weight:600;font-size:13.5px;line-height:1.35;color:var(--navy);max-width:100%;overflow-wrap:break-word;text-align:center}
 
 
 /* parts */
@@ -221,8 +221,9 @@ img.lb{transform:scale(1.28)}
   .top-call{width:44px;min-height:44px}
   .logo{gap:7px;flex:0 1 auto;min-width:0}
   .logo svg{width:70px}
-  @media (max-width:340px){.logo-name{display:none}}
   .logo-name{font-size:9px;line-height:1.22;letter-spacing:.01em;padding-left:7px;white-space:nowrap;overflow:hidden}
+  @media (max-width:400px){.logo svg{width:64px}.logo-name{font-size:8px;letter-spacing:0}}
+  @media (max-width:340px){.logo-name{display:none}}
   .mm-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .mm-btn{margin-left:0;padding:0 13px}
   .hero-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -271,7 +272,8 @@ main .rv.in{opacity:1;translate:none;scale:1}
 .foot-map iframe{width:100%;height:100%;border:0;display:block}
 .foot-dir{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--red-btn);color:#fff!important;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .foot-dir svg{width:18px;height:18px}
-.foot-bottom{margin:18px 0 24px;font-size:13px;color:#8d96a6}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:18px 0 24px;font-size:13px;line-height:1.5;color:#8d96a6}
+.foot li>span,.care-box>span{flex:1 1 0;min-width:0;overflow-wrap:break-word}
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fab a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .15s}
 .fab a:hover{transform:translateY(-2px)}
@@ -299,6 +301,7 @@ main .rv.in{opacity:1;translate:none;scale:1}
   .d-call{background:var(--red-btn)}.d-zalo{background:var(--navy)}.d-quote{background:var(--card);color:var(--navy)!important;box-shadow:inset 0 0 0 1.5px var(--navy)}
   body{padding-bottom:66px}
 }
+@media (max-width:390px){.dock a{font-size:13.5px;gap:4px;padding:0 6px;white-space:nowrap}}
 @media (max-width:560px){.foot-cols{grid-template-columns:minmax(0,1fr)}.foot-map{height:230px}}
 
 /* 03/12 round 1: dropdown menu, about, featured machines, product groups, products page, footer care box */
@@ -431,7 +434,9 @@ main .rv.in{opacity:1;translate:none;scale:1}
 .xlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:0;padding:0;list-style:none}
 .xl{display:grid;align-content:start;gap:8px;height:100%;padding:20px 22px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .xl:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.xl-src{font-size:14px;font-weight:600;color:var(--sub)}
+.xl-src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;font-weight:600;color:var(--sub)}
+.xl-org{min-width:0;overflow-wrap:break-word}
+.xl-dt{white-space:nowrap;padding:1px 8px;border-radius:999px;background:var(--bg);font-size:12.5px}
 .xl b{font-size:17.5px;line-height:1.4}
 .xl b::after{content:"↗";margin-left:6px;color:var(--red-btn)}
 .xl:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -454,11 +459,12 @@ main .rv.in{opacity:1;translate:none;scale:1}
 .md-info h1{font:900 clamp(24px,2.4vw,34px)/1.15 var(--font);color:var(--navy);text-transform:uppercase;letter-spacing:-.01em}
 .md-info .chips{justify-content:flex-start}
 .md-lead{color:var(--sub)}
-.md-price{font-size:20px;font-weight:600}
+.md-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:20px;font-weight:600}
 .md-price b{color:var(--red-btn)}
+.md-hotline{white-space:nowrap}
 .md-spec{margin-top:clamp(40px,5vw,64px);max-width:760px}
-.spec{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;margin-top:16px}
-.spec th,.spec td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.spec{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;margin-top:16px}
+.spec th,.spec td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);overflow-wrap:break-word;word-break:break-word}
 .spec th{width:42%;font-weight:600;color:var(--sub)}
 .spec td{font-weight:700}
 .spec tr:last-child>*{border-bottom:0}
@@ -494,21 +500,28 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 .mc:has(.mc-link:focus-visible){outline:3px solid var(--navy);outline-offset:3px}
 .mc-pic{position:relative;aspect-ratio:1/1;background:#fff;border-bottom:1px solid var(--rule);overflow:hidden}
 .mc:hover img.cut{transform:translate(calc(-50% + var(--dx,0%)),-50%) scale(1.03)}
-.mc-body{display:grid;gap:12px;align-content:start;flex:1;padding:16px 18px 18px}
-.mc h3{font-size:18px;font-weight:800;line-height:1.3}
+.mc-body{display:grid;gap:12px;align-content:start;flex:1;min-width:0;padding:16px 18px 18px}
+.mc h3{font-size:18px;font-weight:800;line-height:1.3;text-wrap:pretty;overflow-wrap:break-word}
 .mc-link{color:inherit;text-decoration:none}
 .mc-link::after{content:"";position:absolute;inset:0;z-index:1}
 .mc-link:focus-visible{outline:none}
 .mc:hover .mc-link{color:var(--red-btn)}
-/* key specs as one quiet line instead of a row of pills */
-.mc-spec{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:14.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
-.mc-spec i{width:4px;height:4px;border-radius:50%;background:var(--rule)}
-.mc-more{justify-self:start;margin-top:auto;font-size:14.5px;font-weight:700;color:var(--navy);background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .25s,color .25s}
-.mc:hover .mc-more{background-size:100% 2px;color:var(--red-btn)}
+/* key specs as compact wrap-safe badges so multi-word Vietnamese lines never strand an orphan dot */
+.mc-spec{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-width:0}
+.mc-spec span{display:inline-flex;align-items:center;max-width:100%;padding:3px 9px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);font-size:13px;font-weight:600;line-height:1.3;color:var(--sub);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.mc-spec i{display:none}
+.mc-more{position:relative;display:inline-flex;align-items:center;justify-self:start;margin-top:auto;font-size:14.5px;font-weight:700;line-height:1.25;white-space:nowrap;color:var(--navy);padding-bottom:3px;transition:color .25s}
+.mc-more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.mc:hover .mc-more{color:var(--red-btn)}
+.mc:hover .mc-more::after{transform:scaleX(1)}
 /* cards in one row share their row tracks (user 07/12), so titles, spec lines and links line up whatever the text length */
 .mc,.posts .post{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
 .mc-body,.posts .pc-body{grid-row:2/span 3;grid-template-rows:subgrid}
 .mc-more{align-self:end} .mc-spec{align-self:start}
+/* natural wrapping & anti-overflow across dynamic wp-admin fields and cards */
+.mc,.mc-body,.mc h3,.sh,.sh-name,.sh-cta,.pc,.pc-body,.pc h3,.pc p,.vid,.vid h3,.gi-t,.gi-t b,.job,.job>div,.why li,.step,.xl,.side-card,.side-list a,.faq summary,.faq-a,.crumbs,.md-info,.md-lead{min-width:0;overflow-wrap:break-word}
+.mc h3,.sh-name,.pc h3,.vid h3,.step h3,.why h3,.job h3,.faq summary,.xl b{text-wrap:pretty}
+.sh-go,.more,.step-k,a[href^="tel:"],.done-facts b{white-space:nowrap}
 
 /* the 4 corner buttons are 70px wide: keep page content clear of them wherever they show */
 @media (min-width:901px){.wrap{width:min(100% - 176px,1240px)}}
@@ -640,9 +653,11 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
   .mc-pic::after,.sh-pic::after{left:8px;top:8px;width:38px}
   .mc-pic img.cut,.sh-pic img.cut{top:54%;height:80%}
   .prod-grid>.vid{grid-column:1/-1}
-  .mc-body{gap:10px;padding:12px}
-  .mc h3{font-size:15px}
-  .mc-spec{font-size:13px;gap:2px 6px}
+  .mc-body{gap:8px;padding:11px 11px 13px}
+  .mc h3{font-size:14.5px;line-height:1.32}
+  .mc-spec{gap:4px}
+  .mc-spec span{font-size:12px;padding:2px 7px}
+  .mc-more{font-size:13.5px}
   .lbx-pic{padding:64px 12px 48px}
   .cats{grid-template-columns:minmax(0,1fr)}
   .gi:nth-child(2){border-top:0}
