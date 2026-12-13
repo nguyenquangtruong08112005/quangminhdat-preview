@@ -268,12 +268,13 @@
           toggle.type = "button";
           toggle.className = "m-form-toggle vp-mobile";
           toggle.setAttribute("aria-expanded", "false");
-          toggle.textContent = "+ Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)";
+          toggle.innerHTML = '<span class="m-tog-ic" aria-hidden="true"></span><span class="m-tog-txt">Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)</span>';
           chipsBox.insertAdjacentElement("afterend", toggle);
+          const lbl = $(".m-tog-txt", toggle);
           const setOpen = (open) => {
             form.classList.toggle("is-extra-open", open);
             toggle.setAttribute("aria-expanded", String(open));
-            toggle.textContent = open ? "− Ẩn thông tin bổ sung" : "+ Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)";
+            if (lbl) lbl.textContent = open ? "Ẩn thông tin bổ sung" : "Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)";
           };
           toggle.addEventListener("click", () => setOpen(!form.classList.contains("is-extra-open")));
           if (machSel?.value) setOpen(true);
@@ -304,9 +305,14 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "m-faq-more vp-mobile";
-      btn.textContent = `Xem thêm ${faq.children.length - 4} câu hỏi`;
+      btn.innerHTML = `<span class="m-more-txt">Xem thêm ${faq.children.length - 4} câu hỏi</span><span class="m-more-ic" aria-hidden="true"></span>`;
       faq.insertAdjacentElement("afterend", btn);
-      btn.addEventListener("click", () => { faq.classList.add("is-all"); btn.remove(); });
+      btn.addEventListener("click", () => {
+        faq.classList.add("is-all");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { btn.remove(); return; }
+        btn.classList.add("is-leaving");
+        setTimeout(() => btn.remove(), 280);
+      });
     }
 
     // Live center-synced indicator dots for mobile horizontal snap-carousels (.feat, .home #may .mx, .home #vids)
