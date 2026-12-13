@@ -268,14 +268,30 @@
           toggle.type = "button";
           toggle.className = "m-form-toggle vp-mobile";
           toggle.setAttribute("aria-expanded", "false");
-          toggle.innerHTML = '<span class="m-tog-ic" aria-hidden="true"></span><span class="m-tog-txt">Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)</span>';
+          toggle.innerHTML = '<span class="m-tog-ic" aria-hidden="true"></span><span class="m-tog-txt">Thêm thông tin (tùy chọn)</span>';
           chipsBox.insertAdjacentElement("afterend", toggle);
+
+          const wrap = document.createElement("div");
+          wrap.className = "m-extra-wrap";
+          const inner = document.createElement("div");
+          inner.className = "m-extra-inner";
+          wrap.appendChild(inner);
+          toggle.insertAdjacentElement("afterend", wrap);
+          const provBlock = provLbl ? (provLbl.closest(".row2") || provLbl) : null;
+          [provBlock, machLbl, noteLbl].filter(Boolean).forEach((el) => {
+            if (!inner.contains(el)) inner.appendChild(el);
+          });
+
           const lbl = $(".m-tog-txt", toggle);
+          const mq = matchMedia("(max-width: 900px)");
           const setOpen = (open) => {
             form.classList.toggle("is-extra-open", open);
             toggle.setAttribute("aria-expanded", String(open));
-            if (lbl) lbl.textContent = open ? "Ẩn thông tin bổ sung" : "Thêm máy quan tâm, tỉnh/TP, ghi chú (không bắt buộc)";
+            if (mq.matches) wrap.setAttribute("aria-hidden", String(!open));
+            else wrap.removeAttribute("aria-hidden");
+            if (lbl) lbl.textContent = open ? "Thu gọn thông tin" : "Thêm thông tin (tùy chọn)";
           };
+          setOpen(false);
           toggle.addEventListener("click", () => setOpen(!form.classList.contains("is-extra-open")));
           if (machSel?.value) setOpen(true);
           document.addEventListener("click", (e) => {

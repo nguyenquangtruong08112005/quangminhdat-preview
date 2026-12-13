@@ -238,6 +238,29 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
       // one carousel for every photo and the video; thumbnails show all angles at a glance
       const slides = [...m.photos.map((p, i) => `<li><button type="button" class="md-ph" data-ph="${i}" aria-label="Phóng to ảnh ${i + 1}/${m.photos.length}">${photo(p, i ? "" : m.name, i > 0)}</button></li>`), ...(m.video ? [`<li class="car-v">${video(m.video, m.name)}</li>`] : [])];
       const thumbs = [...m.photos.map((p, i) => `<button type="button" class="car-th" data-go="${i}" aria-label="Xem ảnh ${i + 1}">${photo(p, "", true)}</button>`), ...(m.video ? [`<button type="button" class="car-th car-th-v" data-go="${m.photos.length}" aria-label="Xem video"><img src="https://i.ytimg.com/vi/${m.video}/mqdefault.jpg" alt="" loading="lazy"></button>`] : [])];
+      const specList = spec(m);
+      const specRowsList = isPart ? [] : specRows(m);
+      const opCards = !isPart && m.details ? [
+        m.details.mechanism && ["cog", "Cơ chế hoạt động", m.details.mechanism],
+        m.details.structure && ["layers", "Điểm nổi bật về cấu tạo", m.details.structure],
+        m.details.audience && ["factory", "Đối tượng phù hợp", m.details.audience],
+      ].filter(Boolean) : [];
+      const polCards = !isPart && m.policy ? [
+        m.policy.warranty && ["shield", "Bảo hành", m.policy.warranty, ""],
+        m.policy.install && ["wrench", "Vận chuyển, lắp đặt & chuyển giao", m.policy.install, ""],
+        m.policy.parts && ["package", "Linh kiện – phụ tùng thay thế", m.policy.parts,
+          m.policy.partsLink ? `<a class="md-pol-link" href="san-pham.html?nhom=phu-tung">Xem linh kiện – phụ tùng →</a>` : ""],
+      ].filter(Boolean) : [];
+      const toc = [
+        specRowsList.length ? ["#thong-so", "Thông số kỹ thuật"] : null,
+        opCards.length ? ["#cau-tao-van-hanh", "Cấu tạo & vận hành"] : null,
+        polCards.length ? ["#chinh-sach-cam-ket", "Chính sách & cam kết"] : null,
+      ].filter(Boolean);
+      const hasDetails = !isPart && (specRowsList.length || opCards.length || polCards.length);
+      const leadHtml = m.desc
+        ? `<p>${esc(m.desc)}</p>`
+        : `<p>${isPart ? esc(m.long) : `Máy do ${esc(C.fullName)} thiết kế và chế tạo tại xưởng. Số màu, khổ in và bộ phận đi kèm được làm theo sản phẩm của quý khách.`}</p>`;
+
       md.innerHTML = `
         <div class="md">
           <div class="md-media car">
@@ -248,19 +271,43 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
             ${slides.length > 1 ? `<div class="car-thumbs">${thumbs.join("")}</div>` : ""}
           </div>
           <div class="md-info">
-            <p class="eyebrow">${esc(cat.name)}</p>
+            <p class="eyebrow md-cat">${esc(cat.name)}</p>
             <h1>${esc(m.name)}</h1>
-            ${chips(spec(m))}
-            <p class="md-lead">${isPart ? esc(m.long) : `Máy do ${esc(C.fullName)} thiết kế và chế tạo tại xưởng. Số màu, khổ in và bộ phận đi kèm được làm theo sản phẩm của quý khách.`}</p>
-            <p class="md-price"><span>Giá: <b>Liên hệ</b></span><span class="md-hotline">Hotline <a href="${tel}">${C.phone}</a></span></p>
-            <div class="fm-acts"><a class="btn red" href="#lien-he" data-quote="${isPart ? "phu-tung" : m.id}">${isPart ? "Nhận tư vấn" : "Nhận tư vấn máy này"}</a>${zaloBtn("line", m.id)}</div>
+            ${specList.length ? chips(specList) : ""}
+            <div class="md-lead">${leadHtml}</div>
+            <div class="md-quote-box">
+              <p class="md-price"><span>Giá: <b>Liên hệ</b></span><span class="md-hotline">Hotline <a href="${tel}">${C.phone}</a></span></p>
+              <p class="md-trust">Chế tạo theo mẫu sản phẩm &amp; số màu thực tế của xưởng quý khách.</p>
+              <div class="fm-acts"><a class="btn red" href="#lien-he" data-quote="${isPart ? "phu-tung" : m.id}">${isPart ? "Nhận tư vấn" : "Nhận tư vấn máy này"}</a>${zaloBtn("line", m.id)}</div>
+            </div>
           </div>
         </div>
-        ${isPart ? "" : `<div class="md-spec">
-          <h2 class="h2-sm">Thông số kỹ thuật</h2>
-          <table class="spec"><tbody>${specRows(m).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
-          <p class="note">${m.specs ? "Thông số theo bảng của công ty, là số liệu mẫu, có thể khác tùy yêu cầu. Thông số chi tiết sẽ được gửi khi tư vấn." : "Thông số mẫu, chờ công ty gửi số liệu thật."}</p>
-        </div>`}`;
+        ${hasDetails ? `<div class="md-details"><div class="md-layout"><div class="md-main">
+          ${toc.length >= 2 ? `<nav class="md-toc" aria-label="Mục lục chi tiết sản phẩm">${toc.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>` : ""}
+          ${specRowsList.length ? `<section class="md-block md-spec" id="thong-so" aria-labelledby="spec-title">
+            <div class="md-block-head"><div><p class="eyebrow">Thông số kỹ thuật</p><h2 id="spec-title" class="h2-sm">Bảng thông số máy</h2></div><span class="md-count">${specRowsList.length} thông số</span></div>
+            <div class="md-spec-card"><table class="spec"><tbody>${specRowsList.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
+            <p class="note">${m.specs ? "Thông số theo bảng của công ty, là số liệu mẫu, có thể khác tùy yêu cầu. Thông số chi tiết sẽ được gửi khi tư vấn." : "Thông số mẫu, chờ công ty gửi số liệu thật."}</p>
+          </section>` : ""}
+          ${opCards.length ? `<section class="md-block" id="cau-tao-van-hanh" aria-labelledby="op-title">
+            <div class="md-block-head"><div><p class="eyebrow">Cấu tạo &amp; vận hành</p><h2 id="op-title" class="h2-sm">Mô tả chi tiết &amp; nguyên lý hoạt động</h2></div></div>
+            <div class="md-cards">${opCards.map(([i, t, b]) => `<article class="md-card"><div class="md-card-top"><span class="md-ic" aria-hidden="true">${ic(i)}</span><h3>${t}</h3></div><div class="md-card-body"><p>${esc(b)}</p></div></article>`).join("")}</div>
+          </section>` : ""}
+          ${polCards.length ? `<section class="md-block" id="chinh-sach-cam-ket" aria-labelledby="pol-title">
+            <div class="md-block-head"><div><p class="eyebrow">Chính sách &amp; cam kết</p><h2 id="pol-title" class="h2-sm">Bảo hành, lắp đặt &amp; hậu mãi</h2></div></div>
+            <div class="md-cards md-policy">${polCards.map(([i, t, b, extra]) => `<article class="md-card"><div class="md-card-top"><span class="md-ic" aria-hidden="true">${ic(i)}</span><h3>${t}</h3></div><div class="md-card-body"><p>${esc(b)}</p>${extra}</div></article>`).join("")}</div>
+          </section>` : ""}
+        </div>
+        <aside class="md-aside" aria-label="Tư vấn nhanh"><div class="md-aside-card">
+          <p class="md-aside-k">Tư vấn cấu hình</p>
+          <h3>${esc(m.name)}</h3>
+          ${specList.length ? `<p class="md-aside-specs">${esc(specList.join(" · "))}</p>` : ""}
+          ${toc.length >= 2 ? `<ul class="md-aside-nav">${toc.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>` : ""}
+          <p class="md-aside-tel">Hotline: <a href="${tel}">${C.phone}</a></p>
+          <a class="btn red sm" href="#lien-he" data-quote="${m.id}">Nhận báo giá</a>
+          ${zaloBtn("line sm", m.id)}
+        </div></aside>
+        </div></div>` : ""}`;
       const pool = isPart ? D.parts : D.machines;
       if (isPart) $("#cung-nhom h2").textContent = "Phụ tùng khác";
       const same = pool.filter((x) => x.cat === m.cat && x !== m);

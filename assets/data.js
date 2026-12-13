@@ -68,7 +68,19 @@ window.DAMECO = {
     { id: "flexo-1-mau-ban-tu-dong", video: "uRwdKGs2Lbc", name: "Máy in Flexo 1 màu bán tự động", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 170, speed: "0–50 m/phút",
       photos: [["m1-btd", 920, 1203, 59.5]], specs: [["Tốc độ tối đa", "50 m/phút"], ["Khổ in tối đa", "170 mm"], ["Kiểu in", "In hình, chữ; không in được dạng tram hoặc nền"]] },
     { id: "flexo-2-mau-ban-tu-dong", video: "uRwdKGs2Lbc", name: "Máy in Flexo 2 màu bán tự động", cat: "khan-lanh", colors: 2, tech: "Flexo", auto: "Bán tự động", width: 170, speed: "0–50 m/phút",
-      photos: [["m2-btd-b", 855, 1247, 58.3], ["m2-btd", 1014, 1600, 54.1], ["m2-studio-b", 886, 1400, 54.1]], specs: [["Chức năng", "In Flexo 1 màu hoặc 2 màu"], ["Tốc độ tối đa", "50 m/phút"], ["Khổ in tối đa", "170 mm"], ["Kiểu in", "In hình, chữ; không in được dạng tram hoặc nền"]] },
+      photos: [["m2-btd-b", 855, 1247, 58.3], ["m2-btd", 1014, 1600, 54.1], ["m2-studio-b", 886, 1400, 54.1]],
+      specs: [["Chức năng", "In Flexo 1 màu hoặc 2 màu"], ["Tốc độ tối đa", "50 m/phút"], ["Khổ in tối đa", "170 mm"], ["Kiểu in", "In hình, chữ; không in được dạng tram hoặc nền"]],
+      details: {
+        mechanism: "Công nhân gá cuộn màng, lắp bản in, pha mực và căn chỉnh vị trí ban đầu. Khi khởi động, hệ thống kéo màng, truyền mực qua trục Anilox và cuộn thu thành phẩm tự động chạy liên tục; thông thường chỉ cần 1 công nhân đứng kiểm tra và thay cuộn.",
+        structure: "Khung thép gia công chắc chắn hạn chế rung lắc khi vận hành; cụm trục truyền động kết hợp biến tần điều chỉnh tốc độ từ 0–50 m/phút, giúp in logo và chữ rõ nét trên màng khăn lạnh khổ tối đa 170 mm.",
+        audience: "Phù hợp cho xưởng sản xuất khăn lạnh, khăn ướt vừa và nhỏ cần chủ động in logo 1–2 màu theo đơn hàng riêng mà không phụ thuộc gia công ngoài.",
+      },
+      policy: {
+        warranty: "Hướng dẫn, bảo hành và hỗ trợ kỹ thuật trực tiếp qua điện thoại, Zalo trong quá trình vận hành; thời hạn và phạm vi bảo hành được xác nhận cụ thể theo từng hợp đồng chế tạo máy.",
+        install: "Công ty giao máy, lắp đặt tận nơi tại xưởng của quý khách và hướng dẫn công nhân vận hành, căn chỉnh cho đến khi chạy ổn định.",
+        parts: "Máy được chế tạo trong nước nên trục phim in, dao gạt mực (loại 30 mm và 50 mm), băng keo dán bản phim luôn sẵn sàng cung cấp và thay thế nhanh.",
+        partsLink: true,
+      } },
     // group not confirmed: the folder name gives no product; khăn lạnh is the company's main line
     { id: "flexo-1-mau-kho-350", name: "Máy in Flexo 1 màu bán tự động khổ 350 mm", cat: "khan-lanh", colors: 1, tech: "Flexo", auto: "Bán tự động", width: 350, speed: null,
       photos: [["m1-350", 985, 1400, 54.5], ["m1-350-front", 998, 1400, 52.6]] },
