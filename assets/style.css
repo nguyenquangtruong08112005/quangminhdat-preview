@@ -667,7 +667,7 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 @media (max-width:640px){.steps.next{grid-template-columns:minmax(0,1fr)}.wait .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.dc-main svg{animation:none;stroke-dashoffset:0}}
 /* R3-09: running text starts each paragraph indented, like written prose (client: the whole site) */
-.prose p{text-indent:1.5em}
+.about p,.prose p{text-indent:1.5em}
 /* R3-08: the bread-bag card shows the channel clip's frame until there is a studio photo */
 .mc-clip img{width:100%;height:100%;object-fit:cover}
 .mc-clip img.lb{transform:scale(1.28)}
