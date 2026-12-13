@@ -177,6 +177,60 @@
   }
   mobileMenu();
 
-  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind,
+  // Per-cell 3D parallax/tilt for honeycomb clusters (.comb in hero and thank-you pages)
+  function initCombTilt() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+    $$(".comb, .done-comb").forEach((comb) => {
+      const reset = () => {
+        $$(".hc", comb).forEach((c) => {
+          c.style.transform = "";
+          c.classList.remove("is-tilted");
+          const inn = c.firstElementChild;
+          if (inn) { inn.style.transform = ""; inn.style.setProperty("--glare", "0"); }
+        });
+        $$(".hx", comb).forEach((x) => { x.style.transform = ""; });
+      };
+      comb.addEventListener("pointermove", (e) => {
+        const px = e.clientX, py = e.clientY;
+        $$(".hc", comb).forEach((c) => {
+          const r = c.getBoundingClientRect();
+          const dx = px - (r.left + r.width / 2);
+          const dy = py - (r.top + r.height / 2);
+          const dist = Math.hypot(dx, dy);
+          const inside = px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
+          const inn = c.firstElementChild;
+          if (inside) {
+            const nx = Math.max(-1, Math.min(1, dx / (r.width * 0.5 || 1)));
+            const ny = Math.max(-1, Math.min(1, dy / (r.height * 0.5 || 1)));
+            c.style.transform = `rotateX(${(-ny * 14).toFixed(2)}deg) rotateY(${(nx * 14).toFixed(2)}deg) translateZ(18px) scale(1.045)`;
+            c.classList.add("is-tilted");
+            if (inn && inn.tagName !== "svg") {
+              inn.style.transform = `translate(${(-nx * 5).toFixed(2)}px,${(-ny * 5).toFixed(2)}px)`;
+              inn.style.setProperty("--mx", `${((px - r.left) / (r.width || 1) * 100).toFixed(1)}%`);
+              inn.style.setProperty("--my", `${((py - r.top) / (r.height || 1) * 100).toFixed(1)}%`);
+              inn.style.setProperty("--glare", "1");
+            }
+          } else {
+            const w = Math.max(0.15, 1 - dist / 420);
+            const nx = Math.max(-1, Math.min(1, dx / 180));
+            const ny = Math.max(-1, Math.min(1, dy / 180));
+            c.style.transform = `rotateX(${(-ny * 5 * w).toFixed(2)}deg) rotateY(${(nx * 5 * w).toFixed(2)}deg)`;
+            c.classList.remove("is-tilted");
+            if (inn) { inn.style.transform = ""; inn.style.setProperty("--glare", "0"); }
+          }
+        });
+        $$(".hx", comb).forEach((x) => {
+          const r = x.getBoundingClientRect();
+          const tx = Math.max(-1, Math.min(1, (px - (r.left + r.width / 2)) / 240)) * 5;
+          const ty = Math.max(-1, Math.min(1, (py - (r.top + r.height / 2)) / 240)) * 5;
+          x.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px)`;
+        });
+      });
+      comb.addEventListener("pointerleave", reset);
+    });
+  }
+  initCombTilt();
+
+  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind, initCombTilt,
     tel: `tel:${C.phoneRaw}`, zalo: `https://zalo.me/${C.phoneRaw}`, logo: (full = true) => window.damecoLogo(full) };
 })();

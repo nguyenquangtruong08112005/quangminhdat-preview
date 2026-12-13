@@ -120,7 +120,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
   set("#steps", [
     ["message", "Gửi mẫu sản phẩm", "Quý khách gửi ảnh hoặc mẫu sản phẩm cần in, số màu và khổ in qua Zalo, hoặc gửi trực tiếp sản phẩm mẫu đến công ty."],
     ["receipt", "Tư vấn, báo giá", "Bộ phận kỹ thuật tư vấn cấu hình máy phù hợp và gửi báo giá đến quý khách."],
-    ["play", "Tư vấn và sắp xếp lịch xem máy", "Hỗ trợ khách hàng xem máy vận hành tùy theo tiến độ sản xuất và bàn giao."],
+    ["play", "Xem máy trực tiếp", "Hỗ trợ khách hàng xem máy vận hành tùy theo tiến độ sản xuất và bàn giao."],
     ["ruler", "Thiết kế bản vẽ kỹ thuật", "Bộ phận kỹ thuật thiết kế bản vẽ theo mẫu sản phẩm của quý khách, sau đó chế tạo, lắp đặt và chạy thử máy."],
     ["check", "Bàn giao, hướng dẫn vận hành", "Bàn giao máy, hướng dẫn vận hành, sử dụng máy và nghiệm thu sản phẩm cùng quý khách."],
   ].map(([i, t, d], n) => `<li class="step" style="--n:${n}"><span class="step-n">${ic(i)}</span><span class="step-k">Bước ${n + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join(""));
@@ -397,19 +397,31 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     // a wrapper that holds a grid is split down to it (product filter, machine page, article sidebar)
     const walk = (el) => (el.matches(GRIDS) ? items.push(...el.children) : el.querySelector(GRIDS) ? [...el.children].forEach(walk) : items.push(el));
     $$("main section:not(.hero) .wrap > *").forEach(walk);
+    const reveal = (el, delayIdx = 0) => {
+      if (!el.classList.contains("rv") || el.classList.contains("in")) return;
+      el.style.setProperty("--i", Math.min(delayIdx, 3));
+      el.classList.add("in");
+      const clear = () => { el.classList.remove("rv", "in"); el.style.removeProperty("--i"); };
+      const done = (ev) => { if (ev.target !== el) return; clear(); el.removeEventListener("transitionend", done); };
+      el.addEventListener("transitionend", done);
+      setTimeout(clear, 550);
+    };
     const io = new IntersectionObserver((list) => {
       let k = 0;
       list.forEach((e) => {
-        if (!e.isIntersecting) return;
+        if (!e.isIntersecting && e.boundingClientRect.top >= innerHeight) return;
         const el = e.target;
         io.unobserve(el);
         if (el.matches(".steps")) return el.classList.add("go");
-        el.style.setProperty("--i", Math.min(k++, 5));
-        el.classList.add("in");
-        const done = (ev) => { if (ev.target !== el) return; el.classList.remove("rv", "in"); el.removeEventListener("transitionend", done); };
-        el.addEventListener("transitionend", done);
+        reveal(el, e.boundingClientRect.top < 0 ? 0 : k++);
       });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 120px 0px" });
+    const checkPassed = () => {
+      $$("main .rv:not(.in)").forEach((el) => {
+        if (el.getBoundingClientRect().top < innerHeight + 80) { io.unobserve(el); reveal(el, 0); }
+      });
+    };
+    window.addEventListener("scroll", checkPassed, { passive: true });
     items.forEach((el) => {
       if (el.matches(".steps") || el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add("rv");

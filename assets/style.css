@@ -2,6 +2,7 @@
    red #ED1F24 for actions, no yellow in the UI (user 07/12: it is not a brand colour); pale yellow only marks draft notes. Be Vietnam Pro 900 uppercase headings. */
 :root{
   --bg:#edf1fb; --bg-2:#e0e7f8; --card:#fff; --ink:#151a3d; --sub:#4f5571; --rule:#cdd6ee; /* greys tinted toward the header blue (user 06/12, option B) */
+  --nav-h:72px;
   --navy:#293189; --navy-d:#1d2366; --red:#ed1f24; --red-btn:#d7141a; --red-d:#b30f14;
   --lg-red:#ed1f24; --lg-blue:#293189;
   --font:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
@@ -64,12 +65,16 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* hero: the client's studio shots on a pointy-top hex lattice, three uneven rows (client C2-6a, C2-26; user 06/12),
    padded at build time to the cell's shape; app.js places them and fills free lattice points with small hexes */
-.comb{grid-area:comb;position:relative;width:min(100% + 64px,(100svh - 150px) * 1.039);aspect-ratio:3/2.887;align-self:center;justify-self:center} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
-.hc,.hx{position:absolute;aspect-ratio:.866/1;clip-path:var(--hex-point);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) both}
-.hc{background:linear-gradient(#bfbfbf,#bebebe 50%,#b7b7b7)} /* R4-01: the photos' studio grey, where a fitted photo leaves the cell edge */
-.hc>span{position:absolute;inset:0;overflow:hidden}
+.comb{grid-area:comb;position:relative;width:min(100% + 64px,(100dvh - 150px) * 1.039);aspect-ratio:3/2.887;align-self:center;justify-self:center;perspective:950px;transform-style:preserve-3d} /* user 06/12 "to thật to": reaches into the right margin (the wrap leaves at least 88px) */
+.done-comb{perspective:950px;transform-style:preserve-3d}
+.hc,.hx{position:absolute;aspect-ratio:.866/1;clip-path:var(--hex-point);animation:pop .7s calc(var(--d) * 90ms + .15s) cubic-bezier(.2,.9,.25,1.15) backwards}
+.hc{background:linear-gradient(#bfbfbf,#bebebe 50%,#b7b7b7);transform-style:preserve-3d;will-change:transform;transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease} /* R4-01: the photos' studio grey, where a fitted photo leaves the cell edge */
+.hc.is-tilted{z-index:4;filter:drop-shadow(0 16px 24px rgba(21,26,61,.26))}
+.hc>span{position:absolute;inset:0;overflow:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.hc>span::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.32),transparent 62%);opacity:var(--glare,0);transition:opacity .22s ease}
 .hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hc img.fit{inset:auto;height:auto;max-width:none}
+.hx{will-change:transform;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .hx-w{background:var(--card)} .hx-g{background:var(--rule)}
 
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
@@ -118,7 +123,11 @@ h2{font:900 clamp(24px,2.4vw,34px)/1.15 var(--font);text-transform:uppercase;col
 .ph:hover img{transform:scale(1.025)}
 .ph.wide{border-radius:12px;aspect-ratio:16/9}
 /* about block: a tall workshop photo with one machine on white across its corner (client C2-10, C2-25); the ring is the section colour */
-.ab-photo{aspect-ratio:3/4;border-radius:12px;margin:0}
+.ab-photo{aspect-ratio:4/4.2;max-height:min(68dvh,580px);border-radius:12px;margin:0}
+.ab-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:clamp(16px,2.2dvh,24px) 0 0}
+.ab-stats>div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:clamp(12px,1.6dvh,16px) clamp(14px,1.6vw,18px)}
+.ab-stats dt{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 4px}
+.ab-stats dd{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
 .facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .facts li{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .facts li svg{margin-top:4px;color:var(--red-btn)}
@@ -168,6 +177,27 @@ img.lb{transform:scale(1.28)}
 @media (min-width:901px){
   .hero{padding-block:clamp(16px,2vw,32px) clamp(24px,2.5vw,40px)} /* user 06/12: the whole hero fits one screen */
   .hero h1{font-size:min(clamp(34px,4.2vw,62px),6svh)}
+  .home .hero,.home main>.sec{min-height:calc(100dvh - var(--nav-h));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(18px,2.8dvh,42px)}
+  .home .hero>.wrap,.home main>.sec>.wrap{width:min(100% - 176px,1240px)}
+  .home .sec-head{margin-bottom:clamp(14px,2.4dvh,32px)}
+  .home .sub{margin-top:clamp(8px,1.2dvh,14px)}
+  .home .hero-head{padding-top:clamp(4px,1dvh,18px)}
+  .home .hero h1{font-size:clamp(28px,min(3.9vw,5.4dvh),58px)}
+  .home .hero .hero-list{margin-top:clamp(12px,2dvh,26px);gap:clamp(8px,1.2dvh,12px)}
+  .home .hero-btns{margin-top:clamp(14px,2.2dvh,26px)}
+  .home .comb{width:min(100% + 48px,(100dvh - var(--nav-h) - 52px) * 1.02)}
+  .home .xuong{gap:clamp(24px,4vw,56px)}
+  .home #noi-bat .mc-pic{aspect-ratio:1/0.9;max-height:34dvh}
+  .home #noi-bat .mc-body{padding:clamp(12px,1.5dvh,16px) clamp(14px,1.6vw,18px);gap:clamp(8px,1dvh,12px)}
+  .home #san-pham .gi{padding:clamp(12px,1.8dvh,20px) 4px}
+  .home #may .sh{padding:clamp(10px,1.4dvh,16px) clamp(12px,1.4vw,16px);gap:clamp(6px,.9dvh,8px)}
+  .home #may .sh-pic{aspect-ratio:4/3;max-height:21dvh;width:100%}
+  .home #cau-hoi .faq{gap:clamp(8px,1.1dvh,12px)}
+  .home #cau-hoi .faq summary{padding:clamp(12px,1.6dvh,18px) 20px}
+  .home #cau-hoi .faq-a{padding:0 20px clamp(12px,1.6dvh,18px)}
+  .home #lien-he .form{padding:clamp(16px,2.2dvh,30px);gap:clamp(10px,1.3dvh,14px)}
+  .home #lien-he .form input,.home #lien-he .form select{min-height:clamp(40px,4.8dvh,50px)}
+  .home #lien-he .form textarea{min-height:clamp(64px,7.5dvh,88px)}
 }
 @media (min-width:901px) and (max-width:1279px){.hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}} /* narrower screens: the text needs half the row */
 @media (max-width:1100px){
@@ -176,7 +206,9 @@ img.lb{transform:scale(1.28)}
   .mx{column-gap:24px}
 }
 @media (max-width:900px){
+  :root{--nav-h:64px}
   html{scroll-padding-top:78px}
+  .ab-photo{aspect-ratio:4/3;max-height:none}
   .top-row{min-height:64px;gap:12px}
   .top-call{margin-left:auto}
   .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "list" "call" "comb";grid-template-rows:none} /* text and actions first, photos after */
@@ -211,7 +243,7 @@ img.lb{transform:scale(1.28)}
   .facts .facts-btns .btn{flex:1 1 100%}
 }
 /* scroll-in (app.js adds .rv below the fold, then .in when it enters view); "main" outranks the cards' own transition until app.js removes .rv */
-main .rv{opacity:0;translate:0 28px;transition:opacity .7s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+main .rv{opacity:0;translate:0 14px;transition:opacity .32s cubic-bezier(.2,.8,.2,1),translate .32s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 25ms)}
 main .rv.in{opacity:1;translate:none}
 /* sub-page entrance: the title band and the first content block rise once on load (CSS only, so no flash before app.js runs; backwards fill leaves no transform behind) */
 .page-head .wrap>*,.page-head+.sec>.wrap{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
@@ -478,7 +510,7 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 .sh-go{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:var(--red-btn)}
 .sh:hover{background:var(--bg)}
 .sh:hover img.cut{transform:translate(calc(-50% + var(--dx,0%)),-50%) scale(1.03)}
-.sh-cta{align-content:center;gap:14px;background:var(--navy);color:#fff}
+.sh-cta{grid-column:span 2;align-content:center;justify-items:start;gap:14px;padding:clamp(20px,2.4vw,30px);background:var(--navy);color:#fff}
 .sh-cta b{font-size:clamp(20px,1.8vw,24px);font-weight:900;line-height:1.2;text-transform:uppercase}
 .sh-cta span:not(.sh-go){color:#cfd3f0;font-size:15.5px}
 .sh-cta .sh-go{color:#fff}
@@ -652,7 +684,7 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
 @media (max-width:640px){.steps.next{grid-template-columns:minmax(0,1fr)}.wait .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.dc-main svg{animation:none;stroke-dashoffset:0}}
 /* R3-09: running text starts each paragraph indented, like written prose (client: the whole site) */
-.about p,.prose p{text-indent:1.5em}
+.prose p{text-indent:1.5em}
 /* R3-08: the bread-bag card shows the channel clip's frame until there is a studio photo */
 .mc-clip img{width:100%;height:100%;object-fit:cover}
 .mc-clip img.lb{transform:scale(1.28)}
