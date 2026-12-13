@@ -123,11 +123,7 @@ h2{font:900 clamp(24px,2.4vw,34px)/1.15 var(--font);text-transform:uppercase;col
 .ph:hover img{transform:scale(1.025)}
 .ph.wide{border-radius:12px;aspect-ratio:16/9}
 /* about block: a tall workshop photo with one machine on white across its corner (client C2-10, C2-25); the ring is the section colour */
-.ab-photo{aspect-ratio:4/4.2;max-height:min(68dvh,580px);border-radius:12px;margin:0}
-.ab-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:clamp(16px,2.2dvh,24px) 0 0}
-.ab-stats>div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:clamp(12px,1.6dvh,16px) clamp(14px,1.6vw,18px)}
-.ab-stats dt{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 4px}
-.ab-stats dd{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.ab-photo{aspect-ratio:4/3.2;max-height:360px;border-radius:12px;margin:0}
 .facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .facts li{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .facts li svg{margin-top:4px;color:var(--red-btn)}
@@ -177,27 +173,13 @@ img.lb{transform:scale(1.28)}
 @media (min-width:901px){
   .hero{padding-block:clamp(16px,2vw,32px) clamp(24px,2.5vw,40px)} /* user 06/12: the whole hero fits one screen */
   .hero h1{font-size:min(clamp(34px,4.2vw,62px),6svh)}
-  .home .hero,.home main>.sec{min-height:calc(100dvh - var(--nav-h));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(18px,2.8dvh,42px)}
-  .home .hero>.wrap,.home main>.sec>.wrap{width:min(100% - 176px,1240px)}
-  .home .sec-head{margin-bottom:clamp(14px,2.4dvh,32px)}
-  .home .sub{margin-top:clamp(8px,1.2dvh,14px)}
+  .home .hero{min-height:calc(100dvh - var(--nav-h));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(18px,2.8dvh,42px)}
+  .home .hero>.wrap{width:min(100% - 176px,1240px)}
   .home .hero-head{padding-top:clamp(4px,1dvh,18px)}
   .home .hero h1{font-size:clamp(28px,min(3.9vw,5.4dvh),58px)}
   .home .hero .hero-list{margin-top:clamp(12px,2dvh,26px);gap:clamp(8px,1.2dvh,12px)}
   .home .hero-btns{margin-top:clamp(14px,2.2dvh,26px)}
   .home .comb{width:min(100% + 48px,(100dvh - var(--nav-h) - 52px) * 1.02)}
-  .home .xuong{gap:clamp(24px,4vw,56px)}
-  .home #noi-bat .mc-pic{aspect-ratio:1/0.9;max-height:34dvh}
-  .home #noi-bat .mc-body{padding:clamp(12px,1.5dvh,16px) clamp(14px,1.6vw,18px);gap:clamp(8px,1dvh,12px)}
-  .home #san-pham .gi{padding:clamp(12px,1.8dvh,20px) 4px}
-  .home #may .sh{padding:clamp(10px,1.4dvh,16px) clamp(12px,1.4vw,16px);gap:clamp(6px,.9dvh,8px)}
-  .home #may .sh-pic{aspect-ratio:4/3;max-height:21dvh;width:100%}
-  .home #cau-hoi .faq{gap:clamp(8px,1.1dvh,12px)}
-  .home #cau-hoi .faq summary{padding:clamp(12px,1.6dvh,18px) 20px}
-  .home #cau-hoi .faq-a{padding:0 20px clamp(12px,1.6dvh,18px)}
-  .home #lien-he .form{padding:clamp(16px,2.2dvh,30px);gap:clamp(10px,1.3dvh,14px)}
-  .home #lien-he .form input,.home #lien-he .form select{min-height:clamp(40px,4.8dvh,50px)}
-  .home #lien-he .form textarea{min-height:clamp(64px,7.5dvh,88px)}
 }
 @media (min-width:901px) and (max-width:1279px){.hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}} /* narrower screens: the text needs half the row */
 @media (max-width:1100px){
@@ -374,8 +356,8 @@ main .rv.in{opacity:1;translate:none}
 .fm h3 a,.pc h3 a,.vid h3 a{color:inherit;text-decoration:none}
 .fm h3 a:hover,.pc h3 a:hover,.vid h3 a:hover{color:var(--red-btn);text-decoration:underline}
 .form .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.form .chk{display:flex;align-items:center;gap:10px;font-weight:500}
-.form .chk input{flex:none;width:22px;height:22px;min-height:0;padding:0;accent-color:var(--navy)}
+.form .chk{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.45}
+.form .chk input{flex:none;width:20px;height:20px;min-height:0;margin-top:2px;padding:0;accent-color:var(--navy)}
 .consent{font-size:14px;color:var(--sub)}
 .consent a{color:var(--navy);font-weight:600}
 .page-head .sub{margin-top:12px}
@@ -413,6 +395,7 @@ main .rv.in{opacity:1;translate:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){.xlinks{grid-template-columns:minmax(0,1fr)}}
 .prose{max-width:72ch;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:17.5px}
+.prose ul{margin:0;padding-left:22px;display:grid;gap:8px}
 .prose a{overflow-wrap:anywhere}
 .prose h2{font:800 clamp(22px,2.2vw,28px)/1.25 var(--font);color:var(--navy);margin-top:12px}
 .prose .note{justify-self:start;margin-top:0}

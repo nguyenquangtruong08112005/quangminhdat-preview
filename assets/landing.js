@@ -87,6 +87,8 @@
       e.preventDefault();
       const phone = f.querySelector("[name=phone]");
       if (phone && !/^[0-9 +.]{9,14}$/.test(phone.value.trim())) { phone.focus(); toast("Số điện thoại chưa đúng, vui lòng kiểm tra lại."); return; }
+      const consent = f.querySelector("[name=consent]");
+      if (consent && !consent.checked) { consent.focus(); toast("Quý khách vui lòng đánh dấu đồng ý Chính sách bảo mật."); return; }
       const may = f.querySelector("[name=machine]")?.value; // only the machine id travels in the URL, never personal data
       location.href = "cam-on.html" + (may ? "?may=" + encodeURIComponent(may) : ""); // demo: the real site saves the entry and emails the company first
     });
