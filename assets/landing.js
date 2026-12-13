@@ -309,6 +309,38 @@
       btn.addEventListener("click", () => { faq.classList.add("is-all"); btn.remove(); });
     }
 
+    // Live indicator dots for mobile horizontal snap-carousels (.feat, .home #may .mx, .home #vids)
+    $$(".home .feat, .home #may .mx, .home #vids").forEach((track) => {
+      const items = [...track.children].filter((el) => !el.hidden);
+      if (items.length < 2 || track.dataset.mDotsInit) return;
+      track.dataset.mDotsInit = "1";
+      const dots = document.createElement("div");
+      dots.className = "m-dots vp-mobile";
+      dots.setAttribute("aria-hidden", "true");
+      dots.innerHTML = items.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ""}></i>`).join("");
+      track.insertAdjacentElement("afterend", dots);
+      const pills = [...dots.children];
+      const sync = () => {
+        const sl = track.scrollLeft;
+        const maxSl = track.scrollWidth - track.clientWidth;
+        let idx = 0;
+        if (maxSl > 8 && sl >= maxSl - 12) idx = pills.length - 1;
+        else if (sl > 12) {
+          let best = Infinity;
+          items.forEach((el, i) => {
+            const d = Math.abs(el.offsetLeft - sl - 20);
+            if (d < best) { best = d; idx = i; }
+          });
+        }
+        pills.forEach((p, i) => p.classList.toggle("is-on", i === idx));
+      };
+      let raf = 0;
+      track.addEventListener("scroll", () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = 0; sync(); });
+      }, { passive: true });
+    });
+
     if (!document.body.dataset.mMapInit) {
       document.body.dataset.mMapInit = "1";
       document.addEventListener("click", (e) => {
@@ -324,8 +356,119 @@
       });
     }
   }
+
+  // Site-wide micro-interactions: scroll progress bar, topbar elevation, subtle parallax, back-to-top button, and click ripples
+  function initEffects() {
+    if (document.body.dataset.fxInit) return;
+    document.body.dataset.fxInit = "1";
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let prog = $("#scroll-prog");
+    if (!prog) {
+      prog = document.createElement("div");
+      prog.id = "scroll-prog";
+      prog.className = "scroll-prog";
+      prog.setAttribute("aria-hidden", "true");
+      document.body.appendChild(prog);
+    }
+
+    let topBtn = $("#to-top");
+    if (!topBtn) {
+      topBtn = document.createElement("button");
+      topBtn.id = "to-top";
+      topBtn.type = "button";
+      topBtn.className = "to-top";
+      topBtn.setAttribute("aria-label", "Lên đầu trang");
+      topBtn.title = "Lên đầu trang";
+      topBtn.innerHTML = '<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+      document.body.appendChild(topBtn);
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+    }
+
+    const topbar = $(".top");
+    const updateScroll = () => {
+      const y = window.scrollY || 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      document.documentElement.style.setProperty("--prog", p.toFixed(4));
+      if (!reduced) document.documentElement.style.setProperty("--sy", `${Math.min(y, 600)}px`);
+      topbar?.classList.toggle("is-scrolled", y > 12);
+      topBtn.classList.toggle("is-on", y > 360);
+    };
+    let sRaf = 0;
+    window.addEventListener("scroll", () => {
+      if (sRaf) return;
+      sRaf = requestAnimationFrame(() => { sRaf = 0; updateScroll(); });
+    }, { passive: true });
+    updateScroll();
+
+    if (!reduced) {
+      const RIP_SEL = ".btn,.dock a,.mm-btn,.pg,.fchip,.m-cchip,.m-quick-contact a,.m-faq-more,.m-form-toggle,.m-map-btn,.m-all-btn,.dir-ic,.to-top,.sh";
+      document.addEventListener("pointerdown", (e) => {
+        if (e.button > 0) return;
+        const target = e.target.closest(RIP_SEL);
+        if (!target || target.disabled) return;
+        const r = target.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const size = Math.max(r.width, r.height) * 2.1;
+        const rip = document.createElement("span");
+        rip.className = "rip";
+        rip.style.width = rip.style.height = `${size}px`;
+        rip.style.left = `${(e.clientX || r.left + r.width / 2) - r.left}px`;
+        rip.style.top = `${(e.clientY || r.top + r.height / 2) - r.top}px`;
+        target.appendChild(rip);
+        const drop = () => rip.remove();
+        rip.addEventListener("animationend", drop, { once: true });
+        setTimeout(drop, 600);
+      });
+    }
+  }
+
+  // Image loading skeletons across cards, workshop gallery, About photo, videos, and articles
+  function initSkeletons() {
+    $$(".mc-pic img, .sh-pic img, .ab-photo img, .yt img, .post-pic img, .md-ph img, .ph img").forEach((img) => {
+      const box = img.closest(".mc-pic, .sh-pic, .ab-photo, .yt, .post-pic, .md-ph, .ph");
+      if (!box || img.dataset.skelDone) return;
+      if (img.complete) {
+        img.dataset.skelDone = "1";
+        box.classList.remove("is-skel");
+        return;
+      }
+      box.classList.add("is-skel");
+      const clear = () => {
+        img.dataset.skelDone = "1";
+        box.classList.remove("is-skel");
+      };
+      img.addEventListener("load", clear, { once: true });
+      img.addEventListener("error", clear, { once: true });
+      setTimeout(clear, 2500);
+    });
+    const main = $("main");
+    if (main && !main.dataset.skelObs && "MutationObserver" in window) {
+      main.dataset.skelObs = "1";
+      new MutationObserver(() => initSkeletons()).observe(main, { childList: true, subtree: true });
+    }
+  }
+
+  // Staggered card pop-in entrance after interactive filtering (respects reduced motion)
+  function stagger(container, sel = ":scope > *") {
+    if (!container || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = $$(sel, container);
+    els.forEach((el) => el.classList.remove("pop-in"));
+    if (els.length) void container.offsetWidth;
+    els.forEach((el, i) => {
+      el.style.setProperty("--si", Math.min(i, 10));
+      el.classList.add("pop-in");
+      const done = () => { el.classList.remove("pop-in"); el.style.removeProperty("--si"); };
+      el.addEventListener("animationend", done, { once: true });
+      setTimeout(done, 650);
+    });
+  }
+
+  initEffects();
+  initSkeletons();
   initMobileUX();
 
-  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind, initCombTilt, initMobileUX,
+  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind, initCombTilt, initMobileUX, initEffects, initSkeletons, stagger,
     tel: `tel:${C.phoneRaw}`, zalo: `https://zalo.me/${C.phoneRaw}`, logo: (full = true) => window.damecoLogo(full) };
 })();

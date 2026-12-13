@@ -91,15 +91,21 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     set("#comb", html);
   }
 
-  // about (client C2-10b–d, 05/12): full 3 paragraphs on desktop, concise version on mobile (matches wp-admin toggle)
+  // about (client C2-10b–d, 05/12): full 3 paragraphs on desktop & dedicated About page; concise summary on mobile homepage
   if ($("#about")) {
     const aboutDesktop = `<p>Công ty được thành lập với định hướng: cung cấp các giải pháp công nghệ, thiết bị và chế tạo máy để đáp ứng yêu cầu phát triển của ngành cơ khí trong nước, đồng thời từng bước nâng cao công nghệ chế tạo máy tại Việt Nam, thay thế các sản phẩm nhập ngoại và xuất khẩu đi các nước.</p>
       <p>Thế mạnh của công ty là máy in Flexo, trục đồng từ 1 đến 4 màu (khăn ướt, túi bánh mì, túi chống ẩm…). Có thể đáp ứng chế tạo máy móc theo yêu cầu in ấn của khách hàng về số màu in, khổ in và các bộ phận đi kèm.</p>
       <p>Ngoài ra, chúng tôi còn cung cấp linh kiện, phụ tùng máy móc thay thế trong ngành in ấn.</p>`;
     const aboutMobile = `<p>Thành lập từ năm 2020 tại Bình Chánh (TP.HCM), DAMECO chuyên thiết kế, chế tạo máy in Flexo và trục đồng 1–4 màu theo mẫu sản phẩm của xưởng (khăn ướt, nilon, túi giấy…), đồng thời cung cấp đầy đủ phụ tùng thay thế trong nước.</p>`;
-    $("#about").classList.remove("about");
-    $("#about").innerHTML = `<div class="about vp-desktop">${aboutDesktop}</div><div class="about vp-mobile">${aboutMobile}</div>`
-      + (document.body.classList.contains("home") ? `<a class="m-more-link vp-mobile" href="gioi-thieu.html">Xem giới thiệu đầy đủ →</a>` : "");
+    const isHome = document.body.classList.contains("home");
+    if (isHome) {
+      $("#about").classList.remove("about");
+      $("#about").innerHTML = `<div class="about vp-desktop">${aboutDesktop}</div><div class="about vp-mobile">${aboutMobile}</div>`
+        + `<a class="m-more-link vp-mobile" href="gioi-thieu.html">Xem giới thiệu đầy đủ →</a>`;
+    } else {
+      $("#about").classList.add("about");
+      $("#about").innerHTML = aboutDesktop;
+    }
   }
 
   const byId = (id) => D.machines.find((m) => m.id === id);
@@ -207,12 +213,14 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     const all = D.videos;
     const groups = [{ id: "", short: "Tất cả" }, ...D.categories.filter((c) => all.some((v) => v.cat === c.id))];
     let cur = "";
-    const render = () => {
+    const render = (animate) => {
       set("#v-filter", groups.map((g) => `<button type="button" class="fchip" data-vg="${g.id}" aria-pressed="${g.id === cur}">${esc(g.short)}</button>`).join(""));
       vlist.innerHTML = all.filter((v) => !cur || v.cat === cur).map(vid).join("");
+      if (animate) window.L.stagger?.(vlist);
+      window.L.initSkeletons?.();
     };
-    $("#v-filter").addEventListener("click", (e) => { const b = e.target.closest("[data-vg]"); if (b) { cur = b.dataset.vg; render(); } });
-    render();
+    $("#v-filter").addEventListener("click", (e) => { const b = e.target.closest("[data-vg]"); if (b) { cur = b.dataset.vg; render(true); } });
+    render(false);
   }
 
   // machine detail page (may.html?id=)
@@ -363,7 +371,11 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     // one row of toggle chips (user 06/12): a second tap clears the choice; a filter with one value is left out
     const dim = (key, list, label) => list.length < 2 ? "" : list.map((v) => `<button type="button" class="fchip" data-f="${key}" data-v="${esc(v)}" aria-pressed="${st[key] === v}">${esc(label(v))}</button>`).join("");
 
-    const render = () => {
+    const render = (animate) => {
+      const finish = () => {
+        if (animate) window.L.stagger?.($("#prod-grid"));
+        window.L.initSkeletons?.();
+      };
       const g = GROUPS.find((x) => x.id === st.nhom);
       set("#prod-groups", GROUPS.map((x) => `<button type="button" class="pg" data-g="${x.id}" aria-pressed="${x.id === st.nhom}"><span class="pg-ic" aria-hidden="true">${ic(x.id ? x.icon : "grid")}</span><span class="pg-l">${esc(x.name)}</span><span class="pg-s" aria-hidden="true">${esc(x.short || "Tất cả")}</span></button>`).join(""));
       $("#prod-title").textContent = g.name;
@@ -372,6 +384,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
       if (st.nhom === PARTS_CAT.id) {
         $("#prod-filters").hidden = true;
         set("#prod-grid", D.parts.map((p) => mcard(p)).join(""));
+        finish();
         return;
       }
       const inGroup = D.machines.filter((m) => !st.nhom || m.cat === st.nhom);
@@ -380,6 +393,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
         const clips = [...D.videos, ...D.otherVideos].filter((v) => v.cat === st.nhom);
         set("#prod-grid", `<div class="empty made"><h3>Máy làm theo mẫu sản phẩm của quý khách</h3><p>Nhóm này hiện chưa có máy mẫu trên website. Quý khách vui lòng gửi mẫu sản phẩm cần in, số màu và khổ in qua Zalo hoặc form báo giá, bộ phận kỹ thuật sẽ tư vấn cấu hình máy phù hợp.</p><div class="fm-acts"><a class="btn red sm" href="#lien-he" data-quote="">Gửi yêu cầu</a>${zaloBtn("line sm")}</div></div>`
           + (clips.length ? `<h3 class="grid-sub">Video trên kênh của công ty</h3>${clips.map(vid).join("")}` : ""));
+        finish();
         return;
       }
       const vals = (k) => [...new Set(inGroup.map((m) => m[k]).filter(Boolean))];
@@ -394,19 +408,22 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
       const list = inGroup.filter((m) => (!st.colors || m.colors === st.colors) && (!st.width || m.width === st.width) && (!st.auto || m.auto === st.auto));
       set("#prod-grid", list.length ? list.map((m) => mcard(m)).join("")
         : `<p class="empty">Hiện chưa có máy phù hợp với bộ lọc này. Quý khách vui lòng nhắn Zalo để được tư vấn máy làm theo yêu cầu.</p>`);
+      finish();
     };
     prod.addEventListener("click", (e) => {
       const b = e.target.closest("[data-g],[data-f],#f-reset");
       if (!b) return;
-      if (b.id === "f-reset") { st.colors = st.width = 0; st.auto = ""; render(); return; }
+      if (b.id === "f-reset") { st.colors = st.width = 0; st.auto = ""; render(true); return; }
       if (b.dataset.g !== undefined) { st.nhom = b.dataset.g; st.colors = st.width = 0; st.auto = ""; }
       else { const k = b.dataset.f, v = k === "auto" ? b.dataset.v : +b.dataset.v; st[k] = st[k] === v ? (k === "auto" ? "" : 0) : v; }
-      render();
+      render(true);
     });
-    render();
+    render(false);
   }
 
   window.L.bind();
+  window.L.initEffects?.();
+  window.L.initSkeletons?.();
   window.L.initMobileUX?.();
 
   // scroll-in motion for every page: blocks below the fold rise in once; cards that enter together follow each other.
