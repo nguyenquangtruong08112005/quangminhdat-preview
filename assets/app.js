@@ -24,7 +24,9 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
   document.documentElement.style.setProperty("--mark", `url("data:image/svg+xml,${encodeURIComponent(markSvg)}")`);
   const tc = $("#top-call");
   tc.href = tel; tc.setAttribute("aria-label", `Gọi ${C.phone}`); tc.innerHTML = `${ic("phone")}<span><b class="tc-l">Hotline: </b>${C.phone}</span>`;
-  set("#machine-select", machineOptions(qs.get("may") || qs.get("id") || "")); // ?may= from "Hỏi giá" on another page, ?id= on a machine page
+  const preId = qs.get("may") || qs.get("id") || "";
+  set("#machine-select", machineOptions(preId)); // ?may= from another page, ?id= on a product page
+  if (preId) window.L.syncQuoteProduct?.($("#quote-form"), preId);
   $$("a[data-zalo]:not([href])").forEach((a) => { a.href = zalo; });
 
   const q = encodeURIComponent(C.address);
@@ -55,7 +57,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     $("#foot-map").insertAdjacentHTML("beforebegin", `<button type="button" class="m-map-btn vp-mobile" aria-expanded="false">${ic("map")}<span>Xem bản đồ xưởng</span></button>`);
     $("#foot-map").innerHTML = `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(C.mapPlace)}&ftid=${C.mapFtid}&output=embed"></iframe><a class="foot-dir" target="_blank" rel="noopener" href="${mapUrl}" aria-label="Chỉ đường đến xưởng">${ic("map")}<span class="dir-lbl">Chỉ đường đến xưởng</span></a>`;
   }
-  set("#foot-bottom", `<span>© ${new Date().getFullYear()} ${esc(C.fullName)}</span><span>Bản demo giao diện, số liệu mẫu.</span><a href="tuyen-dung.html">Tuyển dụng</a><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>`);
+  set("#foot-bottom", `<span>© ${new Date().getFullYear()} ${esc(C.fullName)}</span><a href="tuyen-dung.html">Tuyển dụng</a><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>`);
   set("#pp-email", `<a href="mailto:${C.email}">${esc(C.email)}</a>`);
   // corner buttons (client R1-14): Zalo, Facebook, phone, YouTube; phones get the bottom bar instead
   set("#fab", [
@@ -64,7 +66,8 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     [tel, "fab-call", `Gọi ${C.phone}`, ic("phone"), ""],
     [C.youtube, "fab-yt", "Kênh YouTube công ty", ic("play"), ""],
   ].map(([h, c, l, inner, extra]) => `<a class="${c}" href="${h}"${h === tel ? "" : ' target="_blank" rel="noopener"'} aria-label="${l}" title="${l}"${extra}>${inner}</a>`).join(""));
-  set("#dock", `<a class="d-call" href="${tel}">${ic("phone")}Gọi điện</a><a class="d-zalo" href="${zalo}" target="_blank" rel="noopener" data-zalo="">${ic("message")}Nhắn Zalo</a><a class="d-quote" href="lien-he.html" data-quote="">Nhận báo giá</a>`);
+  const dockProductId = ($("#md") && (D.machines.find((x) => x.id === qs.get("id")) || D.parts.find((x) => x.id === qs.get("id")))?.id) || "";
+  set("#dock", `<a class="d-call" href="${tel}">${ic("phone")}Gọi điện</a><a class="d-zalo" href="${zalo}" target="_blank" rel="noopener" data-zalo="${esc(dockProductId)}">${ic("message")}Nhắn Zalo</a><a class="d-quote" href="lien-he.html" data-quote="${esc(dockProductId)}">Nhận báo giá</a>`);
 
   // ---- homepage
   if ($("#hero-zalo")) $("#hero-zalo").insertAdjacentHTML("afterbegin", ic("message"));
@@ -193,7 +196,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     if (curPost) {
       document.title = `${curPost.title} – ${C.fullName}`;
       $("#post-title").textContent = $("#post-crumb").textContent = curPost.title;
-      $("#post-date").textContent = `${curPost.date} · bài viết mẫu`;
+      $("#post-date").textContent = curPost.date;
       set("#post", video(curPost.video, curPost.title) + curPost.body.map((t) => `<p>${esc(t)}</p>`).join(""));
     } else set("#post", `<p class="empty">Rất tiếc, không tìm thấy bài viết này. <a class="link" href="tin-tuc.html">Xem tất cả bài viết</a></p>`);
   }
@@ -278,16 +281,16 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
             <div class="md-quote-box">
               <p class="md-price"><span>Giá: <b>Liên hệ</b></span><span class="md-hotline">Hotline <a href="${tel}">${C.phone}</a></span></p>
               <p class="md-trust">Chế tạo theo mẫu sản phẩm &amp; số màu thực tế của xưởng quý khách.</p>
-              <div class="fm-acts"><a class="btn red" href="#lien-he" data-quote="${isPart ? "phu-tung" : m.id}">${isPart ? "Nhận tư vấn" : "Nhận tư vấn máy này"}</a>${zaloBtn("line", m.id)}</div>
+              <div class="fm-acts"><a class="btn red" href="#lien-he" data-quote="${esc(m.id)}">${isPart ? "Nhận tư vấn" : "Nhận tư vấn máy này"}</a>${zaloBtn("line", m.id)}</div>
             </div>
           </div>
         </div>
-        ${hasDetails ? `<div class="md-details"><div class="md-layout"><div class="md-main">
+        ${hasDetails ? `<div class="md-details">
           ${toc.length >= 2 ? `<nav class="md-toc" aria-label="Mục lục chi tiết sản phẩm">${toc.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>` : ""}
           ${specRowsList.length ? `<section class="md-block md-spec" id="thong-so" aria-labelledby="spec-title">
             <div class="md-block-head"><div><p class="eyebrow">Thông số kỹ thuật</p><h2 id="spec-title" class="h2-sm">Bảng thông số máy</h2></div><span class="md-count">${specRowsList.length} thông số</span></div>
             <div class="md-spec-card"><table class="spec"><tbody>${specRowsList.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
-            <p class="note">${m.specs ? "Thông số theo bảng của công ty, là số liệu mẫu, có thể khác tùy yêu cầu. Thông số chi tiết sẽ được gửi khi tư vấn." : "Thông số mẫu, chờ công ty gửi số liệu thật."}</p>
+            ${m.specNote ? `<p class="note">${esc(m.specNote)}</p>` : ""}
           </section>` : ""}
           ${opCards.length ? `<section class="md-block" id="cau-tao-van-hanh" aria-labelledby="op-title">
             <div class="md-block-head"><div><p class="eyebrow">Cấu tạo &amp; vận hành</p><h2 id="op-title" class="h2-sm">Mô tả chi tiết &amp; nguyên lý hoạt động</h2></div></div>
@@ -297,17 +300,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
             <div class="md-block-head"><div><p class="eyebrow">Chính sách &amp; cam kết</p><h2 id="pol-title" class="h2-sm">Bảo hành, lắp đặt &amp; hậu mãi</h2></div></div>
             <div class="md-cards md-policy">${polCards.map(([i, t, b, extra]) => `<article class="md-card"><div class="md-card-top"><span class="md-ic" aria-hidden="true">${ic(i)}</span><h3>${t}</h3></div><div class="md-card-body"><p>${esc(b)}</p>${extra}</div></article>`).join("")}</div>
           </section>` : ""}
-        </div>
-        <aside class="md-aside" aria-label="Tư vấn nhanh"><div class="md-aside-card">
-          <p class="md-aside-k">Tư vấn cấu hình</p>
-          <h3>${esc(m.name)}</h3>
-          ${specList.length ? `<p class="md-aside-specs">${esc(specList.join(" · "))}</p>` : ""}
-          ${toc.length >= 2 ? `<ul class="md-aside-nav">${toc.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>` : ""}
-          <p class="md-aside-tel">Hotline: <a href="${tel}">${C.phone}</a></p>
-          <a class="btn red sm" href="#lien-he" data-quote="${m.id}">Nhận báo giá</a>
-          ${zaloBtn("line sm", m.id)}
-        </div></aside>
-        </div></div>` : ""}`;
+        </div>` : ""}`;
       const pool = isPart ? D.parts : D.machines;
       if (isPart) $("#cung-nhom h2").textContent = "Phụ tùng khác";
       const same = pool.filter((x) => x.cat === m.cat && x !== m);

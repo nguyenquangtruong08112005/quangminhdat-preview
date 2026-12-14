@@ -1,7 +1,7 @@
 // Shared helpers for option 8 (first written for the v3–v5 landing pages, now in archive/).
 // Needs assets/data.js (window.DAMECO) and assets/icons.js (icon, damecoLogo) loaded first.
 (function () {
-  const D = window.DAMECO, C = D.company;
+  const D = window.DAMECO, C = D.company, UI = D.ui || {};
   D.machines = D.machines.filter((m) => !m.hidden); // client R3-15: a machine can be hidden without deleting its data
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -44,12 +44,32 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3600);
   }
 
-  // machine options for the quote form
-  const machineOptions = (sel = "") =>
-    `<option value="">Chưa chọn, cần tư vấn</option>` +
-    cats.map((c) => `<optgroup label="${esc(c.short)}">${D.machines.filter((m) => m.cat === c.id)
-      .map((m) => `<option value="${m.id}"${m.id === sel ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</optgroup>`).join("") +
-    `<option value="phu-tung">Phụ tùng, vật tư</option>`;
+  // machine & spare-part options for the quote form
+  const machineOptions = (sel = "") => {
+    const parts = D.parts || [];
+    return `<option value="">Chưa chọn, cần tư vấn</option>` +
+      cats.map((c) => `<optgroup label="${esc(c.short)}">${D.machines.filter((m) => m.cat === c.id)
+        .map((m) => `<option value="${m.id}"${m.id === sel ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</optgroup>`).join("") +
+      `<optgroup label="Linh kiện – phụ tùng">` +
+      parts.map((p) => `<option value="${p.id}"${p.id === sel ? " selected" : ""}>${esc(p.name)}</option>`).join("") +
+      `<option value="phu-tung"${sel === "phu-tung" ? " selected" : ""}>Phụ tùng, vật tư khác</option></optgroup>`;
+  };
+
+  function syncQuoteProduct(form, productId) {
+    if (!form || !productId) return;
+    const sel = form.querySelector("select[name=machine]");
+    if (sel && [...sel.options].some((o) => o.value === productId)) sel.value = productId;
+    const m = D.machines.find((x) => x.id === productId);
+    const colSel = form.querySelector("select[name=colors]");
+    if (m?.colors && colSel) {
+      const colVal = `${m.colors} màu`;
+      if ([...colSel.options].some((o) => o.value === colVal || o.textContent.trim() === colVal)) {
+        colSel.value = colVal;
+        colSel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    form.dispatchEvent(new CustomEvent("dameco:quote-sync"));
+  }
 
   function bind() {
     document.addEventListener("click", (e) => {
@@ -66,8 +86,7 @@
         const form = $("#quote-form");
         // pages without the form send the visitor to the contact page, machine preselected
         if (!form) { location.href = "lien-he.html" + (q.dataset.quote ? `?may=${encodeURIComponent(q.dataset.quote)}` : ""); return; }
-        const s = form.querySelector("select[name=machine]");
-        if (s && q.dataset.quote) s.value = q.dataset.quote;
+        if (q.dataset.quote) syncQuoteProduct(form, q.dataset.quote);
         form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
         setTimeout(() => form.querySelector("input")?.focus({ preventScroll: true }), 450);
         return;
@@ -75,7 +94,9 @@
       const z = e.target.closest("[data-zalo]");
       if (z) {
         const m = D.machines.find((x) => x.id === z.dataset.zalo);
-        const msg = m ? `Chào Quang Minh Đạt, tôi quan tâm ${m.name}. Nhờ tư vấn giúp tôi.` : "Xin chào Quang Minh Đạt, tôi cần được tư vấn máy in Flexo.";
+        const tplMay = UI.zaloMsgMachine || "Chào Quang Minh Đạt, tôi quan tâm {name}. Nhờ tư vấn giúp tôi.";
+        const tplDef = UI.zaloMsgDefault || "Xin chào Quang Minh Đạt, tôi cần được tư vấn máy in Flexo.";
+        const msg = m ? tplMay.replace("{name}", m.name) : tplDef;
         navigator.clipboard?.writeText(msg).then(() => toast("Tin nhắn đã được chép sẵn, quý khách vui lòng dán vào Zalo để gửi."), () => {});
       }
       const soon = e.target.closest("[data-soon]");
@@ -134,7 +155,9 @@
     btn.className = "mm-btn";
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "mm-panel");
-    btn.innerHTML = `<span class="mm-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mm-label">Menu</span>`;
+    const menuOpenLbl = UI.menuOpen || "Menu";
+    const menuCloseLbl = UI.menuClose || "Đóng";
+    btn.innerHTML = `<span class="mm-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mm-label">${esc(menuOpenLbl)}</span>`;
     row.appendChild(btn);
 
     const panel = document.createElement("div");
@@ -143,7 +166,7 @@
     panel.hidden = true;
     const li = ([h, t, cur]) => `<li><a href="${esc(h)}"${cur ? ' class="is-on" aria-current="page"' : ""}>${esc(t)}</a></li>`;
     panel.innerHTML = `<nav aria-label="Menu"><ul>${links.map(li).join("")}</ul>${subs.length ? `<p class="mm-sub-lbl">Sản phẩm</p><ul class="mm-sub">${subs.map(li).join("")}</ul>` : ""}</nav>
-      <div class="mm-acts"><a class="mm-call" href="tel:${C.phoneRaw}">Gọi ${esc(C.phone)}</a><a class="mm-quote" href="lien-he.html" data-quote="">Nhận báo giá</a></div>`;
+      <div class="mm-acts"><a class="mm-call" href="tel:${C.phoneRaw}">Gọi ${esc(C.phone)}</a><a class="mm-quote" href="lien-he.html" data-quote="">${esc(UI.dockQuote || "Nhận báo giá")}</a></div>`;
     top.appendChild(panel);
 
     const label = $(".mm-label", btn);
@@ -151,7 +174,7 @@
       panel.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
       btn.classList.toggle("on", open);
-      label.textContent = open ? "Đóng" : "Menu";
+      label.textContent = open ? menuCloseLbl : menuOpenLbl;
     };
     btn.addEventListener("click", () => set(panel.hidden));
     panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
@@ -251,7 +274,7 @@
         const opts = [...colorsSel.options].map((o) => ({ val: o.value, label: o.textContent.trim() }));
         const chipsBox = document.createElement("div");
         chipsBox.className = "m-color-chips vp-mobile";
-        chipsBox.innerHTML = `<span class="m-chip-lbl">Số màu cần in</span><div class="m-chips-row">${opts.map((o) => `<button type="button" class="m-cchip" data-cval="${esc(o.val)}" aria-pressed="${colorsSel.value === o.val}">${esc(o.label)}</button>`).join("")}</div>`;
+        chipsBox.innerHTML = `<span class="m-chip-lbl">${esc(UI.formColorsLbl || "Số màu cần in")}</span><div class="m-chips-row">${opts.map((o) => `<button type="button" class="m-cchip" data-cval="${esc(o.val)}" aria-pressed="${colorsSel.value === o.val}">${esc(o.label)}</button>`).join("")}</div>`;
         const anchor = colorsLbl.closest(".row2") || colorsLbl;
         anchor.insertAdjacentElement("afterend", chipsBox);
         const syncChips = () => $$(".m-cchip", chipsBox).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cval === colorsSel.value)));
@@ -264,11 +287,13 @@
         colorsSel.addEventListener("change", syncChips);
 
         if (provLbl || machLbl || noteLbl) {
+          const formOpenLbl = UI.formOpen || "Thêm thông tin (tùy chọn)";
+          const formCloseLbl = UI.formClose || "Thu gọn thông tin";
           const toggle = document.createElement("button");
           toggle.type = "button";
           toggle.className = "m-form-toggle vp-mobile";
           toggle.setAttribute("aria-expanded", "false");
-          toggle.innerHTML = '<span class="m-tog-ic" aria-hidden="true"></span><span class="m-tog-txt">Thêm thông tin (tùy chọn)</span>';
+          toggle.innerHTML = `<span class="m-tog-ic" aria-hidden="true"></span><span class="m-tog-txt">${esc(formOpenLbl)}</span>`;
           chipsBox.insertAdjacentElement("afterend", toggle);
 
           const wrap = document.createElement("div");
@@ -289,14 +314,15 @@
             toggle.setAttribute("aria-expanded", String(open));
             if (mq.matches) wrap.setAttribute("aria-hidden", String(!open));
             else wrap.removeAttribute("aria-hidden");
-            if (lbl) lbl.textContent = open ? "Thu gọn thông tin" : "Thêm thông tin (tùy chọn)";
+            if (lbl) lbl.textContent = open ? formCloseLbl : formOpenLbl;
           };
           setOpen(false);
           toggle.addEventListener("click", () => setOpen(!form.classList.contains("is-extra-open")));
           if (machSel?.value) setOpen(true);
+          form.addEventListener("dameco:quote-sync", () => { if (machSel?.value) setOpen(true); });
           document.addEventListener("click", (e) => {
             const q = e.target.closest("[data-quote]");
-            if (q && q.dataset.quote) setOpen(true);
+            if (q && (q.dataset.quote || machSel?.value)) setOpen(true);
           });
         }
       }
@@ -316,19 +342,28 @@
     });
 
     const faq = $("#cau-hoi .faq");
-    if (faq && faq.children.length > 4 && !faq.dataset.mInit) {
-      faq.dataset.mInit = "1";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "m-faq-more vp-mobile";
-      btn.innerHTML = `<span class="m-more-txt">Xem thêm ${faq.children.length - 4} câu hỏi</span><span class="m-more-ic" aria-hidden="true"></span>`;
-      faq.insertAdjacentElement("afterend", btn);
-      btn.addEventListener("click", () => {
+    if (faq && !faq.dataset.mInit) {
+      const rawLimit = faq.dataset.mLimit !== undefined ? +faq.dataset.mLimit : (UI.faqMobileLimit ?? 4);
+      const limit = Number.isFinite(rawLimit) && rawLimit >= 0 ? rawLimit : 4;
+      if (limit === 0) {
+        faq.dataset.mInit = "1";
         faq.classList.add("is-all");
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { btn.remove(); return; }
-        btn.classList.add("is-leaving");
-        setTimeout(() => btn.remove(), 280);
-      });
+      } else if (faq.children.length > limit) {
+        faq.dataset.mInit = "1";
+        [...faq.children].forEach((li, idx) => li.classList.toggle("m-faq-extra", idx >= limit));
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "m-faq-more vp-mobile";
+        const moreTpl = UI.faqMore || "Xem thêm {n} câu hỏi";
+        btn.innerHTML = `<span class="m-more-txt">${esc(moreTpl.replace("{n}", String(faq.children.length - limit)))}</span><span class="m-more-ic" aria-hidden="true"></span>`;
+        faq.insertAdjacentElement("afterend", btn);
+        btn.addEventListener("click", () => {
+          faq.classList.add("is-all");
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) { btn.remove(); return; }
+          btn.classList.add("is-leaving");
+          setTimeout(() => btn.remove(), 280);
+        });
+      }
     }
 
     // Live center-synced indicator dots for mobile horizontal snap-carousels (.feat, .home #may .mx, .home #vids)
@@ -392,7 +427,7 @@
         map.classList.toggle("is-open", open);
         mb.setAttribute("aria-expanded", String(open));
         const lbl = $("span", mb);
-        if (lbl) lbl.textContent = open ? "Thu gọn bản đồ" : "Xem bản đồ xưởng";
+        if (lbl) lbl.textContent = open ? (UI.mapClose || "Thu gọn bản đồ") : (UI.mapOpen || "Xem bản đồ xưởng");
       });
     }
   }
@@ -538,6 +573,6 @@
   initSkeletons();
   initMobileUX();
 
-  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, bind, initCombTilt, initMobileUX, initEffects, initSkeletons, stagger,
+  window.L = { D, C, $, $$, esc, cats, catName, img, video, specRows, photo, toast, machineOptions, syncQuoteProduct, bind, initCombTilt, initMobileUX, initEffects, initSkeletons, stagger,
     tel: `tel:${C.phoneRaw}`, zalo: `https://zalo.me/${C.phoneRaw}`, logo: (full = true) => window.damecoLogo(full) };
 })();
