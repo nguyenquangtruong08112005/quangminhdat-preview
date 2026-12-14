@@ -2,6 +2,14 @@
 // Needs assets/data.js (window.DAMECO) and assets/icons.js (icon, damecoLogo) loaded first.
 (function () {
   const D = window.DAMECO, C = D.company, UI = D.ui || {};
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LITE = REDUCED
+    || Boolean(conn?.saveData)
+    || /^(slow-2g|2g|3g)$/i.test(conn?.effectiveType || "")
+    || (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4)
+    || (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
+  if (LITE) document.documentElement.classList.add("is-lite");
   D.machines = D.machines.filter((m) => !m.hidden); // client R3-15: a machine can be hidden without deleting its data
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,8 +22,8 @@
   const cats = D.categories.map((c) => ({ ...c, count: D.machines.filter((m) => m.cat === c.id).length }));
   const catName = (id) => (cats.find((c) => c.id === id) || {}).short || "";
 
-  const img = (video, alt = "", { frame = "maxresdefault", lazy = true, cls = "" } = {}) =>
-    `<img class="${[cls, LETTERBOX.has(video) ? "lb" : ""].join(" ").trim()}" src="https://i.ytimg.com/vi/${video}/${frame}.jpg" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" onerror="this.onerror=null;this.src=this.src.replace('${frame}','hqdefault')">`;
+  const img = (video, alt = "", { frame = "hqdefault", lazy = true, cls = "" } = {}) =>
+    `<img class="${[cls, LETTERBOX.has(video) ? "lb" : ""].join(" ").trim()}" src="https://i.ytimg.com/vi/${video}/${frame}.jpg" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" onerror="this.onerror=null;this.src=this.src.replace('${frame}','mqdefault')">`;
 
   // video facade: a thumbnail button; the real player loads only on click
   const video = (id, title, extra = "") =>
@@ -204,9 +212,12 @@
 
   // Per-cell 3D parallax/tilt for honeycomb clusters (.comb in hero and thank-you pages)
   function initCombTilt() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+    if (LITE || !matchMedia("(hover: hover)").matches) return;
     $$(".comb, .done-comb").forEach((comb) => {
+      let tiltRaf = 0, lastE = null;
       const reset = () => {
+        if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = 0; }
+        lastE = null;
         $$(".hc", comb).forEach((c) => {
           c.style.transform = "";
           c.classList.remove("is-tilted");
@@ -215,8 +226,10 @@
         });
         $$(".hx", comb).forEach((x) => { x.style.transform = ""; });
       };
-      comb.addEventListener("pointermove", (e) => {
-        const px = e.clientX, py = e.clientY;
+      const renderTilt = () => {
+        tiltRaf = 0;
+        if (!lastE) return;
+        const px = lastE.clientX, py = lastE.clientY;
         $$(".hc", comb).forEach((c) => {
           const r = c.getBoundingClientRect();
           const dx = px - (r.left + r.width / 2);
@@ -250,7 +263,11 @@
           const ty = Math.max(-1, Math.min(1, (py - (r.top + r.height / 2)) / 240)) * 5;
           x.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px)`;
         });
-      });
+      };
+      comb.addEventListener("pointermove", (e) => {
+        lastE = e;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(renderTilt);
+      }, { passive: true });
       comb.addEventListener("pointerleave", reset);
     });
   }
@@ -416,6 +433,35 @@
       }, { passive: true });
     });
 
+    const mountMap = (mapEl) => {
+      if (!mapEl || mapEl.dataset.mapMounted || !mapEl.dataset.mapSrc) return;
+      mapEl.dataset.mapMounted = "1";
+      const f = document.createElement("iframe");
+      f.loading = "lazy";
+      f.title = mapEl.dataset.mapTitle || "Bản đồ xưởng Quang Minh Đạt";
+      f.referrerPolicy = "no-referrer-when-downgrade";
+      f.src = mapEl.dataset.mapSrc;
+      $(".foot-map-load", mapEl)?.replaceWith(f);
+      if (!f.parentNode) mapEl.prepend(f);
+    };
+
+    const footMap = $(".foot-map");
+    if (footMap && footMap.dataset.mapSrc && !footMap.dataset.mapInit) {
+      footMap.dataset.mapInit = "1";
+      footMap.addEventListener("click", (e) => {
+        if (e.target.closest(".foot-map-load")) mountMap(footMap);
+      });
+      if (!LITE && !matchMedia("(max-width: 900px)").matches && "IntersectionObserver" in window) {
+        const mio = new IntersectionObserver((entries) => {
+          if (entries.some((en) => en.isIntersecting)) {
+            mio.disconnect();
+            mountMap(footMap);
+          }
+        }, { rootMargin: "250px 0px" });
+        mio.observe(footMap);
+      }
+    }
+
     if (!document.body.dataset.mMapInit) {
       document.body.dataset.mMapInit = "1";
       document.addEventListener("click", (e) => {
@@ -424,6 +470,7 @@
         const map = mb.nextElementSibling;
         if (!map || !map.classList.contains("foot-map")) return;
         const open = !map.classList.contains("is-open");
+        if (open) mountMap(map);
         map.classList.toggle("is-open", open);
         mb.setAttribute("aria-expanded", String(open));
         const lbl = $("span", mb);
@@ -432,12 +479,11 @@
     }
   }
 
-  // Site-wide micro-interactions: scroll progress bar, topbar elevation, parallax, back-to-top, steps flow, consent pop, and ripples
+  // Site-wide micro-interactions: streamlined scroll progress, back-to-top, steps reveal, consent pop, and ripples (skipped in LITE mode)
   function initEffects() {
     if (document.body.dataset.fxInit) return;
     document.body.dataset.fxInit = "1";
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) document.documentElement.classList.add("has-fx");
+    if (!LITE) document.documentElement.classList.add("has-fx");
 
     let prog = $("#scroll-prog");
     if (!prog) {
@@ -458,21 +504,21 @@
       topBtn.title = "Lên đầu trang";
       topBtn.innerHTML = '<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
       document.body.appendChild(topBtn);
-      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: LITE ? "auto" : "smooth" }));
     }
 
     const topbar = $(".top");
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.addEventListener("resize", () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }, { passive: true });
     const updateScroll = () => {
       const y = window.scrollY || 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      const p = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
       document.documentElement.style.setProperty("--prog", p.toFixed(4));
-      if (!reduced) document.documentElement.style.setProperty("--sy", `${Math.min(y, 600)}px`);
+      if (!LITE && y <= 600) document.documentElement.style.setProperty("--sy", `${y}px`);
       topbar?.classList.toggle("is-scrolled", y > 12);
       topBtn.classList.toggle("is-on", y > 360);
-      $$(".steps:not(.go)").forEach((s) => {
-        if (s.getBoundingClientRect().top < window.innerHeight - 20) s.classList.add("go");
-      });
     };
     let sRaf = 0;
     window.addEventListener("scroll", () => {
@@ -481,7 +527,7 @@
     }, { passive: true });
     updateScroll();
 
-    if (!reduced) {
+    if (!LITE) {
       const RIP_SEL = ".btn,.dock a,.mm-btn,.pg,.fchip,.m-cchip,.m-quick-contact a,.m-faq-more,.m-form-toggle,.m-map-btn,.m-all-btn,.dir-ic,.to-top";
       document.addEventListener("pointerdown", (e) => {
         if (e.button > 0) return;
@@ -510,7 +556,7 @@
 
     const stepsList = $$(".steps:not(.go)");
     if (stepsList.length) {
-      if (reduced || !("IntersectionObserver" in window)) {
+      if (LITE || !("IntersectionObserver" in window)) {
         stepsList.forEach((s) => s.classList.add("go"));
       } else {
         const sio = new IntersectionObserver((entries) => {
@@ -528,7 +574,7 @@
     }
   }
 
-  // Image loading skeletons across cards, workshop gallery, About photo, videos, and articles
+  // Image loading skeletons (scoped explicitly without global DOM MutationObserver)
   function initSkeletons() {
     $$(".mc-pic img, .sh-pic img, .ab-photo img, .yt img, .post-pic img, .md-ph img, .ph img").forEach((img) => {
       const box = img.closest(".mc-pic, .sh-pic, .ab-photo, .yt, .post-pic, .md-ph, .ph");
@@ -538,6 +584,10 @@
         box.classList.remove("is-skel");
         return;
       }
+      if (LITE) {
+        img.dataset.skelDone = "1";
+        return;
+      }
       box.classList.add("is-skel");
       const clear = () => {
         img.dataset.skelDone = "1";
@@ -545,18 +595,13 @@
       };
       img.addEventListener("load", clear, { once: true });
       img.addEventListener("error", clear, { once: true });
-      setTimeout(clear, 2500);
+      setTimeout(clear, 1800);
     });
-    const main = $("main");
-    if (main && !main.dataset.skelObs && "MutationObserver" in window) {
-      main.dataset.skelObs = "1";
-      new MutationObserver(() => initSkeletons()).observe(main, { childList: true, subtree: true });
-    }
   }
 
-  // Staggered card pop-in entrance after interactive filtering (respects reduced motion)
+  // Staggered card pop-in entrance after interactive filtering (skipped in LITE / reduced motion)
   function stagger(container, sel = ":scope > *") {
-    if (!container || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!container || LITE) return;
     const els = $$(sel, container);
     els.forEach((el) => el.classList.remove("pop-in"));
     if (els.length) void container.offsetWidth;

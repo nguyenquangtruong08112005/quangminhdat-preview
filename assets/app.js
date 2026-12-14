@@ -55,7 +55,10 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
   set("#foot-contact", `<li>${ic("pin")}<span>${esc(C.address)}</span><a class="dir-ic vp-mobile" target="_blank" rel="noopener" href="${mapUrl}" aria-label="Chỉ đường đến xưởng" title="Chỉ đường">${ic("map")}</a></li><li>${ic("phone")}<a href="${tel}">${C.phone}</a></li>`);
   if ($("#foot-map")) {
     $("#foot-map").insertAdjacentHTML("beforebegin", `<button type="button" class="m-map-btn vp-mobile" aria-expanded="false">${ic("map")}<span>Xem bản đồ xưởng</span></button>`);
-    $("#foot-map").innerHTML = `<iframe loading="lazy" title="Bản đồ xưởng Quang Minh Đạt" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(C.mapPlace)}&ftid=${C.mapFtid}&output=embed"></iframe><a class="foot-dir" target="_blank" rel="noopener" href="${mapUrl}" aria-label="Chỉ đường đến xưởng">${ic("map")}<span class="dir-lbl">Chỉ đường đến xưởng</span></a>`;
+    const fm = $("#foot-map");
+    fm.dataset.mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(C.mapPlace)}&ftid=${C.mapFtid}&output=embed`;
+    fm.dataset.mapTitle = "Bản đồ xưởng Quang Minh Đạt";
+    fm.innerHTML = `<button type="button" class="foot-map-load">${ic("map")}<span>Tải bản đồ Google Maps</span></button><a class="foot-dir" target="_blank" rel="noopener" href="${mapUrl}" aria-label="Chỉ đường đến xưởng">${ic("map")}<span class="dir-lbl">Chỉ đường đến xưởng</span></a>`;
   }
   set("#foot-bottom", `<span>© ${new Date().getFullYear()} ${esc(C.fullName)}</span><a href="tuyen-dung.html">Tuyển dụng</a><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>`);
   set("#pp-email", `<a href="mailto:${C.email}">${esc(C.email)}</a>`);
@@ -82,7 +85,7 @@ const img = (f, w, h, alt, lazy = true) => `<img src="${IMG}${f}.webp" width="${
     // measured once from the machine outline against the studio grey (redo the numbers if a photo changes)
     const shots = [["s-m1-roll", 952, 1100, [82.3, 12.8, 10.2]], ["s-m2", 953, 1100, [101.7, -7.5, -.6]], ["s-dye", 953, 1100, [99.1, .5, 1.6]], ["s-r3-a", 378, 694, [71, 13, -6.5]], ["s-r3-b", 459, 662, [73, 14.8, 6.2]], ["s-r3-c", 426, 585, [92, 2, -5.6]], ["s-r3-d", 343, 787, [73.7, 14.8, -30.1]]];
     const cells = [[0, 0], [0, 1], [1, 1], [1, 0], [1, -1], [2, 1], [2, 0]].map(([r, c]) => [c + (r % 2) / 2 + 1, r * Y + .577]); // [1,0] is the centre
-    let html = cells.map(([x, y], i) => `<span class="hc" style="${pos(x, y, .97)};--d:${i}"><span>${fit(img(shots[i][0], shots[i][1], shots[i][2], "", false), shots[i][3])}</span></span>`).join("");
+    let html = cells.map(([x, y], i) => `<span class="hc" style="${pos(x, y, .97)};--d:${i}"><span>${fit(img(shots[i][0], shots[i][1], shots[i][2], "", i !== 3), shots[i][3])}</span></span>`).join("");
     const mix = "gwgwogwgwgwgwgw", s = .3; let n = 0; // one tone per free point, in lattice order: w white, g grey, o empty (user 06/12: neutrals only, a calmer first screen)
     for (let j = 0; j <= 10; j++) for (let i = -2; i <= 10; i++) {
       const x = .5 + i / 3 + (j % 2) / 6, y = .577 + j * Y / 3;

@@ -275,6 +275,9 @@ main .rv.in{opacity:1;translate:none;scale:1}
 .foot-tel svg{width:20px;height:20px;color:#ff6b6f}
 .foot-map{position:relative;height:300px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06)}
 .foot-map iframe{width:100%;height:100%;border:0;display:block}
+.foot-map-load{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:rgba(255,255,255,.06);color:#fff;font:700 15px var(--font);cursor:pointer;transition:background-color .2s}
+.foot-map-load:hover{background:rgba(255,255,255,.12)}
+.foot-map-load svg{width:20px;height:20px}
 .foot-dir{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--red-btn);color:#fff!important;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .foot-dir svg{width:18px;height:18px}
 .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:18px 0 24px;font-size:13px;line-height:1.5;color:#8d96a6}
@@ -842,6 +845,20 @@ img.cut{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:88%;o
   .to-top,.form .chk,.form .chk input[type="checkbox"],.form .chk input[type="checkbox"]::after,.steps .step,.steps .step-n,.step p,.fchip,.pg,.m-cchip,.pg-ic svg,.chips span,.mc-spec span,.xl-dt,.m-form-toggle,.m-tog-ic,.m-tog-ic::after,.m-faq-more,.m-more-ic,.m-all-btn,.m-map-btn,.m-extra-wrap,.md-toc a,.md-card,.md-pol-link{transition:none!important;animation:none!important}
   .has-fx .steps:not(.go) .step{opacity:1;transform:none}
   .has-fx .steps:not(.go) .step-n{transform:none}
+}
+
+/* Performance mode for low-end devices / slow connections & below-the-fold layout skipping */
+main>.sec:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 480px}
+html.is-lite .logo-name,html.is-lite .fab-call,html.is-lite .is-skel,html.is-lite .m-more-ic,html.is-lite .pop-in,html.is-lite .rip{animation:none!important}
+html.is-lite .logo-name{opacity:1!important;transform:none!important;clip-path:none!important;will-change:auto}
+html.is-lite .top,html.is-lite .to-top{backdrop-filter:none;background:rgba(219,229,255,.98)}
+html.is-lite .to-top{background:#fff}
+html.is-lite .btn.red::before{display:none}
+html.is-lite .comb,html.is-lite .hc,html.is-lite .hx{transform:none!important;will-change:auto}
+@media (max-width:900px){
+  .top,.to-top{backdrop-filter:none}
+  .top{background:#dbe5ff}
+  .to-top{background:#fff}
 }
 
 /* Mobile viewport redesign (<= 900px): compact, icon-first, zero duplication; desktop untouched */
